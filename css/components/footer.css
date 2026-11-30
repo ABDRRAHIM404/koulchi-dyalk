@@ -2,9 +2,10 @@
    VARIABLES GLOBALES (Styles temporaires - À mettre à jour avec TA-1)
    ========================================================================== */
 :root {
-    --color-bg: #f8fafc;
-    --color-dark: #FF5238;
-    --color-dark-alt:  #4B5A3C;
+  --green: #87A96B;
+  --brown: #5A3E2B;
+  --orange: #D5815F;
+  --beige: #FBF7F0;
 
     --color-text: #000000;
     --transition: all 0.25s ease;
@@ -22,8 +23,8 @@
 
 body {
     font-family: system-ui, -apple-system, sans-serif;
-    background-color: var(--color-bg);
-    color: var(--color-text);
+    background-color: var(--beige);
+    color: black;    
     line-height: 1.6;
     display: flex;
     flex-direction: column;
@@ -47,8 +48,8 @@ main {
 @import url('./components/footer.css');
 
 .site-footer {
-    background-color: var(--color-dark);
-    color: #f1f5f9;
+    background-color: var(--brown);
+    color: var(--beige);
     padding-top: 3rem;
     margin-top: auto;
 }
@@ -63,7 +64,7 @@ main {
 .footer-title {
     font-size: 1.25rem;
     margin-bottom: 0.75rem;
-    color: #ffffff;
+    color: var(--green);
 }
 
 .footer-heading {
@@ -71,11 +72,11 @@ main {
     text-transform: uppercase;
     letter-spacing: 0.05em;
     margin-bottom: 1rem;
-    color: #FF8F3A;
+    color: var(--orange);
 }
 
 .footer-desc {
-    color: var(--color-text);
+    color: black;
     font-size: 0.95rem;
 }
 
@@ -89,23 +90,23 @@ main {
 
 .footer-links a,
 .footer-contact a {
-    color: var(--color-text);
+    color: black;
     text-decoration: none;
     transition: var(--transition);
 }
 
 .footer-links a:hover,
 .footer-contact a:hover {
-    color: #ffffff;
+    color:var(--green);
     text-decoration: underline;
 }
 
 .footer-bottom {
-    background-color: var(--color-dark);
+    background-color: var(--brown);
     padding: 1.25rem 0;
     text-align: center;
     font-size: 0.875rem;
-    color: var(--color-text);
+    color:black;
 }
 
 /* Tablette (max 992px) */
@@ -128,14 +129,13 @@ main {
         align-items: center;
     }
 
-    .btn {
-        padding: 0.6rem 1rem;
+ 
     }
-}
+
 
 .footer-links--two-cols {
     display: grid;
-    grid-template-columns: repeat(2, max-content);
+    grid-template-columns: repeat(3, max-content);
     column-gap: 2.5rem;
     row-gap: 0.75rem;
 }

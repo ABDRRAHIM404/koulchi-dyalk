@@ -1,0 +1,281 @@
+/* Kolchi Dyalk — pitch public, en français
+   Nouvelle palette (1 déc, à la place de celle de Hind) :
+   vert profond #1E6B3A (champs et palmiers de Belfaa, logo),
+   doré #D9A441 (soleil et anneau doré du logo),
+   terracotta #C75B2A (bâtiments de Belfaa, souk),
+   crème #FFF7E8, brun foncé #3B2314 (texte/titres) */
+
+* { box-sizing: border-box; }
+
+:root {
+  --green: #1E6B3A;
+  --brown: #3B2314;
+  --orange: #C75B2A;
+  --gold: #D9A441;
+  --beige: #FFF7E8;
+  --white: #ffffff;
+  --text: #2E1F14;
+}
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: var(--beige);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--brown);
+  color: var(--beige);
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.counter { font-weight: 700; }
+
+.view-toggle {
+  background: var(--orange);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.view-toggle:hover, .view-toggle:focus-visible { background: #a34d1f; }
+
+.deck {
+  flex: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 0.5rem;
+}
+
+.slide {
+  display: none;
+  background: var(--white);
+  border-top: 6px solid var(--gold);
+  border-radius: 12px;
+  padding: 2rem 2.25rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 18px rgba(59, 35, 20, 0.12);
+}
+
+.slide.active { display: block; }
+
+/* Mode "tout voir" : défilement, toutes les slides visibles */
+.deck.scroll-view .slide { display: block; }
+
+.logo {
+  display: block;
+  width: min(280px, 70vw);
+  height: auto;
+  margin: 0 auto 1rem;
+  border-radius: 12px;
+}
+
+.preview { margin: 1rem 0; }
+
+.preview iframe {
+  width: 100%;
+  height: 75vh;
+  min-height: 600px;
+  border: 1px solid #ead9b8;
+  border-radius: 10px;
+  background: #ffffff;
+  display: block;
+}
+
+.open-full {
+  display: inline-block;
+  background: var(--green);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.6rem 1.2rem;
+  margin-top: 0.75rem;
+  text-decoration: none;
+}
+
+.open-full:hover, .open-full:focus-visible { background: #14522c; }
+
+.preview-caption {
+  font-size: 0.9rem;
+  color: #7a5a3a;
+  margin: 0.5rem 0 0;
+  text-align: center;
+}
+
+.kicker {
+  color: var(--orange);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+  margin: 0 0 0.5rem;
+}
+
+h1 {
+  color: var(--brown);
+  font-size: 3rem;
+  line-height: 1.1;
+  margin: 0.25rem 0 0.5rem;
+}
+
+h2 {
+  color: var(--brown);
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 0.25rem 0 1rem;
+}
+
+h3 { color: var(--brown); margin: 0 0 0.5rem; }
+
+.lead { font-size: 1.25rem; font-weight: 600; color: var(--brown); }
+
+.note {
+  background: var(--beige);
+  border-left: 4px solid var(--orange);
+  padding: 0.75rem 1rem;
+  border-radius: 0 8px 8px 0;
+}
+
+.limit {
+  background: var(--beige);
+  border-left: 4px solid var(--green);
+  padding: 0.6rem 0.9rem;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+}
+
+ul { padding-left: 1.25rem; }
+li { margin-bottom: 0.5rem; }
+
+.modules {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.module {
+  border: 1px solid #ead9b8;
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  background: var(--beige);
+}
+
+.module:last-child { grid-column: 1 / -1; }
+
+.audience { columns: 2; }
+
+.workflow span {
+  display: inline-block;
+  background: var(--green);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.15rem 0.7rem;
+  margin: 0.15rem 0.1rem;
+  font-size: 0.95rem;
+}
+
+.team {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+}
+
+.team th, .team td {
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #ead9b8;
+  padding: 0.65rem 0.6rem;
+}
+
+.team th { color: var(--brown); background: var(--beige); }
+.team td strong { color: var(--brown); }
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem 0.25rem;
+  flex-wrap: wrap;
+}
+
+.controls button {
+  background: var(--brown);
+  color: var(--beige);
+  border: none;
+  border-radius: 999px;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.controls button:hover, .controls button:focus-visible { background: #2a180c; }
+.controls button:disabled { opacity: 0.4; cursor: default; }
+
+.dots { display: flex; gap: 0.45rem; flex-wrap: wrap; justify-content: center; }
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--brown);
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.dot.active { background: var(--orange); border-color: var(--orange); }
+
+.hint {
+  text-align: center;
+  color: #7a5a3a;
+  font-size: 0.9rem;
+  padding: 0 1rem 1.25rem;
+  margin: 0.5rem 0 0;
+}
+
+/* Mobile-first : une slide à la fois, défilement possible en mode "tout voir" */
+@media (max-width: 768px) {
+  body { font-size: 17px; }
+  h1 { font-size: 2.4rem; }
+  h2 { font-size: 1.6rem; }
+  .slide { padding: 1.5rem 1.25rem; }
+  .modules { grid-template-columns: 1fr; }
+  .audience { columns: 1; }
+  .team, .team tbody, .team tr, .team td { display: block; width: 100%; }
+  .team thead { display: none; }
+  .team tr { border: 1px solid #ead9b8; border-radius: 10px; margin-bottom: 0.75rem; padding: 0.5rem; }
+  .team td { border: none; padding: 0.25rem 0.5rem; }
+  .controls { gap: 0.6rem; }
+  .deck.scroll-view .slide { display: block; }
+}

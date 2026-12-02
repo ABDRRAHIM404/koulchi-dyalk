@@ -1,6 +1,9 @@
-// Kolchi Dyalk — pitch : diaporama 10 slides
-// Une slide visible à la fois, Précédent / Suivant, flèches clavier,
-// points de navigation, compteur 1/10, et mode "Voir tout" (défilement).
+// Kolchi Dyalk — pitch : diaporama 14 slides
+// Une slide visible à la fois, sans défilement : elle remplit l'écran.
+// Précédent / Suivant, flèches clavier, points de navigation, compteur 1/14,
+// glisser (swipe) sur mobile, et mode "Voir tout" (défilement).
+// Transitions : fondu + glissement latéral selon la direction,
+// et entrées animées des blocs (.rise) à chaque changement de slide.
 
 (function () {
   var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
@@ -27,6 +30,10 @@
   function show(i) {
     if (i < 0) i = 0;
     if (i >= slides.length) i = slides.length - 1;
+    // Direction de la transition : la nouvelle slide entre par la droite
+    // quand on avance, par la gauche quand on recule.
+    deck.classList.toggle('dir-prev', i < current);
+    deck.classList.toggle('dir-next', i >= current);
     current = i;
     slides.forEach(function (slide, idx) {
       slide.classList.toggle('active', idx === current);
@@ -63,13 +70,12 @@
     touchX = null;
   }, { passive: true });
 
-  // Mode défilement : toutes les slides visibles, pour mobile et lecture continue
+  // Mode "Voir tout" : toutes les slides visibles, page défilante
   viewToggle.addEventListener('click', function () {
     scrollView = !scrollView;
+    document.body.classList.toggle('scroll-view', scrollView);
     deck.classList.toggle('scroll-view', scrollView);
     viewToggle.textContent = scrollView ? 'Mode diaporama' : 'Voir tout';
-    document.querySelector('.controls').style.display = scrollView ? 'none' : 'flex';
-    document.querySelector('.hint').style.display = scrollView ? 'none' : 'block';
     if (!scrollView) show(current);
   });
 

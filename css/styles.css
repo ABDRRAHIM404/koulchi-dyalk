@@ -1,15 +1,19 @@
 /* Kolchi Dyalk — responsive homepage preview
-   Palette: 60% beige / 30% sage green / 10% terracotta orange */
+   Palette finale (decidee 1 dec 2026, confirmee 2 dec 2026) :
+   - Accent : bleu royal #2563EB (remplace l'orange, supprime)
+   - Vert sauge #87A96B, utilise avec parcimonie
+   - Fond : creme chaud #FBF7F0
+   - Texte : brun, titres #382303, corps #5A3E2B */
 :root {
-  --green: #87a96b;
-  --text-brown: #5a3e2b;
-  --orange: #d5815f;
-  --background-beige: #fcf6ed;
+  --green: #87a96b; /* vert sauge, utilise avec parcimonie */
+  --text-brown: #5a3e2b; /* texte du corps */
+  --accent: #2563eb; /* bleu royal, accent principal (remplace l'orange) */
+  --background-beige: #fbf7f0; /* fond creme chaud */
 
   --green-deep: #5f7f49;
   --green-dark: #35543b;
   --green-soft: #e9eedc;
-  --brown-deep: #402a1d;
+  --brown-deep: #382303; /* brun fonce, titres */
   --brown-muted: #80634d;
   --cream: #fffdf8;
   --line: #e9dfd1;
@@ -421,7 +425,7 @@ svg {
   font-weight: 650;
 }
 .note-mark {
-  color: var(--orange);
+  color: var(--accent);
   font-size: 17px;
 }
 .hero-art {
@@ -513,7 +517,7 @@ svg {
   left: 2px;
 }
 .label-local span {
-  color: var(--orange);
+  color: var(--accent);
 }
 .label-region {
   right: -3px;
@@ -719,7 +723,7 @@ svg {
   backdrop-filter: blur(8px);
 }
 .illustration-tag span {
-  color: var(--orange);
+  color: var(--accent);
 }
 .illustration-caption {
   position: absolute;
@@ -739,7 +743,7 @@ svg {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--orange);
+  background: var(--accent);
 }
 .mission-copy .eyebrow {
   margin-bottom: 5px;
@@ -850,7 +854,7 @@ svg {
   display: grid;
   place-items: center;
   margin-bottom: 10px;
-  color: var(--orange);
+  color: var(--accent);
 }
 .megaphone-art svg {
   width: 60px;
@@ -1003,7 +1007,7 @@ svg {
   border-radius: 6px 6px 0 0;
   background: repeating-linear-gradient(
     90deg,
-    #d5815f 0 18px,
+    var(--accent) 0 18px, /* bleu royal, etait orange */
     #f6e8cf 18px 36px
   );
   box-shadow: 0 5px 0 rgba(90, 62, 43, 0.12);
@@ -1046,7 +1050,7 @@ svg {
   font-weight: 850;
 }
 .post-type.problem {
-  background: var(--orange);
+  background: var(--accent);
 }
 .post-type.idea {
   background: var(--green-deep);
@@ -1356,7 +1360,7 @@ svg {
 
 /* Focus and responsive behavior */
 :focus-visible {
-  outline: 3px solid var(--orange);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 @media (max-width: 1080px) {

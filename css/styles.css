@@ -1,15 +1,21 @@
 /* Kolchi Dyalk — responsive homepage preview
-   Palette: 60% beige / 30% sage green / 10% terracotta orange */
+   Palette finale (decidee 1 dec 2026, confirmee 2 dec 2026) :
+   - Accent : Tangerine #F28500 (choisi par Hind, 3 dec 2026)
+   - Vert sauge #87A96B, utilise plus sur le site (dec 3)
+   - Fond : creme chaud #FBF7F0
+   - Texte : brun, titres #382303, corps #5A3E2B */
 :root {
-  --green: #87a96b;
-  --text-brown: #5a3e2b;
-  --orange: #d5815f;
-  --background-beige: #fcf6ed;
+  --green: #87a96b; /* vert sauge, utilise plus sur le site */
+  --text-brown: #5a3e2b; /* texte du corps */
+  --accent: #f28500; /* Tangerine, accent principal */
+  --accent-dark: #c66a00; /* Tangerine fonce, survol des boutons */
+  --accent-soft: #ffebd6; /* Tangerine tres clair, fonds de survol */
+  --background-beige: #fbf7f0; /* fond creme chaud */
 
   --green-deep: #5f7f49;
   --green-dark: #35543b;
   --green-soft: #e9eedc;
-  --brown-deep: #402a1d;
+  --brown-deep: #382303; /* brun fonce, titres */
   --brown-muted: #80634d;
   --cream: #fffdf8;
   --line: #e9dfd1;
@@ -146,18 +152,18 @@ svg {
 .nav-link svg {
   width: 15px;
   height: 15px;
-  color: var(--green-deep);
+  color: var(--accent); /* icone nav, orange */
 }
 .nav-link:hover,
 .nav-link.active {
-  color: var(--green-deep);
+  color: var(--accent); /* lien nav actif/survol, orange */
 }
 .nav-link.active::after {
   content: "";
   position: absolute;
   height: 3px;
   border-radius: 9px;
-  background: var(--green);
+  background: var(--accent); /* soulignement nav actif, orange */
   bottom: 2px;
   left: 0;
   right: 0;
@@ -198,11 +204,11 @@ svg {
   padding: 0 21px;
   border: 1px solid transparent;
   border-radius: 999px;
-  background: var(--green-deep);
+  background: var(--accent); /* bouton principal, orange */
   color: white;
   font-size: 13px;
   font-weight: 800;
-  box-shadow: 0 7px 16px rgba(95, 127, 73, 0.16);
+  box-shadow: 0 7px 16px rgba(242, 133, 0, 0.16);
   transition:
     transform 0.2s ease,
     background 0.2s ease,
@@ -210,8 +216,8 @@ svg {
 }
 .button:hover {
   transform: translateY(-2px);
-  background: var(--green-dark);
-  box-shadow: 0 10px 20px rgba(53, 84, 59, 0.18);
+  background: var(--accent-dark); /* bouton principal au survol, orange fonce */
+  box-shadow: 0 10px 20px rgba(198, 106, 0, 0.18);
 }
 .button svg {
   width: 16px;
@@ -231,13 +237,13 @@ svg {
 }
 .button-outline {
   background: transparent;
-  border-color: var(--green-deep);
-  color: var(--text-brown);
+  border-color: var(--green-deep); /* bouton secondaire, contour sauge */
+  color: var(--green-deep);
   box-shadow: none;
 }
 .button-outline:hover {
-  background: var(--green-soft);
-  color: var(--brown-deep);
+  background: var(--green-soft); /* bouton secondaire au survol, sauge clair */
+  color: var(--green-dark);
 }
 .play-icon {
   width: 20px;
@@ -294,7 +300,7 @@ svg {
   font-weight: 700;
 }
 .mobile-menu nav a:hover {
-  background: var(--green-soft);
+  background: var(--accent-soft); /* menu mobile au survol, orange clair */
 }
 
 /* Hero */
@@ -359,7 +365,7 @@ svg {
 }
 .eyebrow {
   margin: 0 0 12px;
-  color: var(--green-deep);
+  color: var(--accent); /* sur-titre de section, orange */
   font-size: 12px;
   font-weight: 850;
   letter-spacing: 0.09em;
@@ -373,7 +379,7 @@ svg {
 .hero-copy .eyebrow span {
   width: 35px;
   height: 1px;
-  background: var(--green);
+  background: var(--accent); /* trait du sur-titre hero, orange */
 }
 .hero h1 {
   margin: 0;
@@ -384,7 +390,7 @@ svg {
   font-weight: 900;
 }
 .hero h1 em {
-  color: var(--green-deep);
+  color: var(--accent); /* mot mis en avant dans le titre hero, orange */
   font-style: normal;
 }
 .hero-lead {
@@ -396,7 +402,7 @@ svg {
   letter-spacing: -0.8px;
 }
 .hero-lead strong {
-  color: var(--green-deep);
+  color: var(--accent); /* mot mis en avant dans l'accroche, orange */
 }
 .hero-description {
   max-width: 490px;
@@ -421,7 +427,7 @@ svg {
   font-weight: 650;
 }
 .note-mark {
-  color: var(--orange);
+  color: var(--accent);
   font-size: 17px;
 }
 .hero-art {
@@ -513,7 +519,7 @@ svg {
   left: 2px;
 }
 .label-local span {
-  color: var(--orange);
+  color: var(--accent);
 }
 .label-region {
   right: -3px;
@@ -597,7 +603,7 @@ svg {
 .heading-line {
   width: min(95px, 10vw);
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--green-deep));
+  background: linear-gradient(90deg, transparent, var(--accent)); /* ligne de section, orange */
 }
 .heading-line:last-of-type {
   transform: rotate(180deg);
@@ -615,6 +621,7 @@ svg {
   text-align: center;
   padding: 22px 17px 18px;
   border: 1px solid #eee3d5;
+  border-top: 4px solid var(--green); /* bordure sauge en haut de la carte module */
   border-radius: 20px;
   background: linear-gradient(
     145deg,
@@ -639,8 +646,8 @@ svg {
   place-items: center;
   margin-bottom: 13px;
   border-radius: 50%;
-  background: var(--green-deep);
-  color: white;
+  background: var(--green-soft); /* icone de service/module, fond sauge clair */
+  color: var(--green-deep);
   box-shadow: 0 6px 12px rgba(95, 127, 73, 0.16);
 }
 .service-icon svg {
@@ -666,7 +673,7 @@ svg {
   gap: 6px;
   margin-top: auto;
   padding-top: 12px;
-  color: var(--green-deep);
+  color: var(--green-deep); /* lien de carte, sauge */
   font-size: 11px;
   font-weight: 850;
 }
@@ -719,7 +726,7 @@ svg {
   backdrop-filter: blur(8px);
 }
 .illustration-tag span {
-  color: var(--orange);
+  color: var(--accent);
 }
 .illustration-caption {
   position: absolute;
@@ -739,7 +746,7 @@ svg {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--orange);
+  background: var(--accent);
 }
 .mission-copy .eyebrow {
   margin-bottom: 5px;
@@ -752,7 +759,7 @@ svg {
   letter-spacing: -0.8px;
 }
 .mission-copy h2 em {
-  color: var(--green-deep);
+  color: var(--accent); /* mot mis en avant, mission, orange */
   font-style: normal;
 }
 .mission-copy > p:not(.eyebrow) {
@@ -782,8 +789,8 @@ svg {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #f3e7d1;
-  color: var(--green-deep);
+  background: var(--accent-soft); /* pastille valeur, orange clair */
+  color: var(--accent);
 }
 .value-item svg {
   width: 20px;
@@ -818,7 +825,7 @@ svg {
   align-items: center;
   gap: 7px;
   padding: 8px 13px;
-  border: 1px solid var(--green-deep);
+  border: 1px solid var(--green-deep); /* lien secondaire, sauge */
   border-radius: 99px;
   color: var(--green-deep);
   font-size: 10px;
@@ -850,7 +857,7 @@ svg {
   display: grid;
   place-items: center;
   margin-bottom: 10px;
-  color: var(--orange);
+  color: var(--accent);
 }
 .megaphone-art svg {
   width: 60px;
@@ -1003,7 +1010,7 @@ svg {
   border-radius: 6px 6px 0 0;
   background: repeating-linear-gradient(
     90deg,
-    #d5815f 0 18px,
+    var(--accent) 0 18px, /* orange, comme avant */
     #f6e8cf 18px 36px
   );
   box-shadow: 0 5px 0 rgba(90, 62, 43, 0.12);
@@ -1046,7 +1053,7 @@ svg {
   font-weight: 850;
 }
 .post-type.problem {
-  background: var(--orange);
+  background: var(--accent);
 }
 .post-type.idea {
   background: var(--green-deep);
@@ -1153,7 +1160,7 @@ svg {
 }
 .button-light {
   background: var(--background-beige);
-  color: var(--green-dark);
+  color: var(--accent-dark); /* bouton clair sur fond vert, texte orange fonce */
   box-shadow: none;
   white-space: nowrap;
 }
@@ -1298,7 +1305,7 @@ svg {
   display: grid;
   place-items: center;
   border: 0;
-  background: var(--green);
+  background: var(--accent); /* bouton newsletter, orange */
   color: white;
   cursor: pointer;
 }
@@ -1339,7 +1346,7 @@ svg {
   color: var(--text-brown);
 }
 .footer-languages a:first-child {
-  color: var(--green-deep);
+  color: var(--accent); /* langue active, orange */
   font-weight: 850;
 }
 .back-top {
@@ -1348,7 +1355,7 @@ svg {
   display: grid;
   place-items: center;
   border-radius: 9px;
-  background: var(--green-deep);
+  background: var(--accent); /* bouton retour en haut, orange */
   color: white;
   font-size: 19px;
   font-weight: 800;
@@ -1356,7 +1363,7 @@ svg {
 
 /* Focus and responsive behavior */
 :focus-visible {
-  outline: 3px solid var(--orange);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 @media (max-width: 1080px) {

@@ -1741,8 +1741,8 @@ svg {
 .hero { background: #35543B; }
 /* Illustration cachée pendant le test vidéo, pour ne pas la superposer à la vidéo */
 .hero-art { display: none; }
-/* Texte du hero en une seule colonne, sur la vidéo, collé à gauche */
-.hero-grid { position: relative; z-index: 2; grid-template-columns: 1fr; max-width: 760px; margin-inline: 0; }
+/* Texte du hero en une seule colonne, sur la vidéo, à gauche, aligné avec le logo du header (la grille EST le conteneur, donc pas de largeur max ni de marge à 0) */
+.hero-grid { position: relative; z-index: 2; grid-template-columns: 1fr; }
 /* Texte du hero à gauche, pas au centre */
 .hero-copy { text-align: left; }
 .hero-copy .eyebrow { justify-content: flex-start; }

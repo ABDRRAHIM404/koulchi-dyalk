@@ -324,26 +324,32 @@
     var heroVideoIndex = 0;
     // Numéro de la vidéo suivante
     var heroNextIndex = 1;
-    // Vrai quand on attend que la vidéo suivante soit prête
+    // Vrai quand on attend que la vidéo suivante soit prête, ou quand le fondu est en cours
     var heroWaiting = false;
-    // Passe à la vidéo suivante, en fondu (seulement quand elle est prête à jouer)
+    // Passe à la vidéo suivante, en fondu : la nouvelle vidéo apparaît par-dessus l'ancienne,
+    // et l'ancienne reste bien visible jusqu'à la fin du fondu (sinon l'écran devient noir au milieu)
     function heroDoSwitch() {
-      heroStandby.play();
-      heroStandby.classList.add("hero-video-active");
-      heroActive.classList.remove("hero-video-active");
       var heroOld = heroActive;
-      heroActive = heroStandby;
-      heroStandby = heroOld;
-      heroVideoIndex = heroNextIndex;
-      heroNextIndex = heroNextIndex + 1;
-      if (heroNextIndex >= heroVideos.length) {
-        heroNextIndex = 0;
-      }
-      // La vidéo qui vient de finir prépare la vidéo d'après
-      heroStandby.pause();
-      heroStandby.src = heroVideos[heroNextIndex];
-      heroStandby.load();
-      heroWaiting = false;
+      var heroNew = heroStandby;
+      heroNew.play();
+      // La nouvelle vidéo passe au-dessus et apparaît en fondu (1 seconde)
+      heroNew.classList.add("hero-video-active");
+      // Après le fondu, on cache l'ancienne vidéo (elle est sous la nouvelle, donc invisible)
+      setTimeout(function () {
+        heroOld.classList.remove("hero-video-active");
+        heroOld.pause();
+        heroActive = heroNew;
+        heroStandby = heroOld;
+        heroVideoIndex = heroNextIndex;
+        heroNextIndex = heroNextIndex + 1;
+        if (heroNextIndex >= heroVideos.length) {
+          heroNextIndex = 0;
+        }
+        // La vidéo qui vient de finir prépare la vidéo d'après
+        heroStandby.src = heroVideos[heroNextIndex];
+        heroStandby.load();
+        heroWaiting = false;
+      }, 1000);
     }
     // Demande le passage à la vidéo suivante : on attend qu'elle soit prête, sinon écran noir
     function heroRequestSwitch() {
@@ -352,11 +358,12 @@
       }
       // Prête quand le navigateur a assez de vidéo pour jouer (readyState 3 ou plus)
       if (heroStandby.readyState >= 3) {
+        heroWaiting = true;
         heroDoSwitch();
       } else {
         heroWaiting = true;
         // On attend que la vidéo suivante soit prête, puis on fait le fondu
-        heroStandby.addEventListener("canplay", heroDoSwitch, { once: true });
+        heroStandby.addEventListener("canplay", function () { heroDoSwitch(); }, { once: true });
       }
     }
     // Quand la vidéo qui joue est presque finie (2 secondes avant la fin), on demande le passage

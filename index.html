@@ -72,7 +72,7 @@
   <main>
     <section class="hero" id="accueil">
       <!-- TEST vidéo hero : 4 vidéos Belfaa, 1080p, sans son, l'une après l'autre, en boucle. Haut coupé pour retirer les 3 labels, logo flouté. Fichier à mettre dans assets/videos/ (hero-belfaa-10s-1080.mp4 + hero-poster-1080.jpg). À retirer si l'équipe n'aime pas. -->
-      <video id="hero-video-a" class="hero-video hero-video-active" src="assets/videos/hero-belfaa-10s-1080.mp4" autoplay muted playsinline preload="auto" aria-hidden="true"></video>
+      <video id="hero-video-a" class="hero-video hero-video-active" src="assets/videos/hero-belfaa-10s-1080.mp4" autoplay muted playsinline aria-hidden="true"></video>
       <video id="hero-video-b" class="hero-video" src="assets/videos/hero-belfaa-2-1080.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
       <div class="hero-video-overlay" aria-hidden="true"></div>
       <div class="hero-glow hero-glow-one"></div>
@@ -324,66 +324,42 @@
     var heroVideoIndex = 0;
     // Numéro de la vidéo suivante
     var heroNextIndex = 1;
-    // Vrai quand on attend que la vidéo suivante soit prête, ou quand le fondu est en cours
-    var heroWaiting = false;
-    // Passe à la vidéo suivante, en fondu : la nouvelle vidéo apparaît par-dessus l'ancienne,
-    // et l'ancienne reste bien visible jusqu'à la fin du fondu (sinon l'écran devient noir au milieu)
-    function heroDoSwitch() {
-      var heroOld = heroActive;
-      var heroNew = heroStandby;
-      heroNew.play();
-      // La nouvelle vidéo passe au-dessus et apparaît en fondu (1 seconde)
-      heroNew.classList.add("hero-video-active");
-      // Après le fondu, on cache l'ancienne vidéo (elle est sous la nouvelle, donc invisible)
-      setTimeout(function () {
-        heroOld.classList.remove("hero-video-active");
-        heroOld.pause();
-        heroActive = heroNew;
-        heroStandby = heroOld;
-        heroVideoIndex = heroNextIndex;
-        heroNextIndex = heroNextIndex + 1;
-        if (heroNextIndex >= heroVideos.length) {
-          heroNextIndex = 0;
-        }
-        // La vidéo qui vient de finir prépare la vidéo d'après
-        heroStandby.preload = "auto";
-        heroStandby.src = heroVideos[heroNextIndex];
-        heroStandby.load();
-        heroWaiting = false;
-      }, 1000);
-    }
-    // Demande le passage à la vidéo suivante : on attend qu'elle soit prête, sinon écran noir
-    function heroRequestSwitch() {
-      if (heroWaiting) {
+    // Vrai quand on est déjà en train de passer à la vidéo suivante
+    var heroSwitching = false;
+    // Passe à la vidéo suivante, en fondu (la suivante est déjà téléchargée)
+    function heroNextVideo() {
+      if (heroSwitching) {
         return;
       }
-      // Prête quand le navigateur a assez de vidéo pour jouer (readyState 3 ou plus)
-      if (heroStandby.readyState >= 3) {
-        heroWaiting = true;
-        heroDoSwitch();
-      } else {
-        heroWaiting = true;
-        // Pas encore prête : on vérifie toutes les 500 ms jusqu'à ce qu'elle le soit,
-        // puis on fait le fondu (on ne rate pas le signal comme avec un seul "canplay")
-        var heroWaitTimer = setInterval(function () {
-          if (heroStandby.readyState >= 3) {
-            clearInterval(heroWaitTimer);
-            heroDoSwitch();
-          }
-        }, 500);
+      heroSwitching = true;
+      heroStandby.play();
+      heroStandby.classList.add("hero-video-active");
+      heroActive.classList.remove("hero-video-active");
+      var heroOld = heroActive;
+      heroActive = heroStandby;
+      heroStandby = heroOld;
+      heroVideoIndex = heroNextIndex;
+      heroNextIndex = heroNextIndex + 1;
+      if (heroNextIndex >= heroVideos.length) {
+        heroNextIndex = 0;
       }
+      // La vidéo qui vient de finir prépare la vidéo d'après
+      heroStandby.pause();
+      heroStandby.src = heroVideos[heroNextIndex];
+      heroStandby.load();
+      heroSwitching = false;
     }
-    // Quand la vidéo qui joue est presque finie (2 secondes avant la fin), on demande le passage
+    // Quand la vidéo qui joue est presque finie, on passe à la suivante
     function heroCheckEnd(video) {
-      if (video === heroActive && video.duration && video.currentTime > video.duration - 2) {
-        heroRequestSwitch();
+      if (video.duration && video.currentTime > video.duration - 1) {
+        heroNextVideo();
       }
     }
     heroVideoA.addEventListener("timeupdate", function () { heroCheckEnd(heroVideoA); });
     heroVideoB.addEventListener("timeupdate", function () { heroCheckEnd(heroVideoB); });
     // Au cas où la vidéo se termine avant le fondu, on passe quand même à la suivante
-    heroVideoA.addEventListener("ended", heroRequestSwitch);
-    heroVideoB.addEventListener("ended", heroRequestSwitch);
+    heroVideoA.addEventListener("ended", heroNextVideo);
+    heroVideoB.addEventListener("ended", heroNextVideo);
   </script>
 </body>
 </html>

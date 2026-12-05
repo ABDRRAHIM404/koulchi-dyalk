@@ -1746,8 +1746,8 @@ svg {
 .hero-description, .hero-note { color: #f7ead9; }
 .hero-copy .eyebrow { color: #ffebd6; }
 
-/* Bouton "En savoir plus" : couleurs inversées au repos (fond vert foncé, texte blanc), sinon invisible sur la vidéo claire */
-/* Au repos : fond vert foncé, texte blanc */
-.hero-actions .button-outline { background: var(--green-dark); color: #ffffff; border-color: transparent; }
+/* Bouton "En savoir plus" : couleurs inversées au repos (fond sauge, texte blanc), sinon invisible sur la vidéo claire */
+/* Au repos : fond sauge, texte blanc */
+.hero-actions .button-outline { background: var(--green); color: #ffffff; border-color: transparent; }
 /* Au survol : fond blanc, texte vert foncé (comme avant) */
 .hero-actions .button-outline:hover { background: rgba(255, 255, 255, 0.92); color: var(--green-dark); }

@@ -72,9 +72,9 @@
 
   <main>
     <section class="hero" id="accueil">
-      <!-- TEST vidéo hero : 4 vidéos Belfaa, 1080p, sans son, l'une après l'autre, en boucle. Haut coupé pour retirer les 3 labels, logo flouté. Fichier à mettre dans assets/videos/ (hero-belfaa-10s-1080.mp4 + hero-poster-1080.jpg). À retirer si l'équipe n'aime pas. -->
-      <video id="hero-video-a" class="hero-video hero-video-active" src="assets/videos/hero-belfaa-10s-1080.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
-      <video id="hero-video-b" class="hero-video" src="assets/videos/hero-belfaa-2-1080.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+      <!-- TEST vidéo hero : une seule boucle Belfaa, 720p, sans son. Haut coupé pour retirer les 3 labels, logo flouté. À retirer si l'équipe n'aime pas. -->
+      <!-- Une seule vidéo hero en boucle (720p, 10 s, 2,3 Mo) + affiche. Sur téléphone, la vidéo ne se charge pas : seule l'affiche s'affiche. -->
+      <video id="hero-video" class="hero-video" autoplay muted loop playsinline poster="assets/videos/hero-poster-720.jpg" aria-hidden="true"><source src="assets/videos/hero-belfaa-loop-720.mp4" type="video/mp4" media="(min-width: 781px)"></video>
       <div class="hero-video-overlay" aria-hidden="true"></div>
       <div class="hero-glow hero-glow-one"></div>
       <div class="hero-glow hero-glow-two"></div>

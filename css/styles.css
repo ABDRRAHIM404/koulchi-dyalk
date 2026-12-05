@@ -765,8 +765,9 @@ svg {
 .mission-header > p:not(.eyebrow) {
   margin: 0 0 14px;
   color: var(--text-brown);
-  font-size: 12px;
-  line-height: 1.75;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.7;
 }
 /* Pour qui : habitants, commerçants, artisans, étudiants, associations */
 .mission-audience {

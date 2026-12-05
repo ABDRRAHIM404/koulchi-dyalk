@@ -1,6 +1,7 @@
 // js/components.js : scripts des composants partagés (header, navbar, footer)
 // 1. Charge le header et le footer dans la page (voir README, méthode facile)
 // 2. Ligne orange qui glisse sous les liens du menu
+// 3. Ferme le menu mobile quand on touche un lien dedans
 
 // Charge un composant dans la page
 // place : l'endroit vide dans la page (ex : "#site-header")
@@ -15,8 +16,9 @@ function loadComponent(place, file) {
     .then(function (html) {
       var page = new DOMParser().parseFromString(html, "text/html");
       spot.innerHTML = page.body.innerHTML;
-      // Le menu vient d'arriver : la ligne peut glisser
+      // Le menu vient d'arriver : la ligne peut glisser, et le menu mobile peut se fermer
       setupNavLine();
+      setupMobileMenu();
     })
     .catch(function () {
       console.log("Composant non chargé : " + file + " (ouvrir la page avec Live Server)");
@@ -56,6 +58,21 @@ function setupNavLine() {
   });
 }
 
+// Ferme le menu mobile quand on touche un lien dedans
+// (le menu est un <details> : il reste ouvert tant qu'on ne retire pas « open »)
+function setupMobileMenu() {
+  var mobileMenu = document.querySelector(".mobile-menu");
+  if (!mobileMenu) {
+    return;
+  }
+  var mobileLinks = mobileMenu.querySelectorAll("nav a");
+  mobileLinks.forEach(function (link) {
+    link.addEventListener("click", function () {
+      mobileMenu.removeAttribute("open");
+    });
+  });
+}
+
 // Charge le header et le footer, si la page a un emplacement vide pour eux
 // Le chemin du fichier est écrit dans la page :
 // <div id="site-header" data-file="../components/header.html"></div>
@@ -70,3 +87,4 @@ if (footerSpot) {
 
 // Si le menu est déjà dans la page (ex : index.html), la ligne glisse tout de suite
 setupNavLine();
+setupMobileMenu();

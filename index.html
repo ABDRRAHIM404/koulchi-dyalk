@@ -362,8 +362,14 @@
         heroDoSwitch();
       } else {
         heroWaiting = true;
-        // On attend que la vidéo suivante soit prête, puis on fait le fondu
-        heroStandby.addEventListener("canplay", function () { heroDoSwitch(); }, { once: true });
+        // Pas encore prête : on vérifie toutes les 500 ms jusqu'à ce qu'elle le soit,
+        // puis on fait le fondu (on ne rate pas le signal comme avec un seul "canplay")
+        var heroWaitTimer = setInterval(function () {
+          if (heroStandby.readyState >= 3) {
+            clearInterval(heroWaitTimer);
+            heroDoSwitch();
+          }
+        }, 500);
       }
     }
     // Quand la vidéo qui joue est presque finie (2 secondes avant la fin), on demande le passage

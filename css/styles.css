@@ -8,8 +8,7 @@
   --green: #87a96b; /* vert sauge, utilise plus sur le site */
   --text-brown: #5a3e2b; /* texte du corps */
   --accent: #f28500; /* Tangerine, accent principal */
-  --accent-dark: #de7d00; /* Tangerine fonce, survol des boutons */
-  --accent-text: #9c4a00; /* orange foncé pour le texte sur fond clair */
+  --accent-dark: #c66a00; /* Tangerine fonce, survol des boutons */
   --accent-soft: #ffebd6; /* Tangerine tres clair, fonds de survol */
   --background-beige: #f8e8c9; /* fond creme chaud */
 
@@ -187,7 +186,7 @@ svg {
   border: 1px solid transparent;
   border-radius: 999px;
   background: var(--accent); /* bouton principal, orange */
-  color: var(--brown-deep); /* texte brun foncé sur orange */
+  color: white;
   font-size: 13px;
   font-weight: 800;
   box-shadow: 0 7px 16px rgba(242, 133, 0, 0.16);
@@ -199,7 +198,7 @@ svg {
 .button:hover {
   transform: translateY(-2px);
   background: var(--accent-dark); /* bouton principal au survol, orange fonce */
-  box-shadow: 0 10px 20px rgba(222, 125, 0, 0.18);
+  box-shadow: 0 10px 20px rgba(198, 106, 0, 0.18);
 }
 .button svg {
   width: 16px;
@@ -355,7 +354,7 @@ svg {
 }
 .eyebrow {
   margin: 0 0 12px;
-  color: var(--accent-text); /* sur-titre de section, orange foncé */ /* sur-titre de section, orange */
+  color: var(--accent); /* sur-titre de section, orange */
   font-size: 13px;
   font-weight: 850;
   letter-spacing: 0.09em;
@@ -753,7 +752,7 @@ svg {
   letter-spacing: -0.8px;
 }
 .mission-header h2 em {
-  color: var(--accent-text); /* mot mis en avant, mission, orange foncé */ /* mot mis en avant, mission, orange */
+  color: var(--accent); /* mot mis en avant, mission, orange */
   font-style: normal;
 }
 .mission-header > p:not(.eyebrow) {
@@ -836,7 +835,7 @@ svg {
   place-items: center;
   border-radius: 50%;
   background: var(--accent-soft); /* pastille valeur, orange clair */
-  color: var(--accent-text);
+  color: var(--accent);
 }
 .value-icon-green {
   background: var(--green-soft);
@@ -880,7 +879,7 @@ svg {
   margin: 0 auto 14px;
   border-radius: 50%;
   background: var(--accent-soft);
-  color: var(--accent-text);
+  color: var(--accent-dark);
   font-size: 20px;
   font-weight: 800;
 }
@@ -917,7 +916,7 @@ svg {
   margin: 0 auto 12px;
   border-radius: 50%;
   background: var(--accent-soft);
-  color: var(--accent-text);
+  color: var(--accent-dark);
   font-size: 18px;
   font-weight: 800;
 }
@@ -973,7 +972,7 @@ svg {
   text-decoration: none;
 }
 .contact-item a:hover {
-  color: var(--accent-text);
+  color: var(--accent);
 }
 /* Email et téléphone en boutons */
 .contact-buttons {
@@ -1157,7 +1156,7 @@ svg {
   place-items: center;
   border: 0;
   background: var(--accent); /* bouton newsletter, orange */
-  color: var(--brown-deep); /* texte brun foncé sur orange */
+  color: white;
   cursor: pointer;
 }
 .newsletter-form button svg {
@@ -1197,7 +1196,7 @@ svg {
   color: var(--text-brown);
 }
 .footer-languages a:first-child {
-  color: var(--accent-text); /* langue active, orange foncé */ /* langue active, orange */
+  color: var(--accent); /* langue active, orange */
   font-weight: 850;
 }
 .back-top {
@@ -1207,7 +1206,7 @@ svg {
   place-items: center;
   border-radius: 9px;
   background: var(--accent); /* bouton retour en haut, orange */
-  color: var(--brown-deep); /* texte brun foncé sur orange */
+  color: white;
   font-size: 19px;
   font-weight: 800;
 }

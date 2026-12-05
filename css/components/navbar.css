@@ -99,6 +99,7 @@ svg {
 
 /* Navbar */
 .main-nav {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -122,19 +123,20 @@ svg {
   height: 15px;
   color: var(--green-deep); /* icone nav, vert */
 }
-.nav-link:hover,
-.nav-link.active {
-  color: var(--green-deep); /* lien nav actif/survol, vert */
+.nav-link:hover {
+  color: var(--green-deep); /* lien nav au survol, vert */
 }
-.nav-link.active::after {
-  content: "";
+/* Ligne orange qui glisse sous les liens du menu au survol (déplacée par js/components.js) */
+.nav-line {
   position: absolute;
-  height: 3px;
-  border-radius: 9px;
-  background: var(--green-deep); /* soulignement nav actif, vert */
   bottom: 2px;
   left: 0;
-  right: 0;
+  width: 0;
+  height: 3px;
+  border-radius: 9px;
+  background: var(--accent); /* orange Tangerine */
+  opacity: 0;
+  transition: left 0.3s ease, width 0.3s ease, opacity 0.2s ease;
 }
 .mobile-menu {
   display: none;

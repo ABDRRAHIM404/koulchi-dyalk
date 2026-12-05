@@ -2,7 +2,7 @@
    Palette finale (decidee 1 dec 2026, confirmee 2 dec 2026) :
    - Accent : Tangerine #F28500 (choisi par Hind, 3 dec 2026)
    - Vert sauge #87A96B, utilise plus sur le site (dec 3)
-   - Fond : creme chaud #FBF7F0
+   - Fond : creme chaud #F8E8C9
    - Texte : brun, titres #382303, corps #5A3E2B */
 :root {
   --green: #87a96b; /* vert sauge, utilise plus sur le site */
@@ -10,7 +10,7 @@
   --accent: #f28500; /* Tangerine, accent principal */
   --accent-dark: #c66a00; /* Tangerine fonce, survol des boutons */
   --accent-soft: #ffebd6; /* Tangerine tres clair, fonds de survol */
-  --background-beige: #fbf7f0; /* fond creme chaud */
+  --background-beige: #f8e8c9; /* fond creme chaud */
 
   --green-deep: #5f7f49;
   --green-dark: #35543b;
@@ -95,7 +95,7 @@ svg {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(251, 247, 240, 0.93);
+  background: rgba(248, 232, 201, 0.93);
   border-bottom: 1px solid rgba(90, 62, 43, 0.07);
   backdrop-filter: blur(16px);
 }
@@ -317,7 +317,7 @@ svg {
       rgba(255, 255, 255, 0.95),
       transparent 36%
     ),
-    linear-gradient(115deg, #fbf3e8 0%, #fbf7f0 50%, #f1e6d5 100%);
+    linear-gradient(115deg, #fbf3e8 0%, #f8e8c9 50%, #f1e6d5 100%);
 }
 .hero::before {
   content: "";
@@ -650,11 +650,6 @@ svg {
     box-shadow 0.22s ease,
     border-color 0.22s ease;
 }
-.service-card-featured {
-  grid-column: span 3;
-  border-top-color: var(--accent); /* bordure orange en haut de la carte mise en avant */
-  background: linear-gradient(145deg, #ffedd6, #ffebd6);
-}
 .service-card:hover {
   transform: translateY(-5px);
   border-color: rgba(135, 169, 107, 0.65);
@@ -701,10 +696,6 @@ svg {
 .service-visual svg {
   width: 48px;
   height: 48px;
-}
-.service-card-featured .service-visual {
-  background: rgba(255, 255, 255, 0.55); /* panneau de la carte mise en avant */
-  color: var(--accent-dark);
 }
 .service-icon {
   width: 54px;
@@ -1520,8 +1511,7 @@ svg {
   .service-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .service-card,
-  .service-card-featured {
+  .service-card {
     grid-column: span 1;
   }
   .service-card:last-child {

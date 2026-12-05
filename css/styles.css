@@ -1745,3 +1745,7 @@ svg {
 .hero h1, .hero-lead { color: #ffffff; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35); }
 .hero-description, .hero-note { color: #f7ead9; }
 .hero-copy .eyebrow { color: #ffebd6; }
+
+/* Bouton "En savoir plus" : fond blanc presque opaque, sinon invisible sur la vidéo claire */
+.hero-actions .button-outline { background: rgba(255, 255, 255, 0.92); color: var(--green-dark); border-color: transparent; }
+.hero-actions .button-outline:hover { background: #ffffff; }

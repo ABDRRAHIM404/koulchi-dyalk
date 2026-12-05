@@ -987,6 +987,13 @@ svg {
 .contact-item a:hover {
   color: var(--accent);
 }
+/* Email et téléphone en boutons */
+.contact-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
 .contact-form {
   display: flex;
   flex-direction: column;

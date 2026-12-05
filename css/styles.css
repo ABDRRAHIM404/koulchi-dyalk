@@ -949,6 +949,80 @@ svg {
   line-height: 1.5;
 }
 
+/* Contact : infos + formulaire simple */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  max-width: 860px;
+  margin: 0 auto;
+  text-align: left;
+}
+.contact-info > p {
+  margin: 0 0 20px;
+  color: var(--text-brown);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.contact-item {
+  margin-bottom: 16px;
+}
+.contact-item span {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--brown-muted);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.contact-item a,
+.contact-item p {
+  margin: 0;
+  color: var(--brown-deep);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.contact-item a:hover {
+  color: var(--accent);
+}
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 20px;
+  border: 1px solid #eee3d5;
+  border-radius: 20px;
+  background: var(--cream);
+}
+.contact-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--brown-deep);
+  font-size: 13px;
+  font-weight: 700;
+}
+.contact-form input,
+.contact-form textarea {
+  padding: 10px 12px;
+  border: 1px solid #e3d5c3;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--brown-deep);
+  font-family: inherit;
+  font-size: 14px;
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+.contact-form .button {
+  align-self: flex-start;
+}
+
 /* Footer */
 .site-footer {
   background: var(--green-dark);
@@ -1292,6 +1366,9 @@ svg {
   }
   .team-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .contact-grid {
+    grid-template-columns: 1fr;
   }
   .footer-grid {
     grid-template-columns: 1fr 1fr;

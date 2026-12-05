@@ -40,6 +40,7 @@ html {
 }
 body {
   margin: 0;
+  font-size: 16px;
   background: var(--background-beige);
   color: var(--text-brown);
   font-family:
@@ -175,10 +176,10 @@ svg {
 .button-small {
   min-height: 39px;
   padding-inline: 16px;
-  font-size: 11px;
+  font-size: 13px;
 }
 .user-dot {
-  font-size: 11px;
+  font-size: 13px;
   color: #eaf0e3;
 }
 .button-arrow {
@@ -238,7 +239,7 @@ svg {
 }
 .more-group-title {
   margin: 8px 12px 4px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.6px;
   text-transform: uppercase;

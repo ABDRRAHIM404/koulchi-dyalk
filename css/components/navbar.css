@@ -39,6 +39,7 @@ html {
 }
 body {
   margin: 0;
+  font-size: 16px;
   background: var(--background-beige);
   color: var(--text-brown);
   font-family:
@@ -113,7 +114,7 @@ svg {
   position: relative;
   padding: 12px 0;
   color: #604936;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   white-space: nowrap;
   transition: color 0.2s ease;
@@ -208,7 +209,7 @@ svg {
 /* Titres de groupe et langues, comme dans le menu « Plus » */
 .more-group-title {
   margin: 8px 12px 4px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.6px;
   text-transform: uppercase;

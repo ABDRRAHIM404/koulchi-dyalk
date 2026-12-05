@@ -6,7 +6,8 @@
   --brown: #5A3E2B; /* body text */
   --brown-deep: #382303; /* headings */
   --orange: #F28500; /* Tangerine accent — main buttons, nav, hero highlights */
-  --orange-dark: #C66A00; /* main button hover */
+  --orange-dark: #DE7D00; /* main button hover */
+  --orange-text: #9C4A00; /* dark orange for text on light backgrounds */
   --orange-soft: #FFEBD6; /* light Tangerine backgrounds, menu hover, value pastilles */
   --beige: #FBF7F0; /* page background */
 }

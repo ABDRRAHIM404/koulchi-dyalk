@@ -90,10 +90,10 @@ function setupMoreMenu() {
   });
 }
 
-// Langue dans le menu « Plus » : on marque la langue choisie et on la garde en mémoire
-// (la vraie traduction arrive avec le travail multilingue, TA-12)
+// Langue dans les menus (menu « Plus » et menu mobile) : on marque la langue choisie
+// et on la garde en mémoire (la vraie traduction arrive avec le travail multilingue, TA-12)
 function setupMoreLanguages() {
-  var langButtons = document.querySelectorAll(".more-menu [data-lang]");
+  var langButtons = document.querySelectorAll("[data-lang]");
   if (langButtons.length === 0) {
     return;
   }

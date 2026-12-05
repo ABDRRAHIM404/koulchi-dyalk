@@ -273,13 +273,21 @@ svg {
   background: var(--cream);
   box-shadow: var(--shadow);
 }
-.mobile-menu nav a {
+.mobile-menu nav a,
+.mobile-menu nav button {
   padding: 11px 12px;
   border-radius: 9px;
   font-size: 13px;
   font-weight: 700;
+  font-family: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
 }
-.mobile-menu nav a:hover {
+.mobile-menu nav a:hover,
+.mobile-menu nav button:hover {
   background: var(--accent-soft); /* menu mobile au survol, orange clair */
 }
 

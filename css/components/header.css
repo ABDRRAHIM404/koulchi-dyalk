@@ -15,7 +15,8 @@
   --green: #87a96b; /* vert sauge, utilise plus sur le site */
   --text-brown: #5a3e2b; /* texte du corps */
   --accent: #f28500; /* Tangerine, accent principal */
-  --accent-dark: #c66a00; /* Tangerine fonce, survol des boutons */
+  --accent-dark: #de7d00; /* Tangerine fonce, survol des boutons */
+  --accent-text: #9c4a00; /* orange foncé pour le texte sur fond clair */
   --accent-soft: #ffebd6; /* Tangerine tres clair, fonds de survol */
   --background-beige: #fbf7f0; /* fond creme chaud */
 
@@ -155,7 +156,7 @@ svg {
   border: 1px solid transparent;
   border-radius: 999px;
   background: var(--accent); /* bouton principal, orange */
-  color: white;
+  color: var(--brown-deep); /* texte brun foncé sur orange */
   font-size: 13px;
   font-weight: 800;
   box-shadow: 0 7px 16px rgba(242, 133, 0, 0.16);
@@ -167,7 +168,7 @@ svg {
 .button:hover {
   transform: translateY(-2px);
   background: var(--accent-dark); /* bouton principal au survol, orange fonce */
-  box-shadow: 0 10px 20px rgba(198, 106, 0, 0.18);
+  box-shadow: 0 10px 20px rgba(222, 125, 0, 0.18);
 }
 .button svg {
   width: 16px;

@@ -14,7 +14,8 @@
   --green: #87a96b; /* vert sauge, utilise plus sur le site */
   --text-brown: #5a3e2b; /* texte du corps */
   --accent: #f28500; /* Tangerine, accent principal */
-  --accent-dark: #c66a00; /* Tangerine fonce, survol des boutons */
+  --accent-dark: #de7d00; /* Tangerine fonce, survol des boutons */
+  --accent-text: #9c4a00; /* orange foncé pour le texte sur fond clair */
   --accent-soft: #ffebd6; /* Tangerine tres clair, fonds de survol */
   --background-beige: #fbf7f0; /* fond creme chaud */
 

@@ -9,7 +9,8 @@
   --green: #87a96b; /* vert sauge, utilise plus sur le site */
   --text-brown: #5a3e2b; /* texte du corps */
   --accent: #f28500; /* Tangerine, accent principal */
-  --accent-dark: #c66a00; /* Tangerine fonce, survol des boutons */
+  --accent-dark: #de7d00; /* Tangerine fonce, survol des boutons */
+  --accent-text: #9c4a00; /* orange foncé pour le texte sur fond clair */
   --accent-soft: #ffebd6; /* Tangerine tres clair, fonds de survol */
   --background-beige: #f8e8c9; /* fond creme chaud */
 
@@ -257,7 +258,7 @@ svg {
   place-items: center;
   border: 0;
   background: var(--accent); /* bouton newsletter, orange */
-  color: white;
+  color: var(--brown-deep); /* texte brun foncé sur orange */
   cursor: pointer;
 }
 .newsletter-form button svg {
@@ -297,7 +298,7 @@ svg {
   color: var(--text-brown);
 }
 .footer-languages a:first-child {
-  color: var(--accent); /* langue active, orange */
+  color: var(--accent-text); /* langue active, orange foncé */ /* langue active, orange */
   font-weight: 850;
 }
 .back-top {
@@ -307,7 +308,7 @@ svg {
   place-items: center;
   border-radius: 9px;
   background: var(--accent); /* bouton retour en haut, orange */
-  color: white;
+  color: var(--brown-deep); /* texte brun foncé sur orange */
   font-size: 19px;
   font-weight: 800;
 }

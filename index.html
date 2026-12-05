@@ -72,7 +72,8 @@
   <main>
     <section class="hero" id="accueil">
       <!-- TEST vidéo hero : 4 vidéos Belfaa, 1080p, sans son, l'une après l'autre, en boucle. Haut coupé pour retirer les 3 labels, logo flouté. Fichier à mettre dans assets/videos/ (hero-belfaa-10s-1080.mp4 + hero-poster-1080.jpg). À retirer si l'équipe n'aime pas. -->
-      <video id="hero-video" class="hero-video" src="assets/videos/hero-belfaa-10s-1080.mp4" autoplay muted playsinline aria-hidden="true"></video>
+      <video id="hero-video-a" class="hero-video hero-video-active" src="assets/videos/hero-belfaa-10s-1080.mp4" autoplay muted playsinline aria-hidden="true"></video>
+      <video id="hero-video-b" class="hero-video" src="assets/videos/hero-belfaa-2-1080.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
       <div class="hero-video-overlay" aria-hidden="true"></div>
       <div class="hero-glow hero-glow-one"></div>
       <div class="hero-glow hero-glow-two"></div>
@@ -304,7 +305,7 @@
     </div>
   </footer>
 
-  <!-- TEST vidéo hero : joue les 4 vidéos l'une après l'autre, en boucle -->
+  <!-- TEST vidéo hero : joue les 4 vidéos l'une après l'autre, en fondu, en boucle -->
   <script>
     // Liste des 4 vidéos hero, dans l'ordre (1 = 19-29 s, 2 = 3:57-4:17, 3 = 6:04-6:21, 4 = 6:37-6:57)
     var heroVideos = [
@@ -313,20 +314,52 @@
       "assets/videos/hero-belfaa-3-1080.mp4",
       "assets/videos/hero-belfaa-4-1080.mp4"
     ];
-    // Numéro de la vidéo en cours (0 = première vidéo)
+    // Les 2 balises vidéo du hero (une joue, l'autre prépare la suivante)
+    var heroVideoA = document.getElementById("hero-video-a");
+    var heroVideoB = document.getElementById("hero-video-b");
+    // Vidéo qui joue maintenant, et vidéo qui prépare la suivante
+    var heroActive = heroVideoA;
+    var heroStandby = heroVideoB;
+    // Numéro de la vidéo qui joue maintenant (0 = première vidéo)
     var heroVideoIndex = 0;
-    // La balise vidéo du hero
-    var heroVideo = document.getElementById("hero-video");
-    // Quand une vidéo se termine, on charge la suivante (une seule vidéo téléchargée à la fois)
-    heroVideo.addEventListener("ended", function () {
-      heroVideoIndex = heroVideoIndex + 1;
-      if (heroVideoIndex >= heroVideos.length) {
-        heroVideoIndex = 0;
+    // Numéro de la vidéo suivante
+    var heroNextIndex = 1;
+    // Vrai quand on est déjà en train de passer à la vidéo suivante
+    var heroSwitching = false;
+    // Passe à la vidéo suivante, en fondu (la suivante est déjà téléchargée)
+    function heroNextVideo() {
+      if (heroSwitching) {
+        return;
       }
-      heroVideo.src = heroVideos[heroVideoIndex];
-      heroVideo.load();
-      heroVideo.play();
-    });
+      heroSwitching = true;
+      heroStandby.play();
+      heroStandby.classList.add("hero-video-active");
+      heroActive.classList.remove("hero-video-active");
+      var heroOld = heroActive;
+      heroActive = heroStandby;
+      heroStandby = heroOld;
+      heroVideoIndex = heroNextIndex;
+      heroNextIndex = heroNextIndex + 1;
+      if (heroNextIndex >= heroVideos.length) {
+        heroNextIndex = 0;
+      }
+      // La vidéo qui vient de finir prépare la vidéo d'après
+      heroStandby.pause();
+      heroStandby.src = heroVideos[heroNextIndex];
+      heroStandby.load();
+      heroSwitching = false;
+    }
+    // Quand la vidéo qui joue est presque finie, on passe à la suivante
+    function heroCheckEnd(video) {
+      if (video.duration && video.currentTime > video.duration - 1) {
+        heroNextVideo();
+      }
+    }
+    heroVideoA.addEventListener("timeupdate", function () { heroCheckEnd(heroVideoA); });
+    heroVideoB.addEventListener("timeupdate", function () { heroCheckEnd(heroVideoB); });
+    // Au cas où la vidéo se termine avant le fondu, on passe quand même à la suivante
+    heroVideoA.addEventListener("ended", heroNextVideo);
+    heroVideoB.addEventListener("ended", heroNextVideo);
   </script>
 </body>
 </html>

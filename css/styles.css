@@ -644,7 +644,6 @@ svg {
   text-align: center;
   padding: 16px 14px 14px;
   border: 1px solid #eee3d5;
-  border-top: 4px solid var(--green); /* bordure sauge en haut de la carte module */
   border-radius: 20px;
   background: linear-gradient(
     145deg,
@@ -881,7 +880,6 @@ svg {
 .step-card {
   padding: 24px 20px;
   border: 1px solid #eee3d5;
-  border-top: 4px solid var(--accent); /* étape, orange */
   border-radius: 20px;
   background: var(--cream);
   text-align: center;

@@ -335,7 +335,12 @@
       heroSwitching = true;
       var heroOld = heroActive;
       var heroNew = heroStandby;
-      heroNew.play();
+      var heroPlay = heroNew.play();
+      if (heroPlay && heroPlay.catch) {
+        heroPlay.catch(function () {
+          setTimeout(function () { heroNew.play(); }, 500);
+        });
+      }
       // La nouvelle vidéo passe au-dessus et apparaît en fondu (1 seconde)
       heroNew.classList.add("hero-video-active");
       // Après le fondu, on cache l'ancienne vidéo (elle est sous la nouvelle, donc invisible)
@@ -364,9 +369,9 @@
     }
     heroVideoA.addEventListener("timeupdate", function () { heroCheckEnd(heroVideoA); });
     heroVideoB.addEventListener("timeupdate", function () { heroCheckEnd(heroVideoB); });
-    // Au cas où la vidéo se termine avant le fondu, on passe quand même à la suivante
-    heroVideoA.addEventListener("ended", heroNextVideo);
-    heroVideoB.addEventListener("ended", heroNextVideo);
+    // Pas de "ended" ici : le passage se fait déjà 1 seconde avant la fin.
+    // "ended" arrivait en même temps que la fin du fondu et déclenchait un 2e passage
+    // tout de suite (vidéo 2 -> vidéo 3 -> vidéo 4), et la vidéo 4 gelait sur sa 1re image.
   </script>
 </body>
 </html>

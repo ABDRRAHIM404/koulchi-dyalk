@@ -34,8 +34,19 @@ function setupNavLine() {
   // Quand la souris arrive sur un lien : la ligne glisse sous ce lien
   navLinks.forEach(function (link) {
     link.addEventListener("mouseenter", function () {
-      navLine.style.left = link.offsetLeft + "px";
-      navLine.style.width = link.offsetWidth + "px";
+      // Si la ligne est cachée, elle apparaît directement sous ce lien,
+      // sans glisser depuis un autre lien (ou depuis le bord)
+      if (navLine.style.opacity !== "1") {
+        navLine.style.transition = "none";
+        navLine.style.left = link.offsetLeft + "px";
+        navLine.style.width = link.offsetWidth + "px";
+        void navLine.offsetWidth;
+        navLine.style.transition = "";
+      } else {
+        // La ligne est déjà visible : elle glisse jusqu'à ce lien
+        navLine.style.left = link.offsetLeft + "px";
+        navLine.style.width = link.offsetWidth + "px";
+      }
       navLine.style.opacity = "1";
     });
   });

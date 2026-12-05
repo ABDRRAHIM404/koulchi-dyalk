@@ -610,10 +610,7 @@ svg {
 .heading-line:last-of-type {
   transform: rotate(180deg);
 }
-/* Nos services (maquette B) : fond crème #FFF1E1, titre à gauche + intro à droite */
-.services {
-  background: #FFF1E1;
-}
+/* Nos services (maquette B) : titre à gauche + intro à droite */
 .services-heading {
   justify-content: space-between;
   align-items: flex-end;
@@ -664,14 +661,42 @@ svg {
   box-shadow: var(--shadow);
 }
 .service-visual {
+  position: relative;
   width: 100%;
-  height: 110px;
+  height: 140px;
   display: grid;
   place-items: center;
   margin-bottom: 14px;
   border-radius: 14px;
+  overflow: hidden;
   background: var(--green-soft); /* panneau illustré de la carte, fond sauge clair */
   color: var(--green-deep);
+}
+/* Boucle des photos d'une carte : une photo visible, les autres cachées, fondu entre elles */
+.service-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.service-photo-active {
+  opacity: 1;
+}
+/* Nom de la catégorie de la photo affichée, en bas à gauche de la photo */
+.service-category {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 1;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--brown-deep);
+  font-size: 11px;
+  font-weight: 800;
 }
 .service-visual svg {
   width: 48px;

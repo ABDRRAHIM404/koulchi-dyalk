@@ -93,3 +93,16 @@ if (heroSection && "IntersectionObserver" in window) {
   });
   heroObserver.observe(heroSection);
 }
+
+// Boucle des photos Souk Local : une photo toutes les 3 secondes, avec le nom de sa catégorie
+var soukPhotos = document.querySelectorAll("#souk .service-photo");
+var soukCategory = document.querySelector("#souk .service-category");
+var soukIndex = 0;
+if (soukPhotos.length > 1 && soukCategory) {
+  setInterval(function () {
+    soukPhotos[soukIndex].classList.remove("service-photo-active");
+    soukIndex = (soukIndex + 1) % soukPhotos.length;
+    soukPhotos[soukIndex].classList.add("service-photo-active");
+    soukCategory.textContent = soukPhotos[soukIndex].getAttribute("data-category");
+  }, 3000);
+}

@@ -2,7 +2,7 @@
 // Pour l'instant, un seul script : la vidéo hero (TEST)
 
 // Liste des 4 vidéos hero, dans l'ordre
-// 1 = 19-29 s (10 s), 2 = 3:57-4:09 (12 s), 3 = 6:04-6:21 (17 s), 4 = 6:37-6:49 (12 s)
+// 1 = 19-29 s (10 s), 2 = 3:57-4:09 (12 s), 3 = 6:11-6:21 (10 s), 4 = 6:37-6:49 (12 s)
 var heroVideos = [
   "assets/videos/hero-belfaa-10s-1080.mp4",
   "assets/videos/hero-belfaa-2-1080.mp4",

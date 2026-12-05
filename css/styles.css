@@ -745,46 +745,56 @@ svg {
   padding-top: 44px;
   padding-bottom: 52px;
 }
-.mission-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 0.9fr 0.72fr;
-  align-items: center;
-  gap: 28px;
+/* Titre de la mission, centré */
+.mission-header {
+  max-width: 760px;
+  margin: 0 auto 28px;
+  text-align: center;
 }
-.mission-illustration {
+.mission-header h2 {
+  margin: 0 0 14px;
+  color: var(--brown-deep);
+  font-size: clamp(24px, 2.4vw, 31px);
+  line-height: 1.15;
+  letter-spacing: -0.8px;
+}
+.mission-header h2 em {
+  color: var(--accent); /* mot mis en avant, mission, orange */
+  font-style: normal;
+}
+.mission-header > p:not(.eyebrow) {
+  margin: 0 0 20px;
+  color: #79634f;
+  font-size: 12px;
+  line-height: 1.75;
+}
+/* Pour qui : habitants, commerçants, artisans, étudiants, associations */
+.mission-audience {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.mission-audience span {
+  padding: 8px 16px;
+  border-radius: 99px;
+  background: var(--green-soft);
+  color: var(--green-deep);
+  font-size: 12px;
+  font-weight: 750;
+}
+/* Photo large de Belfaa */
+.mission-photo {
   position: relative;
   overflow: hidden;
-  min-height: 280px;
-  border-radius: 18px;
-  background: #e8ebdd;
+  border-radius: 22px;
   box-shadow: var(--shadow);
 }
-.mission-illustration > svg {
+.mission-photo img {
   width: 100%;
-  height: 100%;
-  min-height: 280px;
+  height: 340px;
   display: block;
   object-fit: cover;
-}
-.illustration-tag {
-  position: absolute;
-  z-index: 2;
-  top: 14px;
-  left: 15px;
-  display: inline-flex;
-  gap: 7px;
-  align-items: center;
-  padding: 7px 11px;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 99px;
-  background: rgba(255, 253, 248, 0.85);
-  color: var(--brown-deep);
-  font-size: 9px;
-  font-weight: 800;
-  backdrop-filter: blur(8px);
-}
-.illustration-tag span {
-  color: var(--accent);
 }
 .illustration-caption {
   position: absolute;
@@ -806,59 +816,51 @@ svg {
   border-radius: 50%;
   background: var(--accent);
 }
-.mission-copy .eyebrow {
-  margin-bottom: 5px;
-}
-.mission-copy h2 {
-  margin: 0 0 14px;
-  color: var(--brown-deep);
-  font-size: clamp(24px, 2.4vw, 31px);
-  line-height: 1.15;
-  letter-spacing: -0.8px;
-}
-.mission-copy h2 em {
-  color: var(--accent); /* mot mis en avant, mission, orange */
-  font-style: normal;
-}
-.mission-copy > p:not(.eyebrow) {
-  margin: 0 0 20px;
-  color: #79634f;
-  font-size: 12px;
-  line-height: 1.75;
-}
-.mission-copy .button {
-  min-height: 40px;
-  padding-inline: 17px;
-  font-size: 11px;
-}
+/* Les 4 valeurs, en cartes qui dépassent sur la photo */
 .mission-values {
+  position: relative;
+  z-index: 2;
   display: grid;
-  gap: 15px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin: -70px 24px 0;
 }
-.value-item {
-  display: flex;
-  align-items: center;
-  gap: 11px;
+.value-card {
+  padding: 22px 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--cream);
+  box-shadow: var(--shadow);
+  text-align: center;
 }
-.value-item > span {
-  width: 43px;
-  height: 43px;
-  flex: 0 0 43px;
+.value-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto;
   display: grid;
   place-items: center;
   border-radius: 50%;
   background: var(--accent-soft); /* pastille valeur, orange clair */
   color: var(--accent);
 }
-.value-item svg {
-  width: 20px;
-  height: 20px;
+.value-icon-green {
+  background: var(--green-soft);
+  color: var(--green-deep);
 }
-.value-item p {
-  margin: 0;
+.value-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.value-card h3 {
+  margin: 12px 0 6px;
   color: var(--brown-deep);
-  font-size: 11px;
-  font-weight: 750;
+  font-size: 15px;
+}
+.value-card p {
+  margin: 0;
+  color: #79634f;
+  font-size: 12px;
+  line-height: 1.6;
 }
 
 /* Sawtna / community */
@@ -1403,12 +1405,8 @@ svg {
   .service-card {
     padding-inline: 12px;
   }
-  .mission-grid {
-    grid-template-columns: 1fr 1fr;
-  }
   .mission-values {
-    grid-column: 2;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
   .community-grid {
     grid-template-columns: repeat(3, 1fr);
@@ -1517,20 +1515,12 @@ svg {
   .service-card:last-child {
     grid-column: 1 / -1;
   }
-  .mission-grid {
-    grid-template-columns: 1fr;
-    gap: 22px;
-  }
-  .mission-illustration,
-  .mission-illustration > svg {
-    min-height: 250px;
-  }
-  .mission-copy {
-    max-width: 600px;
+  .mission-photo img {
+    height: 240px;
   }
   .mission-values {
-    grid-column: auto;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
+    margin: -40px 16px 0;
   }
   .community-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1647,17 +1637,7 @@ svg {
   }
   .mission-values {
     gap: 12px;
-  }
-  .value-item {
-    gap: 8px;
-  }
-  .value-item > span {
-    width: 36px;
-    height: 36px;
-    flex-basis: 36px;
-  }
-  .value-item p {
-    font-size: 10px;
+    margin-inline: 12px;
   }
   .sawtna-heading {
     padding-bottom: 25px;

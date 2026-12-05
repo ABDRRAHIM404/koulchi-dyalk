@@ -332,6 +332,10 @@
       if (heroSwitching) {
         return;
       }
+      // TEST debug : voir dans la console quand le passage se fait et pourquoi
+      console.log("Hero passage : vidéo", heroVideoIndex, "->", heroNextIndex,
+        "| A =", heroVideoA.src.split("/").pop(), heroVideoA.currentTime.toFixed(1) + "s",
+        "| B =", heroVideoB.src.split("/").pop(), heroVideoB.currentTime.toFixed(1) + "s");
       heroSwitching = true;
       var heroOld = heroActive;
       var heroNew = heroStandby;

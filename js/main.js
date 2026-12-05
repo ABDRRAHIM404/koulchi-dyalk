@@ -79,3 +79,17 @@ heroVideoB.addEventListener("ended", function () { if (heroVideoB === heroActive
 // Démarre la 1re vidéo au chargement (pas d'autoplay sur la balise,
 // sinon la vidéo A démarrait toute seule à chaque nouveau fichier)
 heroVideoA.play();
+
+// Arrête la vidéo quand on descend et qu'on ne voit plus le hero, reprend quand on remonte
+var heroSection = document.querySelector(".hero");
+if (heroSection && "IntersectionObserver" in window) {
+  var heroObserver = new IntersectionObserver(function (entries) {
+    if (entries[0].isIntersecting) {
+      heroActive.play();
+    } else {
+      heroVideoA.pause();
+      heroVideoB.pause();
+    }
+  });
+  heroObserver.observe(heroSection);
+}

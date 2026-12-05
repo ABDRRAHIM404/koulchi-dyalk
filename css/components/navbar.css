@@ -120,18 +120,18 @@ svg {
 .nav-link svg {
   width: 15px;
   height: 15px;
-  color: var(--accent); /* icone nav, orange */
+  color: var(--green-deep); /* icone nav, vert */
 }
 .nav-link:hover,
 .nav-link.active {
-  color: var(--accent); /* lien nav actif/survol, orange */
+  color: var(--green-deep); /* lien nav actif/survol, vert */
 }
 .nav-link.active::after {
   content: "";
   position: absolute;
   height: 3px;
   border-radius: 9px;
-  background: var(--accent); /* soulignement nav actif, orange */
+  background: var(--green-deep); /* soulignement nav actif, vert */
   bottom: 2px;
   left: 0;
   right: 0;

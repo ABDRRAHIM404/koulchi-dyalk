@@ -764,7 +764,7 @@ svg {
 }
 .mission-header > p:not(.eyebrow) {
   margin: 0 0 14px;
-  color: #79634f;
+  color: var(--text-brown);
   font-size: 12px;
   line-height: 1.75;
 }
@@ -854,13 +854,14 @@ svg {
 .value-card h3 {
   margin: 10px 0 4px;
   color: var(--brown-deep);
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 800;
 }
 .value-card p {
   margin: 0;
-  color: #79634f;
-  font-size: 11px;
-  line-height: 1.55;
+  color: var(--text-brown);
+  font-size: 12px;
+  line-height: 1.6;
 }
 
 /* Sawtna / community */

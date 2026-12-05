@@ -1272,13 +1272,8 @@ svg {
     grid-template-columns: repeat(3, 1fr);
   }
 }
-@media (max-width: 780px) {
-  .container {
-    width: min(var(--container), calc(100% - 36px));
-  }
-  .header-inner {
-    min-height: 76px;
-  }
+/* Sous 1000px : menu burger (avant, c'était 780px, et « Se connecter » était coupé vers 820px) */
+@media (max-width: 1000px) {
   .main-nav,
   .header-actions {
     display: none;
@@ -1286,6 +1281,14 @@ svg {
   .mobile-menu {
     display: block;
     margin-left: auto;
+  }
+}
+@media (max-width: 780px) {
+  .container {
+    width: min(var(--container), calc(100% - 36px));
+  }
+  .header-inner {
+    min-height: 76px;
   }
   .brand img {
     width: 58px;

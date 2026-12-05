@@ -186,3 +186,13 @@ svg {
   background: var(--accent-soft); /* menu mobile au survol, orange clair */
 }
 
+/* Sous 1000px : la nav bureau disparaît, le menu burger apparaît */
+@media (max-width: 1000px) {
+  .main-nav {
+    display: none;
+  }
+  .mobile-menu {
+    display: block;
+    margin-left: auto;
+  }
+}

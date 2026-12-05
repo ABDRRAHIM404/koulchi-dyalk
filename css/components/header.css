@@ -216,3 +216,10 @@ svg {
   background: var(--green-soft); /* bouton secondaire au survol, sauge clair */
   color: var(--green-dark);
 }
+
+/* Sous 1000px : le bouton « Se connecter » disparaît (il est dans le menu burger) */
+@media (max-width: 1000px) {
+  .header-actions {
+    display: none;
+  }
+}

@@ -1741,8 +1741,14 @@ svg {
 .hero { background: #35543B; }
 /* Illustration cachée pendant le test vidéo, pour ne pas la superposer à la vidéo */
 .hero-art { display: none; }
-/* Texte du hero en une seule colonne, sur la vidéo */
-.hero-grid { position: relative; z-index: 2; grid-template-columns: 1fr; max-width: 760px; }
+/* Texte du hero en une seule colonne, sur la vidéo, collé à gauche */
+.hero-grid { position: relative; z-index: 2; grid-template-columns: 1fr; max-width: 760px; margin-inline: 0; }
+/* Texte du hero à gauche, pas au centre */
+.hero-copy { text-align: left; }
+.hero-copy .eyebrow { justify-content: flex-start; }
+.hero-description { margin-inline: 0; }
+.hero-actions { justify-content: flex-start; }
+.hero-note { justify-content: flex-start; }
 /* Texte en blanc sur la vidéo, pour rester lisible */
 .hero h1, .hero-lead { color: #ffffff; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35); }
 .hero-description, .hero-note { color: #f7ead9; }

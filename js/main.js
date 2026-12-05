@@ -118,3 +118,22 @@ function loopPhotosService(cardId) {
 }
 loopPhotosService("souk");
 loopPhotosService("hirfa");
+
+// Vidéos des cartes services : on les charge seulement quand on les voit (elles sont sous le hero)
+var serviceVideos = document.querySelectorAll(".service-video");
+if (serviceVideos.length > 0 && "IntersectionObserver" in window) {
+  var serviceVideoObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        var serviceVideo = entry.target;
+        serviceVideo.preload = "auto";
+        serviceVideo.load();
+        serviceVideo.play();
+        serviceVideoObserver.unobserve(serviceVideo);
+      }
+    });
+  });
+  serviceVideos.forEach(function (serviceVideo) {
+    serviceVideoObserver.observe(serviceVideo);
+  });
+}

@@ -1,12 +1,12 @@
 :root {
-  --green: #87A96B;
-  --green-deep: #5F7F49;
-  --green-dark: #35543B;
-  --green-soft: #E9EEDC;
-  --brown: #5A3E2B;
-  --brown-deep: #382303;
-  --orange: #F28500;
-  --orange-dark: #C66A00;
-  --orange-soft: #FFEBD6;
-  --beige: #FBF7F0;
+  --green: #87A96B; /* sage — module card top border */
+  --green-deep: #5F7F49; /* secondary buttons, card links, text links, "idea" tag */
+  --green-dark: #35543B; /* footer background */
+  --green-soft: #E9EEDC; /* secondary button hover, module icon circles */
+  --brown: #5A3E2B; /* body text */
+  --brown-deep: #382303; /* headings */
+  --orange: #F28500; /* Tangerine accent — main buttons, nav, hero highlights */
+  --orange-dark: #C66A00; /* main button hover */
+  --orange-soft: #FFEBD6; /* light Tangerine backgrounds, menu hover, value pastilles */
+  --beige: #FBF7F0; /* page background */
 }

@@ -362,16 +362,20 @@
       }, 1000);
     }
     // Quand la vidéo qui joue est presque finie, on passe à la suivante
+    // (seulement si c'est bien la vidéo en cours, pas l'ancienne qui vient de finir)
     function heroCheckEnd(video) {
-      if (video.duration && video.currentTime > video.duration - 1) {
+      if (video === heroActive && video.duration && video.currentTime > video.duration - 1) {
         heroNextVideo();
       }
     }
     heroVideoA.addEventListener("timeupdate", function () { heroCheckEnd(heroVideoA); });
     heroVideoB.addEventListener("timeupdate", function () { heroCheckEnd(heroVideoB); });
-    // Pas de "ended" ici : le passage se fait déjà 1 seconde avant la fin.
-    // "ended" arrivait en même temps que la fin du fondu et déclenchait un 2e passage
-    // tout de suite (vidéo 2 -> vidéo 3 -> vidéo 4), et la vidéo 4 gelait sur sa 1re image.
+    // Sécurité pour la boucle : si une vidéo se termine sans que le passage
+    // 1 seconde avant la fin l'ait attrapé, on passe quand même à la suivante.
+    // Seulement si c'est la vidéo en cours, sinon "ended" de l'ancienne vidéo
+    // déclencherait un 2e passage tout de suite.
+    heroVideoA.addEventListener("ended", function () { if (heroVideoA === heroActive) { heroNextVideo(); } });
+    heroVideoB.addEventListener("ended", function () { if (heroVideoB === heroActive) { heroNextVideo(); } });
   </script>
 </body>
 </html>

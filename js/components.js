@@ -2,6 +2,7 @@
 // 1. Charge le header et le footer dans la page (voir README, méthode facile)
 // 2. Ligne orange qui glisse sous les liens du menu
 // 3. Ferme le menu mobile quand on touche un lien dedans
+// 4. Menu « Plus » : se ferme sur un lien, et garde la langue choisie
 
 // Charge un composant dans la page
 // place : l'endroit vide dans la page (ex : "#site-header")
@@ -16,9 +17,11 @@ function loadComponent(place, file) {
     .then(function (html) {
       var page = new DOMParser().parseFromString(html, "text/html");
       spot.innerHTML = page.body.innerHTML;
-      // Le menu vient d'arriver : la ligne peut glisser, et le menu mobile peut se fermer
+      // Le menu vient d'arriver : la ligne peut glisser, et les menus peuvent se fermer
       setupNavLine();
       setupMobileMenu();
+      setupMoreMenu();
+      setupMoreLanguages();
     })
     .catch(function () {
       console.log("Composant non chargé : " + file + " (ouvrir la page avec Live Server)");
@@ -73,6 +76,44 @@ function setupMobileMenu() {
   });
 }
 
+// Menu « Plus » : se ferme quand on touche un lien dedans
+function setupMoreMenu() {
+  var moreMenu = document.querySelector(".more-menu");
+  if (!moreMenu) {
+    return;
+  }
+  var moreLinks = moreMenu.querySelectorAll(".more-panel a");
+  moreLinks.forEach(function (link) {
+    link.addEventListener("click", function () {
+      moreMenu.removeAttribute("open");
+    });
+  });
+}
+
+// Langue dans le menu « Plus » : on marque la langue choisie et on la garde en mémoire
+// (la vraie traduction arrive avec le travail multilingue, TA-12)
+function setupMoreLanguages() {
+  var langButtons = document.querySelectorAll(".more-menu [data-lang]");
+  if (langButtons.length === 0) {
+    return;
+  }
+  var savedLang = localStorage.getItem("kolchi-lang") || "fr";
+  langButtons.forEach(function (button) {
+    if (button.dataset.lang === savedLang) {
+      button.classList.add("more-lang-active");
+    } else {
+      button.classList.remove("more-lang-active");
+    }
+    button.addEventListener("click", function () {
+      langButtons.forEach(function (other) {
+        other.classList.remove("more-lang-active");
+      });
+      button.classList.add("more-lang-active");
+      localStorage.setItem("kolchi-lang", button.dataset.lang);
+    });
+  });
+}
+
 // Charge le header et le footer, si la page a un emplacement vide pour eux
 // Le chemin du fichier est écrit dans la page :
 // <div id="site-header" data-file="../components/header.html"></div>
@@ -88,3 +129,5 @@ if (footerSpot) {
 // Si le menu est déjà dans la page (ex : index.html), la ligne glisse tout de suite
 setupNavLine();
 setupMobileMenu();
+setupMoreMenu();
+setupMoreLanguages();

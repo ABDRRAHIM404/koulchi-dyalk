@@ -50,12 +50,27 @@
       </nav>
 
       <div class="header-actions">
-        <label class="language-select">
-          <span class="sr-only">Choisir la langue</span>
-          <select aria-label="Choisir la langue">
-            <option>FR</option><option>العربية</option><option>ⵜⴰⵛⵍⵃⵉⵜ</option><option>EN</option>
-          </select>
-        </label>
+        <details class="more-menu">
+          <summary aria-label="Plus de pages et réglages">⋯</summary>
+          <div class="more-panel">
+            <p class="more-group-title">Pages</p>
+            <a href="pages/about.html">À propos</a>
+            <a href="pages/contact.html">Contact</a>
+            <a href="pages/publication.html">Publier</a>
+            <p class="more-group-title">Compte et réglages</p>
+            <div class="more-languages">
+              <button type="button" data-lang="fr" class="more-lang-active">Français</button>
+              <button type="button" data-lang="ar" lang="ar" dir="rtl">العربية</button>
+              <button type="button" data-lang="shi">ⵜⴰⵛⵍⵃⵉⵜ</button>
+              <button type="button" data-lang="en">English</button>
+            </div>
+            <a href="user/profile.html">Mon profil</a>
+            <a href="user/profile.html#reglages">Paramètres</a>
+            <p class="more-group-title">Aide</p>
+            <a href="pages/aide.html">Aide</a>
+            <a href="pages/confidentialite.html">Confidentialité</a>
+          </div>
+        </details>
         <a class="button button-small" href="#connexion"><span class="user-dot">●</span> Se connecter</a>
       </div>
 

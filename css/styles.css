@@ -175,28 +175,6 @@ svg {
   align-items: center;
   gap: 10px;
 }
-.language-select select {
-  appearance: none;
-  min-width: 57px;
-  padding: 10px 27px 10px 13px;
-  border: 1px solid var(--line);
-  border-radius: 99px;
-  background: var(--cream);
-  color: var(--text-brown);
-  font-size: 12px;
-  font-weight: 800;
-  cursor: pointer;
-  background-image:
-    linear-gradient(45deg, transparent 50%, var(--brown-muted) 50%),
-    linear-gradient(135deg, var(--brown-muted) 50%, transparent 50%);
-  background-position:
-    calc(100% - 13px) 50%,
-    calc(100% - 9px) 50%;
-  background-size:
-    4px 4px,
-    4px 4px;
-  background-repeat: no-repeat;
-}
 .button {
   min-height: 46px;
   display: inline-flex;
@@ -1564,3 +1542,72 @@ svg {
 .hero-actions .button-outline { background: var(--green); color: #ffffff; border-color: transparent; }
 /* Au survol : fond blanc, texte vert foncé (comme avant) */
 .hero-actions .button-outline:hover { background: rgba(255, 255, 255, 0.92); color: var(--green-dark); }
+
+/* Menu « Plus » du header (pages et réglages) */
+.more-menu {
+  position: relative;
+}
+.more-menu summary {
+  list-style: none;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--text-brown);
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.more-menu summary::-webkit-details-marker {
+  display: none;
+}
+.more-panel {
+  position: absolute;
+  right: 0;
+  top: 52px;
+  width: 240px;
+  display: grid;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--cream);
+  box-shadow: var(--shadow);
+}
+.more-group-title {
+  margin: 8px 12px 4px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--text-brown);
+  opacity: 0.65;
+}
+.more-panel a,
+.more-panel button {
+  padding: 11px 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.more-panel a:hover,
+.more-panel button:hover {
+  background: var(--accent-soft); /* menu « Plus » au survol, orange clair */
+}
+.more-languages {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+.more-lang-active {
+  background: var(--accent-soft);
+}

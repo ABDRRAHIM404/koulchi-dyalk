@@ -324,14 +324,10 @@
     var heroVideoIndex = 0;
     // Numéro de la vidéo suivante
     var heroNextIndex = 1;
-    // Vrai quand on est déjà en train de passer à la vidéo suivante
-    var heroSwitching = false;
-    // Passe à la vidéo suivante, en fondu (la suivante est déjà téléchargée)
-    function heroNextVideo() {
-      if (heroSwitching) {
-        return;
-      }
-      heroSwitching = true;
+    // Vrai quand on attend que la vidéo suivante soit prête
+    var heroWaiting = false;
+    // Passe à la vidéo suivante, en fondu (seulement quand elle est prête à jouer)
+    function heroDoSwitch() {
       heroStandby.play();
       heroStandby.classList.add("hero-video-active");
       heroActive.classList.remove("hero-video-active");
@@ -347,19 +343,33 @@
       heroStandby.pause();
       heroStandby.src = heroVideos[heroNextIndex];
       heroStandby.load();
-      heroSwitching = false;
+      heroWaiting = false;
     }
-    // Quand la vidéo qui joue est presque finie, on passe à la suivante
+    // Demande le passage à la vidéo suivante : on attend qu'elle soit prête, sinon écran noir
+    function heroRequestSwitch() {
+      if (heroWaiting) {
+        return;
+      }
+      // Prête quand le navigateur a assez de vidéo pour jouer (readyState 3 ou plus)
+      if (heroStandby.readyState >= 3) {
+        heroDoSwitch();
+      } else {
+        heroWaiting = true;
+        // On attend que la vidéo suivante soit prête, puis on fait le fondu
+        heroStandby.addEventListener("canplay", heroDoSwitch, { once: true });
+      }
+    }
+    // Quand la vidéo qui joue est presque finie (2 secondes avant la fin), on demande le passage
     function heroCheckEnd(video) {
-      if (video.duration && video.currentTime > video.duration - 1) {
-        heroNextVideo();
+      if (video === heroActive && video.duration && video.currentTime > video.duration - 2) {
+        heroRequestSwitch();
       }
     }
     heroVideoA.addEventListener("timeupdate", function () { heroCheckEnd(heroVideoA); });
     heroVideoB.addEventListener("timeupdate", function () { heroCheckEnd(heroVideoB); });
     // Au cas où la vidéo se termine avant le fondu, on passe quand même à la suivante
-    heroVideoA.addEventListener("ended", heroNextVideo);
-    heroVideoB.addEventListener("ended", heroNextVideo);
+    heroVideoA.addEventListener("ended", heroRequestSwitch);
+    heroVideoB.addEventListener("ended", heroRequestSwitch);
   </script>
 </body>
 </html>

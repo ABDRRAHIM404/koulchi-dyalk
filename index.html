@@ -1,0 +1,304 @@
+<!doctype html>
+<!-- Test d'ecriture Astro - feature/Homepage, 2 dec 2026 - write access check -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FBF7F0">
+  <meta name="description" content="Kolchi Dyalk — votre portail local pour découvrir les produits, services, opportunités et initiatives de Belfaa et de la région Souss-Massa.">
+  <title>Kolchi Dyalk — Votre portail local</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Reusable inline icon set. No JavaScript or icon library required. -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/></symbol>
+    <symbol id="i-basket" viewBox="0 0 24 24"><path d="m3 10 2 10h14l2-10z"/><path d="M7 10 12 3l5 7M8 13v4M12 13v4M16 13v4"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L14 13l-3-3z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/></symbol>
+    <symbol id="i-bus" viewBox="0 0 24 24"><path d="M5 17V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v12"/><path d="M5 8h14M5 14h14M7 17v3M17 17v3M8 20h8"/><circle cx="8" cy="17" r="1"/><circle cx="16" cy="17" r="1"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1z"/><path d="M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5v1h-3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 8.8 2.8Z"/></symbol>
+    <symbol id="i-handshake" viewBox="0 0 24 24"><path d="m3 12 4-4 4 2 2-1 4 1 4 4-3 3-3-2-3 2-3-2-2 1z"/><path d="m7 8 3-3 4 1 3-1 3 3M9 14l3 2M12 12l3 2M15 10l2 1"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V13M10 20V8M16 20V4M22 20H2"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 14-6v14L3 13zM17 9h3a2 2 0 0 1 0 4h-3M6 14l2 7h4l-3-8"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.5 8.5 0 0 1-3.5-.8L4 20l1.2-4A7.2 7.2 0 0 1 4 12c0-4.1 3.6-7.5 8-7.5s8 3.1 8 7Z"/></symbol>
+    <symbol id="i-thumbs" viewBox="0 0 24 24"><path d="M7 10v11H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM7 21h10a2 2 0 0 0 2-1.6l2-8A2 2 0 0 0 19 9h-6l1-5-1-2-6 8"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 8h4V4h-4a5 5 0 0 0-5 5v3H6v4h3v5h4v-5h4l1-4h-5V9a1 1 0 0 1 1-1z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M21 8a3 3 0 0 0-2-2c-1.7-.5-7-.5-7-.5s-5.3 0-7 .5a3 3 0 0 0-2 2A31 31 0 0 0 2.5 12 31 31 0 0 0 3 16a3 3 0 0 0 2 2c1.7.5 7 .5 7 .5s5.3 0 7-.5a3 3 0 0 0 2-2 31 31 0 0 0 .5-4 31 31 0 0 0-.5-4z"/><path d="m10 9 5 3-5 3z"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#accueil" aria-label="Kolchi Dyalk, accueil">
+        <img src="assets/logo/logo.png" alt="Emblème Kolchi Dyalk">
+        <span class="brand-name">Kolchi Dyalk <span lang="ar" dir="rtl">كلشي ديالك</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a class="nav-link active" href="#accueil"><svg><use href="#i-home"/></svg>Accueil</a>
+        <a class="nav-link" href="#souk"><svg><use href="#i-basket"/></svg>Souk Local</a>
+        <a class="nav-link" href="#hirfa"><svg><use href="#i-wrench"/></svg>Hirfa</a>
+        <a class="nav-link" href="#opportunites"><svg><use href="#i-calendar"/></svg>Opportunités</a>
+        <a class="nav-link" href="#transport"><svg><use href="#i-bus"/></svg>Transport</a>
+        <a class="nav-link" href="#sawtna"><svg><use href="#i-message"/></svg>Sawtna</a>
+      </nav>
+
+      <div class="header-actions">
+        <label class="language-select">
+          <span class="sr-only">Choisir la langue</span>
+          <select aria-label="Choisir la langue">
+            <option>FR</option><option>العربية</option><option>ⵜⴰⵛⵍⵃⵉⵜ</option><option>EN</option>
+          </select>
+        </label>
+        <a class="button button-small" href="#connexion"><span class="user-dot">●</span> Se connecter</a>
+      </div>
+
+      <details class="mobile-menu">
+        <summary aria-label="Ouvrir le menu"><span></span><span></span><span></span></summary>
+        <nav aria-label="Navigation mobile">
+          <a href="#accueil">Accueil</a><a href="#souk">Souk Local</a><a href="#hirfa">Hirfa</a>
+          <a href="#opportunites">Opportunités</a><a href="#transport">Transport</a><a href="#sawtna">Sawtna</a>
+          <a href="#connexion">Se connecter</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-glow hero-glow-one"></div>
+      <div class="hero-glow hero-glow-two"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span>Belfaa &amp; région Souss-Massa<span></span></p>
+          <h1>Kolchi <em>Dyalk</em></h1>
+          <p class="hero-lead">Votre portail <strong>local</strong>, tout en un&nbsp;!</p>
+          <p class="hero-description">Découvrez, accédez et participez à la vie locale : produits, services, opportunités, événements et bien plus encore.</p>
+          <div class="hero-actions">
+            <a class="button" href="#services"><svg><use href="#i-send"/></svg>Explorer la plateforme <svg class="button-arrow"><use href="#i-arrow"/></svg></a>
+            <a class="button button-outline" href="#mission"><span class="play-icon">▶</span> En savoir plus</a>
+          </div>
+          <div class="hero-note"><span class="note-mark">✦</span> Une région, des talents, mille possibilités.</div>
+        </div>
+
+        <div class="hero-art" aria-label="Emblème de Kolchi Dyalk illustrant le territoire et ses services">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-sun"></div>
+          <div class="art-hill hill-back"></div>
+          <div class="art-hill hill-front"></div>
+          <div class="art-palm palm-left"><i></i><b></b></div>
+          <div class="art-palm palm-right"><i></i><b></b></div>
+          <div class="hero-logo-wrap"><img src="assets/logo.png" alt=""></div>
+          <div class="floating-label label-local"><span>✦</span> Proche de vous</div>
+          <div class="floating-label label-region"><svg><use href="#i-pin"/></svg> Fiers de notre région</div>
+        </div>
+      </div>
+      <div class="hero-bottom-wave" aria-hidden="true"></div>
+    </section>
+
+    <section class="services section-pad" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <span class="heading-line"></span>
+          <div><p class="eyebrow">Tout commence ici</p><h2>Nos services</h2></div>
+          <span class="heading-line"></span>
+        </div>
+        <div class="service-grid">
+          <a class="service-card" id="souk" href="#souk">
+            <span class="service-icon"><svg><use href="#i-basket"/></svg></span>
+            <h3>Souk Local</h3>
+            <p>Trouvez facilement vos produits locaux et les lieux où les découvrir.</p>
+            <span class="card-link">Découvrir <svg><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="service-card" id="hirfa" href="#hirfa">
+            <span class="service-icon"><svg><use href="#i-wrench"/></svg></span>
+            <h3>Hirfa</h3>
+            <p>Découvrez nos artisans, leurs savoir-faire et les services de proximité.</p>
+            <span class="card-link">Découvrir <svg><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="service-card" id="opportunites" href="#opportunites">
+            <span class="service-icon"><svg><use href="#i-calendar"/></svg></span>
+            <h3>Opportunités &amp; événements</h3>
+            <p>Emplois, formations, stages, ateliers et rendez-vous locaux.</p>
+            <span class="card-link">Découvrir <svg><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="service-card" id="transport" href="#transport">
+            <span class="service-icon"><svg><use href="#i-bus"/></svg></span>
+            <h3>Transport</h3>
+            <p>Repérez les moyens de transport, les destinations et les points de départ.</p>
+            <span class="card-link">Découvrir <svg><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="service-card" href="#sawtna">
+            <span class="service-icon"><svg><use href="#i-users"/></svg></span>
+            <h3>Sawtna</h3>
+            <p>Signalez un problème, partagez une idée et faites entendre votre voix.</p>
+            <span class="card-link">Découvrir <svg><use href="#i-arrow"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="mission section-pad" id="mission">
+      <div class="container mission-grid">
+        <div class="mission-illustration">
+          <div class="illustration-tag"><span>✦</span> Notre région, notre avenir</div>
+          <svg viewBox="0 0 620 390" role="img" aria-label="Illustration de montagnes, palmiers et village du Souss-Massa">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D9E8E4"/><stop offset="1" stop-color="#F8DDBB"/></linearGradient>
+              <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#A7BD7A"/><stop offset="1" stop-color="#638451"/></linearGradient>
+            </defs>
+            <rect width="620" height="390" rx="22" fill="url(#sky)"/>
+            <circle cx="480" cy="76" r="43" fill="#E9B56D" opacity=".9"/>
+            <path d="M0 225 112 106l78 78 103-128 116 142 72-83 139 113v162H0Z" fill="#A7B99A"/>
+            <path d="m75 226 115-125 81 82 22-25 116 106H75Z" fill="#78977D"/>
+            <path d="m245 167 48-111 63 95-37-22-28 27-20-18Z" fill="#E8E0CF"/>
+            <path d="M0 250q155-72 295-13t325 4v149H0Z" fill="url(#ground)"/>
+            <path d="M0 300q150-55 310-9t310-3v102H0Z" fill="#78985B"/>
+            <path d="M0 343q155-54 310-9t310-6v62H0Z" fill="#527A49"/>
+            <g fill="#D9A16E" stroke="#A96E4A" stroke-width="2">
+              <path d="M178 248v-75h58v75zM242 258v-104h76v104zM320 251v-81h62v81zM382 266v-91h68v91z"/>
+              <path d="M198 191h18v20h-18zM262 173h16v22h-16zM291 173h16v22h-16zM337 187h17v19h-17zM399 191h18v20h-18z" fill="#F8E6C9" stroke="none"/>
+              <path d="M266 258v-42a15 15 0 0 1 30 0v42z" fill="#76513A"/>
+              <path d="M404 266v-45a14 14 0 0 1 28 0v45z" fill="#76513A"/>
+            </g>
+            <g stroke="#6D573E" stroke-width="8" stroke-linecap="round" fill="none">
+              <path d="M105 281V158M520 282V173"/>
+            </g>
+            <g fill="#3F7951">
+              <path d="M105 160q-58-50-83-13 42 4 83 13-54-12-65 23 39-10 65-23-27 33-8 51 22-28 8-51 32 25 54 5-24-23-54-5 51-42 27-58-22 12-27 58Z"/>
+              <path d="M520 174q-54-43-77-7 38 3 77 7-47-9-58 22 35-9 58-22-24 30-7 46 20-25 7-46 29 22 49 4-21-21-49-4 46-37 25-53-20 11-25 53Z"/>
+            </g>
+            <path d="M0 367q165-30 310-5t310-4" fill="none" stroke="#E9C48C" stroke-width="9" opacity=".8"/>
+          </svg>
+          <div class="illustration-caption"><span class="caption-dot"></span> Belfaa • Souss-Massa • Maroc</div>
+        </div>
+
+        <div class="mission-copy">
+          <p class="eyebrow">Notre mission</p>
+          <h2>Ensemble pour une région <em>plus connectée</em></h2>
+          <p>Kolchi Dyalk est une initiative locale qui facilite l’accès à l’information et aux services, tout en contribuant au développement économique et social de notre région.</p>
+          <a class="button" href="#apropos">Découvrir notre projet <svg class="button-arrow"><use href="#i-arrow"/></svg></a>
+        </div>
+
+        <div class="mission-values">
+          <div class="value-item"><span><svg><use href="#i-handshake"/></svg></span><p>Soutenir le local</p></div>
+          <div class="value-item"><span><svg><use href="#i-users"/></svg></span><p>Encourager la solidarité</p></div>
+          <div class="value-item"><span><svg><use href="#i-chart"/></svg></span><p>Favoriser le développement</p></div>
+          <div class="value-item"><span><svg><use href="#i-pin"/></svg></span><p>Valoriser notre région</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sawtna section-pad" id="sawtna">
+      <div class="container">
+        <div class="section-heading sawtna-heading">
+          <span class="heading-line"></span>
+          <div><p class="eyebrow">La parole aux habitants</p><h2>Sawtna</h2><p class="section-subtitle">Votre voix compte&nbsp;!</p></div>
+          <span class="heading-line"></span>
+          <a class="text-link" href="#sawtna">Voir plus <svg><use href="#i-arrow"/></svg></a>
+        </div>
+
+        <div class="community-grid">
+          <div class="publish-card">
+            <div class="megaphone-art"><svg><use href="#i-megaphone"/></svg><span class="spark spark-one">✦</span><span class="spark spark-two">✦</span></div>
+            <div>
+              <h3>Votre idée peut faire la différence.</h3>
+              <p>Signalez un problème ou partagez une idée pour notre région.</p>
+              <a class="button button-small" href="#connexion">Publier maintenant <svg class="button-arrow"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+
+          <article class="post-card">
+            <div class="post-visual road-scene"><span class="scene-sun"></span><span class="road-line"></span><span class="scene-hill"></span></div>
+            <div class="post-content">
+              <span class="post-type problem">Problème</span>
+              <h3>Route endommagée à Belfaa</h3>
+              <div class="post-meta"><span><svg><use href="#i-thumbs"/></svg>128</span><span>♡ 12</span><span><svg><use href="#i-message"/></svg>24</span></div>
+              <span class="status status-reported">Signalé</span>
+            </div>
+          </article>
+
+          <article class="post-card">
+            <div class="post-visual park-scene"><span class="park-sun"></span><span class="park-tree tree-a"></span><span class="park-tree tree-b"></span><span class="park-ground"></span></div>
+            <div class="post-content">
+              <span class="post-type idea">Idée</span>
+              <h3>Créer un parc public à Belfaa</h3>
+              <div class="post-meta"><span><svg><use href="#i-thumbs"/></svg>96</span><span>♡ 8</span><span><svg><use href="#i-message"/></svg>18</span></div>
+              <span class="status status-progress">En cours</span>
+            </div>
+          </article>
+
+          <article class="post-card">
+            <div class="post-visual market-scene"><span class="market-awning"></span><span class="market-stall"></span><span class="market-crates"></span></div>
+            <div class="post-content">
+              <span class="post-type problem">Problème</span>
+              <h3>Mieux couvrir le marché local</h3>
+              <div class="post-meta"><span><svg><use href="#i-thumbs"/></svg>72</span><span>♡ 6</span><span><svg><use href="#i-message"/></svg>15</span></div>
+              <span class="status status-resolved">Résolu</span>
+            </div>
+          </article>
+        </div>
+        <p class="demo-note">Exemples de publications — les contenus réels seront ajoutés par la communauté.</p>
+      </div>
+    </section>
+
+    <section class="about-strip" id="apropos">
+      <div class="container about-inner">
+        <div><span class="about-kicker">Kolchi Dyalk</span><h2>Le local nous rassemble.</h2></div>
+        <p>Un espace commun pour découvrir les richesses de notre territoire, mettre en lumière ses talents et faire avancer les idées ensemble.</p>
+        <a class="button button-light" href="#accueil">Revenir à l’accueil <svg class="button-arrow"><use href="#i-arrow"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="connexion">
+    <div class="footer-main">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand brand-footer" href="#accueil">
+            <img src="assets/logo/logo.png" alt="">
+            <span class="brand-name">Kolchi Dyalk <span lang="ar" dir="rtl">كلشي ديالك</span></span>
+          </a>
+          <p class="footer-slogan">Belfaa, notre fierté.<br><em>Notre avenir ensemble.</em></p>
+        </div>
+        <div class="footer-column">
+          <h3>Liens utiles</h3>
+          <a href="#apropos">À propos</a><a href="#services">Nos services</a><a href="#sawtna">Sawtna</a><a href="#contact">Contact</a><a href="#mentions">Mentions légales</a>
+        </div>
+        <div class="footer-column social-column">
+          <h3>Suivez-nous</h3>
+          <div class="social-links">
+            <a href="#facebook" aria-label="Facebook"><svg><use href="#i-facebook"/></svg></a>
+            <a href="#youtube" aria-label="YouTube"><svg><use href="#i-youtube"/></svg></a>
+            <a href="#instagram" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a>
+            <a class="x-social" href="#x" aria-label="X">𝕏</a>
+          </div>
+        </div>
+        <div class="footer-column newsletter">
+          <h3>Restez informé</h3>
+          <p>Recevez les actualités de votre région.</p>
+          <form class="newsletter-form" action="#" method="get">
+            <label class="sr-only" for="newsletter-email">Votre adresse e-mail</label>
+            <input id="newsletter-email" type="email" placeholder="Votre email" autocomplete="email">
+            <button type="submit" aria-label="S’inscrire"><svg><use href="#i-arrow"/></svg></button>
+          </form>
+          <small>Formulaire de démonstration — inscription non activée.</small>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>© 2026 Kolchi Dyalk. Tous droits réservés.</p>
+        <div class="footer-languages"><a href="#fr">Français</a><span>|</span><a href="#ar" lang="ar">العربية</a><span>|</span><a href="#shi">ⵜⴰⵛⵍⵃⵉⵜ</a><span>|</span><a href="#en">English</a></div>
+        <a class="back-top" href="#accueil" aria-label="Retour en haut">↑</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

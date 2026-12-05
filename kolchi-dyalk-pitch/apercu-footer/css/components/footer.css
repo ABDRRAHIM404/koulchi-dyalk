@@ -1,0 +1,147 @@
+/* Aperçu seulement — couleurs alignées sur le footer de la page d'accueil
+   (apercu-accueil/css/styles.css) : vert foncé #35543B, texte #F8F4E9,
+   bas de footer beige #FBF7F0 / brun #5A3E2B.
+   Le fichier original de Zakaria dans le repo n'est pas modifié. */
+:root {
+  --green: #87A96B;
+  --green-deep: #5F7F49;
+  --green-dark: #35543B;
+  --brown: #5A3E2B;
+  --accent: #2563EB;
+  --beige: #FBF7F0;
+
+    --color-text: #F8F4E9;
+    --transition: all 0.25s ease;
+    --container-max: 1200px;
+}
+
+/* Reset minimal & Conteneur commun */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: var(--beige);
+    color: black;    
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+/* Imports des composants partagés */
+
+.site-footer {
+    background-color: var(--green-dark);
+    color: #F8F4E9;
+    padding-top: 3rem;
+    margin-top: auto;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    padding-bottom: 2.5rem;
+}
+
+.footer-title {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+    color: #ffffff;
+}
+
+.footer-heading {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+    color: #F0E2C9;
+}
+
+.footer-desc {
+    color: rgba(255,255,255,.78);
+    font-size: 0.95rem;
+}
+
+.footer-links,
+.footer-contact {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.footer-links a,
+.footer-contact a {
+    color: rgba(255,255,255,.78);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer-links a:hover,
+.footer-contact a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    background-color: var(--beige);
+    padding: 1.25rem 0;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--brown);
+}
+
+/* Tablette (max 992px) */
+@media (max-width: 992px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile (max 640px) */
+@media (max-width: 640px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+        text-align: center;
+    }
+
+    .footer-links,
+    .footer-contact {
+        align-items: center;
+    }
+
+ 
+    }
+
+
+.footer-links--two-cols {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    column-gap: 2.5rem;
+    row-gap: 0.75rem;
+}
+
+@media (max-width: 480px) {
+    .footer-links--two-cols {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kolchi Dyalk — Header</title>
+  <!-- Header component: header.css (barre + logo + actions) + navbar.css (menu) -->
+  <link rel="stylesheet" href="../css/components/header.css">
+  <link rel="stylesheet" href="../css/components/navbar.css">
+</head>
+<body>
+  <!--
+    Composant Header — copie extraite de index.html (page d'accueil, branche feature/Homepage).
+    Pour l'utiliser dans une autre page : copier tout le <header> ci-dessous.
+    La <nav> vient de components/navbar.html ; les icones <use href="#i-...">
+    viennent du sprite SVG ci-dessous (a retirer si la page a deja ce sprite).
+    Chemins : depuis components/, le logo est ../assets/logo/logo.png (emplacement actuel du repo).
+    Liens du menu : vers pages/ (structure du projet) — ../index.html pour Accueil.
+  -->
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/></symbol>
+    <symbol id="i-basket" viewBox="0 0 24 24"><path d="m3 10 2 10h14l2-10z"/><path d="M7 10 12 3l5 7M8 13v4M12 13v4M16 13v4"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L14 13l-3-3z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/></symbol>
+    <symbol id="i-bus" viewBox="0 0 24 24"><path d="M5 17V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v12"/><path d="M5 8h14M5 14h14M7 17v3M17 17v3M8 20h8"/><circle cx="8" cy="17" r="1"/><circle cx="16" cy="17" r="1"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.5 8.5 0 0 1-3.5-.8L4 20l1.2-4A7.2 7.2 0 0 1 4 12c0-4.1 3.6-7.5 8-7.5s8 3.1 8 7Z"/></symbol>
+</svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Kolchi Dyalk, accueil">
+        <img src="../assets/logo/logo.png" alt="Emblème Kolchi Dyalk">
+        <span class="brand-name">Kolchi Dyalk <span lang="ar" dir="rtl">كلشي ديالك</span></span>
+      </a>
+
+      <!-- Navbar : voir components/navbar.html -->
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a class="nav-link active" href="../index.html"><svg><use href="#i-home"/></svg>Accueil</a>
+        <a class="nav-link" href="../pages/souk-local.html"><svg><use href="#i-basket"/></svg>Souk Local</a>
+        <a class="nav-link" href="../pages/hirfa.html"><svg><use href="#i-wrench"/></svg>Hirfa</a>
+        <a class="nav-link" href="../pages/opportunites.html"><svg><use href="#i-calendar"/></svg>Opportunités</a>
+        <a class="nav-link" href="../pages/transport.html"><svg><use href="#i-bus"/></svg>Transport</a>
+        <a class="nav-link" href="../pages/sawtna.html"><svg><use href="#i-message"/></svg>Sawtna</a>
+      </nav>
+
+      <div class="header-actions">
+        <label class="language-select">
+          <span class="sr-only">Choisir la langue</span>
+          <select aria-label="Choisir la langue">
+            <option>FR</option><option>العربية</option><option>ⵜⴰⵛⵍⵃⵉⵜ</option><option>EN</option>
+          </select>
+        </label>
+        <a class="button button-small" href="../auth/login.html"><span class="user-dot">●</span> Se connecter</a>
+      </div>
+
+      <details class="mobile-menu">
+        <summary aria-label="Ouvrir le menu"><span></span><span></span><span></span></summary>
+        <nav aria-label="Navigation mobile">
+          <a href="../index.html">Accueil</a><a href="../pages/souk-local.html">Souk Local</a><a href="../pages/hirfa.html">Hirfa</a>
+          <a href="../pages/opportunites.html">Opportunités</a><a href="../pages/transport.html">Transport</a><a href="../pages/sawtna.html">Sawtna</a>
+          <a href="../auth/login.html">Se connecter</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+</body>
+</html>

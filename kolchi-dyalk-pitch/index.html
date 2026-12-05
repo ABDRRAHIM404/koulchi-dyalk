@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kolchi Dyalk — Tout le local en un seul endroit</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Kolchi Dyalk</div>
+  <div class="topbar-right">
+    <span class="counter" id="counter" aria-live="polite">1 / 14</span>
+    <button class="view-toggle" id="viewToggle" type="button">Voir tout</button>
+  </div>
+</header>
+
+<main class="deck dir-next" id="deck">
+
+  <!-- 1. Titre -->
+  <section class="slide active" data-title="Titre">
+    <div class="title-grid">
+      <div>
+        <p class="kicker rise" style="--d:.05s">Belfaa d'abord, puis tout le Maroc</p>
+        <h1 class="rise" style="--d:.12s">Kolchi Dyalk</h1>
+        <p class="lead rise" style="--d:.18s">Tout le local en un seul endroit.</p>
+        <p class="rise" style="--d:.3s">Un site web tout-en-un qui centralise le commerce local, les services, le transport, les opportunités d'emploi, les événements et les initiatives citoyennes.</p>
+        <div class="chips rise" style="--d:.36s">
+          <span class="chip">Belfaa d'abord</span>
+          <span class="chip">5 modules</span>
+          <span class="chip">4 langues</span>
+          <span class="chip">Consultation gratuite</span>
+        </div>
+      </div>
+      <div class="logo-card rise" style="--d:.2s">
+        <img class="logo" src="logo.png" alt="Logo Kolchi Dyalk — Belfaa, avec les 5 modules : Souk Local, Hirfa, Opportunités, Transport et Sawtna">
+        <p>Logo réalisé par Khawla Id Oikrim — 1 déc 2026</p>
+        <div class="mini-stats">
+          <div class="mini-stat"><b>5</b><span>modules</span></div>
+          <div class="mini-stat"><b>4</b><span>langues</span></div>
+          <div class="mini-stat"><b>1</b><span>seul site</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Le problème -->
+  <section class="slide" data-title="Le problème">
+    <p class="kicker">2 — Le problème</p>
+    <h2>À Belfaa, l'information locale est dispersée</h2>
+    <div class="grid grid-3">
+      <article class="card rise" style="--d:.05s"><div class="card-head"><span class="icon">?</span><h3>Introuvable</h3></div><p>Pas de plateforme numérique centralisée à Belfaa : difficile de trouver commerces, services et transports locaux.</p></article>
+      <article class="card rise" style="--d:.1s"><div class="card-head"><span class="icon">◐</span><h3>Invisible</h3></div><p>Commerçants, artisans et petites entreprises manquent de visibilité.</p></article>
+      <article class="card rise" style="--d:.15s"><div class="card-head"><span class="icon">◎</span><h3>Opportunités cachées</h3></div><p>Difficile de trouver des offres d'emploi, de stage et de formation.</p></article>
+      <article class="card rise" style="--d:.2s"><div class="card-head"><span class="icon">✦</span><h3>Peu de participation</h3></div><p>Manque de communication et de participation citoyenne au développement local.</p></article>
+      <article class="card rise" style="--d:.25s"><div class="card-head"><span class="icon">⇄</span><h3>Éparpillé</h3></div><p>Informations dispersées entre Facebook, WhatsApp et le bouche-à-oreille.</p></article>
+      <article class="card rise" style="--d:.3s"><div class="card-head"><span class="icon">→</span><h3>La conséquence</h3></div><p>Les habitants, les commerçants et les visiteurs perdent du temps — et des opportunités.</p></article>
+    </div>
+  </section>
+
+  <!-- 3. La solution -->
+  <section class="slide" data-title="La solution">
+    <p class="kicker">3 — La solution</p>
+    <h2>Un seul site web pour tout trouver</h2>
+    <div class="steps">
+      <article class="step rise" style="--d:.05s"><span class="step-num">1</span><h3>Centraliser</h3><p>Un site web centralisé pour les informations et les services locaux.</p></article>
+      <span class="step-arrow">→</span>
+      <article class="step rise" style="--d:.12s"><span class="step-num">2</span><h3>Faciliter l'accès</h3><p>Consultation gratuite, depuis un téléphone ou un ordinateur, sans inscription.</p></article>
+      <span class="step-arrow">→</span>
+      <article class="step rise" style="--d:.19s"><span class="step-num">3</span><h3>Développer la région</h3><p>Contribuer progressivement au développement économique et social de la région.</p></article>
+    </div>
+    <div class="grid grid-3" style="margin-top:.6rem">
+      <article class="card rise" style="--d:.26s"><div class="card-head"><span class="icon">✓</span><h3>Gratuit à consulter</h3></div><p>Le site et ses modules sont consultables sans inscription.</p></article>
+      <article class="card rise" style="--d:.32s"><div class="card-head"><span class="icon">Aa</span><h3>4 langues</h3></div><p>Français, arabe, tamazight (tachelhit) et anglais.</p></article>
+      <article class="card rise" style="--d:.38s"><div class="card-head"><span class="icon">▦</span><h3>Tout-en-un</h3></div><p>Commerce, services, transport, opportunités et participation citoyenne, au même endroit.</p></article>
+    </div>
+  </section>
+
+  <!-- 4. Les 5 modules -->
+  <section class="slide" data-title="Les 5 modules">
+    <p class="kicker">4 — Les 5 modules</p>
+    <h2>Cinq modules, un seul site</h2>
+    <div class="modules">
+      <article class="module rise" style="--d:.05s"><div class="module-head"><span class="icon">S</span><h3>Souk Local</h3></div><p>Où trouver et acheter des produits, par catégorie, sur une carte : marchés, commerces, coopératives — ex. légumes, poisson, huile d'argan.</p><span class="tag blue">Guide uniquement : pas de commande, paiement ou livraison</span></article>
+      <article class="module rise" style="--d:.1s"><div class="module-head"><span class="icon">H</span><h3>Hirfa</h3></div><p>Trouver des artisans et prestataires : plombiers, électriciens, mécaniciens, peintres…</p><p class="tag">Fiche par professionnel : métier, photos, coordonnées, carte</p></article>
+      <article class="module rise" style="--d:.15s"><div class="module-head"><span class="icon">O</span><h3>Opportunités et événements</h3></div><p>Emploi, stages, formations, événements culturels, sportifs et sociaux — dates, lieux, organisateurs.</p><span class="tag blue">Annonces vérifiées par l'équipe — pas de publication directe</span></article>
+      <article class="module rise" style="--d:.2s"><div class="module-head"><span class="icon">T</span><h3>Transport</h3></div><p>Moyens de transport (taxis, bus…), destinations, itinéraires, tarifs, stations sur une carte, coordonnées des prestataires.</p><span class="tag blue">Horaires et heures de départ non inclus dans cette version</span></article>
+      <article class="module rise" style="--d:.25s"><div class="module-head"><span class="icon">S</span><h3>Sawtna — صوتنا</h3></div><p>Signaler un problème ou proposer une idée, avec titre, description, photos et localisation sur une carte.</p><p class="tag">Statut suivi : signalé → en cours → résolu · Commentaires et votes</p></article>
+    </div>
+  </section>
+
+  <!-- 5. Pour qui -->
+  <section class="slide" data-title="Pour qui">
+    <p class="kicker">5 — Pour qui</p>
+    <h2>Pour toute la région</h2>
+    <div class="grid grid-4">
+      <article class="audience-card rise" style="--d:.05s"><div class="card-head"><span class="icon">⌂</span><h3>Habitants</h3></div><p>De la région de Belfaa.</p></article>
+      <article class="audience-card rise" style="--d:.1s"><div class="card-head"><span class="icon">◈</span><h3>Commerçants et artisans</h3></div><p>Entrepreneurs, artisans, agriculteurs.</p></article>
+      <article class="audience-card rise" style="--d:.15s"><div class="card-head"><span class="icon">❋</span><h3>Coopératives</h3></div><p>Notamment les coopératives d'argan.</p></article>
+      <article class="audience-card rise" style="--d:.2s"><div class="card-head"><span class="icon">✎</span><h3>Étudiants et jeunes</h3></div><p>Demandeurs d'emploi et de formation.</p></article>
+      <article class="audience-card rise" style="--d:.25s"><div class="card-head"><span class="icon">♥</span><h3>Associations</h3></div><p>Organisations communautaires.</p></article>
+      <article class="audience-card rise" style="--d:.3s"><div class="card-head"><span class="icon">⚑</span><h3>Institutions</h3></div><p>Collectivités locales et institutions publiques.</p></article>
+      <article class="audience-card rise" style="--d:.35s"><div class="card-head"><span class="icon">✈</span><h3>Visiteurs</h3></div><p>Touristes et visiteurs de la région.</p></article>
+      <article class="audience-card rise" style="--d:.4s"><div class="card-head"><span class="icon">★</span><h3>Objectif</h3></div><p>Promouvoir les ressources et les opportunités de la région.</p></article>
+    </div>
+    <div class="grid grid-3" style="margin-top:.6rem">
+      <article class="objective rise" style="--d:.45s"><h3>Valoriser</h3><p>Entrepreneurs, artisans, agriculteurs et petites entreprises.</p></article>
+      <article class="objective rise" style="--d:.5s"><h3>Diffuser</h3><p>Offres d'emploi, de stages et de formations.</p></article>
+      <article class="objective rise" style="--d:.55s"><h3>Encourager</h3><p>La participation des habitants au développement local.</p></article>
+    </div>
+  </section>
+
+  <!-- 6. Comment ça marche -->
+  <section class="slide" data-title="Comment ça marche">
+    <p class="kicker">6 — Comment ça marche</p>
+    <h2>Simple à utiliser</h2>
+    <div class="steps">
+      <article class="step rise" style="--d:.05s"><span class="step-num">1</span><h3>Consulter librement</h3><p>Le site et ses modules sont consultables sans inscription.</p></article>
+      <span class="step-arrow">→</span>
+      <article class="step rise" style="--d:.12s"><span class="step-num">2</span><h3>Créer un compte</h3><p>Seulement pour Sawtna : e-mail et mot de passe, ou compte Google. Mot de passe oublié réinitialisable.</p></article>
+      <span class="step-arrow">→</span>
+      <article class="step rise" style="--d:.19s"><span class="step-num">3</span><h3>Participer</h3><p>Publier, commenter et voter sur Sawtna.</p></article>
+    </div>
+    <table class="tbl rise" style="--d:.26s; margin-top:.65rem">
+      <thead><tr><th>Sans compte</th><th>Avec compte (Sawtna)</th></tr></thead>
+      <tbody>
+        <tr><td>Consulter les 5 modules : Souk Local, Hirfa, Opportunités, Transport, Sawtna</td><td>Publier un problème ou une idée</td></tr>
+        <tr><td>Accéder depuis la page d'accueil, en 4 langues</td><td>Commenter et voter positivement ou négativement</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 7. Pourquoi Belfaa d'abord -->
+  <section class="slide" data-title="Pourquoi Belfaa d'abord">
+    <p class="kicker">7 — Pourquoi Belfaa d'abord</p>
+    <h2>Prouver que ça marche, ici d'abord</h2>
+    <div class="timeline">
+      <div class="t-step rise" style="--d:.05s"><div class="t-dot">1</div><h3>Belfaa</h3><p>Lancement dans la commune, avec des données locales réelles et vérifiées.</p></div>
+      <div class="t-step rise" style="--d:.12s"><div class="t-dot">2</div><h3>Autres communes</h3><p>Extension progressive aux communes voisines.</p></div>
+      <div class="t-step rise" style="--d:.19s"><div class="t-dot">3</div><h3>Autres régions</h3><p>Puis aux autres régions du pays.</p></div>
+      <div class="t-step rise" style="--d:.26s"><div class="t-dot">4</div><h3>Tout le Maroc</h3><p>À terme, l'ensemble du Maroc.</p></div>
+    </div>
+    <div class="grid grid-2" style="margin-top:.7rem">
+      <article class="card rise" style="--d:.32s"><div class="card-head"><span class="icon green">✓</span><h3>Données vérifiées</h3></div><p>Recenser commerces, artisans, transports et opportunités de Belfaa — et vérifier les informations avant de les publier.</p></article>
+      <article class="card rise" style="--d:.38s"><div class="card-head"><span class="icon">◷</span><h3>Pas de date annoncée</h3></div><p>Le planning détaillé, les échéances et la répartition des tâches seront définis ultérieurement par l'équipe.</p></article>
+    </div>
+  </section>
+
+  <!-- 8. Conclusion / appel -->
+  <section class="slide" data-title="Conclusion">
+    <p class="kicker">8 — Conclusion</p>
+    <h2>Kolchi Dyalk, c'est pour vous</h2>
+    <p class="lead rise" style="--d:.05s">Utilisez le site, partagez les informations locales, et aidez-nous à faire connaître Belfaa.</p>
+    <div class="grid grid-2">
+      <article class="action-card rise" style="--d:.1s"><div class="card-head"><span class="icon">1</span><h3>Consulter</h3></div><p>Commerces, artisans, transports et opportunités près de chez vous.</p></article>
+      <article class="action-card rise" style="--d:.16s"><div class="card-head"><span class="icon">2</span><h3>Partager</h3></div><p>Les informations locales avec vos proches et votre entourage.</p></article>
+      <article class="action-card rise" style="--d:.22s"><div class="card-head"><span class="icon">3</span><h3>Envoyer une annonce</h3></div><p>À l'équipe de Kolchi Dyalk : l'équipe la vérifie, puis la publie.</p></article>
+      <article class="action-card rise" style="--d:.28s"><div class="card-head"><span class="icon">4</span><h3>Signaler sur Sawtna</h3></div><p>Signalez les problèmes locaux et proposez vos idées pour améliorer la région.</p></article>
+    </div>
+  </section>
+
+  <!-- 9. Comment nous travaillons -->
+  <section class="slide" data-title="Comment nous travaillons">
+    <p class="kicker">9 — Comment nous travaillons</p>
+    <h2>Une équipe de 5, une méthode claire</h2>
+    <p class="rise" style="--d:.05s"><strong>Chef de projet :</strong> Abderrahim — coordination, suivi de l'avancement, administration de Jira et de GitHub.</p>
+    <div class="workflow rise" style="--d:.1s">
+      <span class="done-step">To Do</span><span class="w-arrow">→</span>
+      <span>In Progress</span><span class="w-arrow">→</span>
+      <span>In Review</span><span class="w-arrow">→</span>
+      <span>Testing</span><span class="w-arrow">→</span>
+      <span class="done-step">Done</span>
+    </div>
+    <div class="grid grid-4" style="margin-top:.65rem">
+      <article class="card rise" style="--d:.16s"><div class="card-head"><span class="icon">J</span><h3>Jira</h3></div><p>Gestion des tâches, répartition du travail et suivi de l'avancement.</p></article>
+      <article class="card rise" style="--d:.22s"><div class="card-head"><span class="icon">G</span><h3>GitHub</h3></div><p>Gestion du code source et collaboration entre les membres.</p></article>
+      <article class="card rise" style="--d:.28s"><div class="card-head"><span class="icon">⑂</span><h3>1 branche par tâche</h3></div><p>Puis une pull request pour chaque tâche.</p></article>
+      <article class="card rise" style="--d:.34s"><div class="card-head"><span class="icon green">✓</span><h3>Validation</h3></div><p>Abderrahim valide avant la fusion dans main. Pas de push direct sur main.</p></article>
+    </div>
+  </section>
+
+  <!-- 10. Abderrahim -->
+  <section class="slide" data-title="Abderrahim">
+    <p class="kicker">10 — L'équipe : Abderrahim</p>
+    <h2>Abderrahim — chef de projet</h2>
+    <div class="team-grid">
+      <div class="profile rise" style="--d:.05s">
+        <p class="role">Coordination, suivi, administration de Jira et de GitHub</p>
+        <p class="member-phrase">Abderrahim coordonne le projet et construit la page d’accueil.</p>
+        <p class="next-task">Ensuite : Souk Local.</p>
+      </div>
+      <div class="preview rise" style="--d:.12s">
+        <iframe src="apercu-accueil/index.html" title="Aperçu réel de la page d'accueil"></iframe>
+        <div class="preview-bar">
+          <p class="preview-caption">Aperçu réel de la page d'accueil, telle que dans le repo</p>
+          <a class="open-full" href="apercu-accueil/index.html" target="_blank" rel="noopener">Ouvrir en plein écran →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Hind Chtioui -->
+  <section class="slide" data-title="Hind Chtioui">
+    <p class="kicker">11 — L'équipe : Hind Chtioui</p>
+    <h2>Hind Chtioui — design UI/UX</h2>
+    <div class="team-grid">
+      <div class="profile rise" style="--d:.05s">
+        <p class="role">Identité visuelle et design de l'interface</p>
+        <p class="member-phrase">Hind dessine l’identité visuelle et les maquettes du site.</p>
+        <p class="next-task">Ensuite : Hirfa.</p>
+      </div>
+      <div class="visual-panel rise" style="--d:.12s">
+        <h3>Sa palette de couleurs</h3>
+        <div class="swatches">
+          <div class="swatch" style="background:#87A96B">Vert sauge<span>#87A96B — primaire, avec parcimonie</span></div>
+          <div class="swatch" style="background:#5A3E2B">Brun<span>#5A3E2B — texte</span></div>
+          <div class="swatch light" style="background:#FBF7F0">Beige<span>#FBF7F0 — fond</span></div>
+          <div class="swatch" style="background:#2563EB">Bleu royal<span>#2563EB — accent choisi par l'équipe</span></div>
+        </div>
+        <p style="margin-top:.6rem">Comment elle s'utilise : fond crème, texte brun, vert sauge en petites touches, bleu royal pour les boutons et les liens.</p>
+        <div class="chips">
+          <span class="chip">Fond crème</span>
+          <span class="chip">Texte brun</span>
+          <span class="chip">Vert en petites touches</span>
+          <span class="chip">Accent bleu royal</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. Zakaria Gounzar -->
+  <section class="slide" data-title="Zakaria Gounzar">
+    <p class="kicker">12 — L'équipe : Zakaria Gounzar</p>
+    <h2>Zakaria Gounzar — composants partagés</h2>
+    <div class="team-grid">
+      <div class="profile rise" style="--d:.05s">
+        <p class="role">Footer et composants partagés</p>
+        <p class="member-phrase">Zakaria construit le footer et les composants partagés du site.</p>
+        <p class="next-task">Ensuite : Transport.</p>
+      </div>
+      <div class="preview rise" style="--d:.12s">
+        <iframe src="apercu-footer/footer.html" title="Aperçu réel du footer"></iframe>
+        <div class="preview-bar">
+          <p class="preview-caption">Aperçu réel du footer, tel que dans le repo</p>
+          <a class="open-full" href="apercu-footer/footer.html" target="_blank" rel="noopener">Ouvrir en plein écran →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. Abdallah Khemach -->
+  <section class="slide" data-title="Abdallah Khemach">
+    <p class="kicker">13 — L'équipe : Abdallah Khemach</p>
+    <h2>Abdallah Khemach — header et navigation</h2>
+    <div class="team-grid">
+      <div class="profile rise" style="--d:.05s">
+        <p class="role">Header et navigation du site</p>
+        <p class="member-phrase">Abdallah construit le header et la navigation du site.</p>
+        <p class="next-task">Ensuite : Opportunités et événements.</p>
+      </div>
+      <div class="visual-panel rise" style="--d:.12s">
+        <h3>À quoi sert son header — maquette schématique</h3>
+        <div class="header-mock">
+          <div class="header-mock-bar">
+            <span class="header-mock-logo">K</span>
+            <span>Kolchi Dyalk</span>
+            <nav><span>Accueil</span><span>Souk Local</span><span>Hirfa</span><span>Opportunités</span><span>Transport</span><span>Sawtna</span></nav>
+          </div>
+          <div class="header-mock-body">
+            <p><strong>Ce que le visiteur fait avec :</strong> il arrive sur n'importe quelle page et retrouve le même menu.</p>
+            <p><strong>Ce que ça change :</strong> un clic suffit pour passer d'un module à l'autre, sans se perdre.</p>
+          </div>
+        </div>
+        <div class="chips" style="margin-top:.6rem">
+          <span class="chip">1 menu partout</span>
+          <span class="chip">5 modules accessibles</span>
+          <span class="chip">4 langues</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. Khawla Id Oikrim -->
+  <section class="slide" data-title="Khawla Id Oikrim">
+    <p class="kicker">14 — L'équipe : Khawla Id Oikrim</p>
+    <h2>Khawla Id Oikrim — logo et identité visuelle</h2>
+    <div class="team-grid">
+      <div class="profile rise" style="--d:.05s">
+        <p class="role">Logo et identité visuelle</p>
+        <p class="member-phrase">Khawla a créé le logo et l’identité visuelle du projet.</p>
+        <p class="next-task">Ensuite : Sawtna.</p>
+      </div>
+      <div class="visual-panel rise" style="--d:.12s">
+        <h3>Le logo — l'emblème de Belfaa</h3>
+        <div class="logo-card">
+          <img class="logo" src="logo.png" alt="Logo Kolchi Dyalk réalisé par Khawla Id Oikrim">
+          <p>Bâtiments et minaret de Belfaa, palmiers, champs — et les 5 icônes des modules.</p>
+        </div>
+        <div class="chips">
+          <span class="chip">Souk Local</span>
+          <span class="chip">Hirfa</span>
+          <span class="chip">Opportunités</span>
+          <span class="chip">Transport</span>
+          <span class="chip">Sawtna</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="controls" aria-label="Navigation du pitch">
+  <button id="prevBtn" type="button">← Précédent</button>
+  <div class="dots" id="dots" role="tablist" aria-label="Slides"></div>
+  <button id="nextBtn" type="button">Suivant →</button>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>

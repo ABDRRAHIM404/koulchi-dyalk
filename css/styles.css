@@ -631,6 +631,7 @@ svg {
 }
 .service-card {
   grid-column: span 2;
+  min-width: 0; /* la carte peut rétrécir sous la largeur de son contenu */
   min-height: 180px;
   display: flex;
   flex-direction: column;
@@ -715,6 +716,13 @@ svg {
   grid-template-columns: repeat(2, 52px);
   gap: 8px;
 }
+/* Les diagrammes ne forcent jamais la largeur de la carte */
+.diagram-flow,
+.diagram-grid,
+.diagram-offers,
+.diagram-route {
+  max-width: 100%;
+}
 /* Liste d'offres (Opportunités) */
 .diagram-offers {
   display: flex;
@@ -737,6 +745,7 @@ svg {
   font-weight: 700;
 }
 .diagram-offer-text {
+  min-width: 0; /* le texte se replie au lieu d'élargir la ligne */
   font-size: 13px;
   line-height: 1.35;
   color: var(--text-brown);
@@ -761,6 +770,7 @@ svg {
   position: relative;
   z-index: 1;
   flex: 1;
+  min-width: 0; /* l'arrêt peut rétrécir sous la largeur de son nom */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1552,6 +1562,7 @@ svg {
     width: 35px;
   }
   .service-grid {
+    grid-template-columns: 1fr; /* une carte par ligne sur téléphone */
     gap: 10px;
   }
   .service-card {

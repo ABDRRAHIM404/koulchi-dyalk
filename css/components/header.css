@@ -209,8 +209,8 @@ svg {
 }
 .more-menu summary {
   list-style: none;
-  width: 42px;
-  height: 42px;
+  width: 39px;
+  height: 39px; /* même hauteur que le bouton « Se connecter » (.button-small) */
   display: flex;
   justify-content: center;
   align-items: center;

@@ -955,9 +955,21 @@ svg {
 
 /* Comment ça marche : 3 étapes */
 .how-steps {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
+}
+/* Ligne qui relie les 3 étapes : elle passe derrière les cercles numérotés */
+.how-steps::before {
+  content: "";
+  position: absolute;
+  top: 48px; /* centre des cercles : 24px de marge + 24px de rayon */
+  left: calc(100% / 6);
+  right: calc(100% / 6);
+  height: 3px;
+  border-radius: 3px;
+  background: var(--accent);
 }
 .step-card {
   padding: 24px 20px;
@@ -967,6 +979,8 @@ svg {
   text-align: center;
 }
 .step-number {
+  position: relative;
+  z-index: 1; /* le cercle passe au-dessus de la ligne */
   width: 48px;
   height: 48px;
   display: grid;
@@ -1464,6 +1478,9 @@ svg {
   }
   .how-steps {
     grid-template-columns: 1fr;
+  }
+  .how-steps::before {
+    display: none; /* pas de ligne quand les étapes sont empilées */
   }
   .team-grid {
     grid-template-columns: repeat(2, 1fr);

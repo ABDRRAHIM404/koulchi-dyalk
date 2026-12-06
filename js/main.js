@@ -135,3 +135,14 @@ if (!heroIsPhone) {
     heroMotionButton.setAttribute("aria-pressed", heroPaused ? "true" : "false");
   }
 }
+
+// Photos d'équipe : si GitHub ne répond pas, on enlève l'image cassée
+// et les initiales (déjà dans le HTML) restent visibles
+var teamPhotos = document.querySelectorAll(".team-avatar img");
+teamPhotos.forEach(function (photo) {
+  if (photo.complete && photo.naturalWidth === 0) {
+    photo.remove();
+  } else {
+    photo.addEventListener("error", function () { photo.remove(); });
+  }
+});

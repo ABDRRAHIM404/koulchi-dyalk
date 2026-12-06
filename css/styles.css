@@ -658,59 +658,137 @@ svg {
 .service-visual {
   position: relative;
   width: 100%;
-  height: 105px;
+  height: 120px;
   display: grid;
   place-items: center;
   margin-bottom: 10px;
   border-radius: 14px;
   overflow: hidden;
-  background: var(--green-soft); /* panneau illustré de la carte, fond sauge clair */
-  color: var(--green-deep);
+  background: transparent; /* panneau du diagramme, fond de la carte */
 }
-/* Boucle des photos d'une carte : une photo visible, les autres cachées, fondu entre elles */
-.service-photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 1s ease;
-}
-.service-photo-active {
-  opacity: 1;
-}
-/* Nom de la catégorie de la photo affichée, en bas à gauche de la photo */
-.service-category {
-  position: absolute;
-  left: 10px;
-  bottom: 10px;
-  z-index: 1;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--brown-deep);
-  font-size: 13px;
-  font-weight: 800;
-}
-.service-visual svg {
-  width: 48px;
-  height: 48px;
-}
-.service-icon {
-  width: 54px;
-  height: 54px;
+/* Diagrammes des services : ils montrent ce que fait chaque service, sans photo ni vidéo */
+/* Tuile d'icône du diagramme : fond sauge, icône brun foncé */
+.diagram-tile {
+  width: 52px;
+  height: 52px;
   display: grid;
   place-items: center;
-  margin-bottom: 13px;
-  border-radius: 50%;
-  background: var(--green-soft); /* icone de service/module, fond sauge clair */
-  color: var(--green-deep);
-  box-shadow: 0 6px 12px rgba(95, 127, 73, 0.16);
+  border-radius: 14px;
+  background: var(--green);
+  color: var(--brown-deep);
 }
-.service-icon svg {
-  width: 25px;
-  height: 25px;
+.diagram-tile svg {
+  width: 28px;
+  height: 28px;
+}
+/* Tuile large (Sawtna) */
+.diagram-tile-wide {
+  width: 64px;
+}
+/* Ligne d'étapes avec flèches (Souk Local, Sawtna) */
+.diagram-flow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+}
+.diagram-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.diagram-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-brown);
+}
+.diagram-arrow {
+  margin-top: 14px;
+  color: var(--accent);
+  font-size: 18px;
+  font-weight: 800;
+}
+/* Grille de 4 icônes (Hirfa) */
+.diagram-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 52px);
+  gap: 8px;
+}
+/* Liste d'offres (Opportunités) */
+.diagram-offers {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+.diagram-offer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.diagram-tag {
+  flex: 0 0 auto;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--green);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+.diagram-offer-text {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--text-brown);
+  text-align: left;
+}
+/* Ligne de trajet (Transport) : 4 arrêts sur une ligne orange */
+.diagram-route {
+  position: relative;
+  display: flex;
+  width: 100%;
+}
+.diagram-route-line {
+  position: absolute;
+  top: 20px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+.diagram-stop {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.diagram-marker {
+  height: 40px;
+  display: grid;
+  place-items: center;
+}
+.diagram-bus {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--brown-deep);
+}
+.diagram-bus svg {
+  width: 24px;
+  height: 24px;
+}
+.diagram-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 .service-card h3 {
   margin: 0 0 7px;
@@ -731,7 +809,7 @@ svg {
   gap: 6px;
   margin-top: auto;
   padding-top: 8px;
-  color: var(--green-deep); /* lien de carte, sauge */
+  color: var(--accent); /* lien de carte, orange */
   font-size: 13px;
   font-weight: 850;
 }
@@ -1486,10 +1564,6 @@ svg {
   .service-card p {
     font-size: 13px;
   }
-  .service-icon {
-    width: 48px;
-    height: 48px;
-  }
   .mission-values {
     gap: 12px;
     margin-inline: 12px;
@@ -1661,7 +1735,6 @@ svg {
 /* Mouvement réduit : pas de fondu, les changements sont instantanés */
 @media (prefers-reduced-motion: reduce) {
   .hero-video,
-  .service-photo,
   .nav-line {
     transition: none;
   }

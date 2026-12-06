@@ -1076,6 +1076,15 @@ svg {
 .team-card--design .team-avatar { border: 3px solid var(--green); }
 .team-card--dev .role-dot { background: var(--green-deep); }
 .team-card--dev .team-avatar { border: 3px solid var(--green-deep); }
+/* Tâche en cours sous le rôle */
+.team-card .team-task {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--brown-muted);
+}
+.team-card .team-task strong {
+  color: var(--text-brown);
+}
 /* Lien GitHub sous le rôle */
 .team-github {
   display: inline-block;

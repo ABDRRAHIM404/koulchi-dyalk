@@ -622,6 +622,13 @@ svg {
   grid-template-columns: repeat(6, 1fr);
   gap: 15px;
 }
+/* 5 cartes sur 3 colonnes : les 2 dernières sont centrées */
+.service-card:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+.service-card:nth-child(5) {
+  grid-column: 4 / span 2;
+}
 .service-card {
   grid-column: span 2;
   min-height: 180px;
@@ -817,7 +824,7 @@ svg {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 14px;
-  margin: -56px 24px 0;
+  margin: -24px 24px 0;
 }
 .value-card {
   padding: 16px 14px;
@@ -1353,6 +1360,10 @@ svg {
   .service-card {
     grid-column: span 1;
   }
+  .service-card:nth-child(4),
+  .service-card:nth-child(5) {
+    grid-column: span 1;
+  }
   .service-card:last-child {
     grid-column: 1 / -1;
   }
@@ -1361,7 +1372,7 @@ svg {
   }
   .mission-values {
     grid-template-columns: 1fr;
-    margin: -40px 16px 0;
+    margin: -20px 16px 0;
   }
   .how-steps {
     grid-template-columns: 1fr;

@@ -4,6 +4,9 @@
 // Sur téléphone, pas de vidéo : seule l'affiche (poster) s'affiche
 var heroIsPhone = window.matchMedia("(max-width: 780px)").matches;
 
+// L'utilisateur a demandé moins de mouvement : on ne lance rien tout seul
+var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 if (!heroIsPhone) {
   // Liste des 4 vidéos hero, dans l'ordre
   // 1 = 19-29 s (10 s), 2 = 3:57-4:09 (12 s), 3 = 6:11-6:21 (10 s), 4 = 6:37-6:49 (12 s)
@@ -29,6 +32,9 @@ if (!heroIsPhone) {
   // Vrai pendant le passage d'une vidéo à l'autre (1 seconde)
   var heroSwitching = false;
 
+  // Vrai quand les vidéos du hero sont en pause (bouton pause, ou mouvement réduit)
+  var heroPaused = reduceMotion;
+
   // Passe à la vidéo suivante, en fondu
   function heroNextVideo() {
     if (heroSwitching) {
@@ -41,7 +47,7 @@ if (!heroIsPhone) {
     var heroPlay = heroNew.play();
     if (heroPlay && heroPlay.catch) {
       heroPlay.catch(function () {
-        setTimeout(function () { heroNew.play(); }, 500);
+        setTimeout(function () { if (!heroPaused) { heroNew.play(); } }, 500);
       });
     }
     // La nouvelle vidéo passe au-dessus et apparaît en fondu (1 seconde)
@@ -82,7 +88,10 @@ if (!heroIsPhone) {
 
   // Démarre la 1re vidéo au chargement (pas d'autoplay sur la balise,
   // sinon la vidéo A démarrait toute seule à chaque nouveau fichier)
-  heroVideoA.play();
+  // Sauf si l'utilisateur a demandé moins de mouvement : on montre l'affiche
+  if (!heroPaused) {
+    heroVideoA.play();
+  }
   // Charge la 2e vidéo pendant que la 1re joue (une après l'autre, pas tout en même temps)
   heroStandby.src = heroVideos[1];
   heroStandby.load();
@@ -92,13 +101,38 @@ if (!heroIsPhone) {
   if (heroSection && "IntersectionObserver" in window) {
     var heroObserver = new IntersectionObserver(function (entries) {
       if (entries[0].isIntersecting) {
-        heroActive.play();
+        // Ne reprend que si l'utilisateur n'a pas mis pause
+        if (!heroPaused) {
+          heroActive.play();
+        }
       } else {
         heroVideoA.pause();
         heroVideoB.pause();
       }
     });
     heroObserver.observe(heroSection);
+  }
+
+  // Bouton pause du hero : arrête / reprend les vidéos
+  var heroMotionButton = document.getElementById("hero-motion-btn");
+  function heroSetPaused(paused) {
+    heroPaused = paused;
+    if (paused) {
+      heroVideoA.pause();
+      heroVideoB.pause();
+    } else {
+      heroActive.play();
+    }
+    if (heroMotionButton) {
+      heroMotionButton.textContent = paused ? "Lecture" : "Pause";
+      heroMotionButton.setAttribute("aria-pressed", paused ? "true" : "false");
+    }
+  }
+  if (heroMotionButton) {
+    heroMotionButton.addEventListener("click", function () { heroSetPaused(!heroPaused); });
+    // État de départ : en pause si mouvement réduit, sinon en lecture
+    heroMotionButton.textContent = heroPaused ? "Lecture" : "Pause";
+    heroMotionButton.setAttribute("aria-pressed", heroPaused ? "true" : "false");
   }
 }
 
@@ -116,8 +150,11 @@ function loopPhotosService(cardId) {
     }, 3000);
   }
 }
-loopPhotosService("souk");
-loopPhotosService("hirfa");
+// Pas de boucle photos si l'utilisateur a demandé moins de mouvement : la 1re photo reste
+if (!reduceMotion) {
+  loopPhotosService("souk");
+  loopPhotosService("hirfa");
+}
 
 // Vidéos des cartes services : on les charge seulement quand on les voit (elles sont sous le hero)
 var serviceVideos = document.querySelectorAll(".service-video");
@@ -128,7 +165,10 @@ if (serviceVideos.length > 0 && "IntersectionObserver" in window) {
         var serviceVideo = entry.target;
         serviceVideo.preload = "auto";
         serviceVideo.load();
-        serviceVideo.play();
+        // Pas de lecture auto si l'utilisateur a demandé moins de mouvement : l'affiche reste
+        if (!reduceMotion) {
+          serviceVideo.play();
+        }
         serviceVideoObserver.unobserve(serviceVideo);
       }
     });

@@ -1181,6 +1181,8 @@ svg {
   text-decoration: underline;
 }
 .contact-form {
+  /* Ne pas étirer le formulaire sur la hauteur de la colonne de gauche : il s'arrête après Envoyer */
+  align-self: start;
   display: flex;
   flex-direction: column;
   gap: 14px;

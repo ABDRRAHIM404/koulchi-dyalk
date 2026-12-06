@@ -214,13 +214,18 @@ svg {
   display: flex;
   justify-content: center;
   align-items: center;
-  border: 1px solid var(--line);
+  border: 1px solid var(--green-deep);
   border-radius: 50%;
-  background: var(--cream);
-  color: var(--text-brown);
+  background: var(--green-deep);
+  color: #fff;
   font-size: 20px;
   font-weight: 700;
   cursor: pointer;
+}
+.more-menu summary:hover,
+.more-menu[open] summary {
+  background: var(--green-dark);
+  border-color: var(--green-dark);
 }
 .more-menu summary::-webkit-details-marker {
   display: none;

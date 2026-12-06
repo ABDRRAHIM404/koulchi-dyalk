@@ -1040,16 +1040,54 @@ svg {
   text-align: center;
 }
 .team-avatar {
+  position: relative;
   width: 56px;
   height: 56px;
   display: grid;
   place-items: center;
   margin: 0 auto 12px;
   border-radius: 50%;
+  overflow: hidden; /* la photo reste dans le cercle */
   background: var(--accent-soft);
   color: var(--accent-dark);
   font-size: 18px;
   font-weight: 800;
+}
+/* Photo GitHub : elle recouvre les initiales quand elle charge */
+.team-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Couleur du rôle : point devant le rôle + anneau de l'avatar */
+.role-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+.team-card--pm .role-dot { background: var(--accent); }
+.team-card--pm .team-avatar { border: 3px solid var(--accent); }
+.team-card--design .role-dot { background: var(--green); }
+.team-card--design .team-avatar { border: 3px solid var(--green); }
+.team-card--dev .role-dot { background: var(--green-deep); }
+.team-card--dev .team-avatar { border: 3px solid var(--green-deep); }
+/* Lien GitHub sous le rôle */
+.team-github {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--green-deep);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.team-github:hover {
+  color: var(--accent);
+  text-decoration: underline;
 }
 .team-avatar-green {
   background: var(--green-soft);

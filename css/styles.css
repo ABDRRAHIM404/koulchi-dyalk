@@ -953,49 +953,71 @@ svg {
   line-height: 1.6;
 }
 
-/* Comment ça marche : 3 étapes */
+/* Comment ça marche : 3 étapes en ligne, reliées par des flèches */
 .how-steps {
-  position: relative;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  grid-template-columns: 1fr 28px 1fr 28px 1fr; /* les colonnes de 28px sont les flèches */
 }
-/* Ligne qui relie les 3 étapes : elle passe derrière les cercles numérotés */
-.how-steps::before {
-  content: "";
-  position: absolute;
-  top: 48px; /* centre des cercles : 24px de marge + 24px de rayon */
-  left: calc(100% / 6);
-  right: calc(100% / 6);
-  height: 3px;
-  border-radius: 3px;
-  background: var(--accent);
-}
-.step-card {
-  padding: 24px 20px;
-  border: 1px solid #eee3d5;
-  border-radius: 20px;
-  background: var(--cream);
+/* Flèche entre deux étapes, centrée sur les icônes */
+.step-arrow {
+  align-self: start;
+  margin-top: 44px; /* centre des tuiles : 18px de marge + 26px de rayon */
+  transform: translateY(-50%);
   text-align: center;
-}
-.step-number {
-  position: relative;
-  z-index: 1; /* le cercle passe au-dessus de la ligne */
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  margin: 0 auto 14px;
-  border-radius: 50%;
-  background: var(--accent-soft);
-  color: var(--accent-dark);
+  color: var(--accent);
   font-size: 20px;
   font-weight: 800;
 }
-.step-card h3 {
-  margin: 0 0 8px;
+.step-card {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 18px 16px;
+  border: 1px solid #eee3d5;
+  border-radius: 20px;
+  background: var(--cream);
+  text-align: left;
+}
+/* Icône de l'étape : tuile sauge comme les diagrammes des services */
+.step-visual {
+  position: relative;
+  flex: 0 0 auto;
+}
+.step-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--green);
   color: var(--brown-deep);
-  font-size: 16px;
+}
+.step-icon svg {
+  width: 28px;
+  height: 28px;
+}
+.step-text {
+  min-width: 0; /* le texte se replie au lieu d'élargir la carte */
+}
+/* Petit badge numéroté sur le coin de la tuile */
+.step-number {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+}
+.step-card h3 {
+  margin: 0 0 4px;
+  color: var(--brown-deep);
+  font-size: 15px;
 }
 .step-card p {
   margin: 0;
@@ -1479,8 +1501,8 @@ svg {
   .how-steps {
     grid-template-columns: 1fr;
   }
-  .how-steps::before {
-    display: none; /* pas de ligne quand les étapes sont empilées */
+  .step-arrow {
+    display: none; /* pas de flèches quand les étapes sont empilées */
   }
   .team-grid {
     grid-template-columns: repeat(2, 1fr);

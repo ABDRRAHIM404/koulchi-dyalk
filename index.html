@@ -44,6 +44,8 @@
     <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.5l3.3 3.3L16.5 9.5"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></symbol>
     <symbol id="i-pin-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
   </svg>
 
   <header class="site-header">
@@ -262,9 +264,20 @@
           <span class="heading-line"></span>
         </div>
         <div class="how-steps">
-          <div class="step-card"><span class="step-number">1</span><h3>Explorez les services</h3><p>Parcourez le souk, les artisans, les offres et les transports de Belfaa.</p></div>
-          <div class="step-card"><span class="step-number">2</span><h3>Trouvez ce qu'il vous faut</h3><p>Produits locaux, artisans, emplois ou trajets : tout est réuni au même endroit.</p></div>
-          <div class="step-card"><span class="step-number">3</span><h3>Participez</h3><p>Signalez un problème, partagez une idée ou contactez un artisan près de chez vous.</p></div>
+          <div class="step-card">
+            <div class="step-visual"><span class="step-icon"><svg><use href="#i-search"/></svg></span><span class="step-number">1</span></div>
+            <div class="step-text"><h3>Explorez les services</h3><p>Parcourez le souk, les artisans, les offres et les transports de Belfaa.</p></div>
+          </div>
+          <span class="step-arrow" aria-hidden="true">→</span>
+          <div class="step-card">
+            <div class="step-visual"><span class="step-icon"><svg><use href="#i-target"/></svg></span><span class="step-number">2</span></div>
+            <div class="step-text"><h3>Trouvez ce qu'il vous faut</h3><p>Produits locaux, artisans, emplois ou trajets : tout est réuni au même endroit.</p></div>
+          </div>
+          <span class="step-arrow" aria-hidden="true">→</span>
+          <div class="step-card">
+            <div class="step-visual"><span class="step-icon"><svg><use href="#i-megaphone"/></svg></span><span class="step-number">3</span></div>
+            <div class="step-text"><h3>Participez</h3><p>Signalez un problème, partagez une idée ou contactez un artisan près de chez vous.</p></div>
+          </div>
         </div>
       </div>
     </section>

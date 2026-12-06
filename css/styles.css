@@ -269,6 +269,10 @@ svg {
   width: 220px;
   display: grid;
   padding: 10px;
+  /* Le menu est plus haut que l'écran sur téléphone/tablette : on le fait défiler */
+  max-height: calc(100vh - 70px);
+  max-height: calc(100dvh - 70px);
+  overflow-y: auto;
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--cream);

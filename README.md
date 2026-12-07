@@ -58,3 +58,7 @@ Si tu préfères ne pas utiliser le script :
 - `js/` — `main.js` (vidéo hero de la page d'accueil), `components.js` (charge le header/footer + ligne du menu)
 - `assets/` — logo et vidéos
 - `locales/` — traductions (fr, ar, shi, en)
+
+## Note de Hind — maquette Sawtna
+
+Hello friends raH thyd dak conflict f design colors, je pense tqad ozdt wahd échantillon dyal sawtna ghir tkun 3ndna fikra osf kifach ghaykun ya3ni btabi3t lhal aykono bzaf T3dilat ghi fikra awaliya osf

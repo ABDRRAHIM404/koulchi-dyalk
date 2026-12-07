@@ -1,0 +1,148 @@
+// js/main.js : scripts de la page d'accueil (index.html)
+// Pour l'instant : la vidéo hero (TEST) et les boucles photos des services
+
+// Sur téléphone, pas de vidéo : seule l'affiche (poster) s'affiche
+var heroIsPhone = window.matchMedia("(max-width: 780px)").matches;
+
+// L'utilisateur a demandé moins de mouvement : on ne lance rien tout seul
+var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (!heroIsPhone) {
+  // Liste des 4 vidéos hero, dans l'ordre
+  // 1 = 19-29 s (10 s), 2 = 3:57-4:09 (12 s), 3 = 6:11-6:21 (10 s), 4 = 6:37-6:49 (12 s)
+  var heroVideos = [
+    "assets/videos/hero-belfaa-loop-720.mp4",
+    "assets/videos/hero-belfaa-2-720.mp4",
+    "assets/videos/hero-belfaa-3-720.mp4",
+    "assets/videos/hero-belfaa-4-720.mp4"
+  ];
+
+  // Les 2 balises vidéo du hero : une joue, l'autre prépare la suivante
+  var heroVideoA = document.getElementById("hero-video-a");
+  var heroVideoB = document.getElementById("hero-video-b");
+
+  // Vidéo qui joue maintenant, et vidéo qui prépare la suivante
+  var heroActive = heroVideoA;
+  var heroStandby = heroVideoB;
+
+  // Numéro de la vidéo qui joue (0 = première), et numéro de la suivante
+  var heroVideoIndex = 0;
+  var heroNextIndex = 1;
+
+  // Vrai pendant le passage d'une vidéo à l'autre (1 seconde)
+  var heroSwitching = false;
+
+  // Vrai quand les vidéos du hero sont en pause (bouton pause, ou mouvement réduit)
+  var heroPaused = reduceMotion;
+
+  // Passe à la vidéo suivante, en fondu
+  function heroNextVideo() {
+    if (heroSwitching) {
+      return;
+    }
+    heroSwitching = true;
+    var heroOld = heroActive;
+    var heroNew = heroStandby;
+    // Lance la vidéo suivante (si elle n'est pas prête, on réessaie après 500 ms)
+    var heroPlay = heroNew.play();
+    if (heroPlay && heroPlay.catch) {
+      heroPlay.catch(function () {
+        setTimeout(function () { if (!heroPaused) { heroNew.play(); } }, 500);
+      });
+    }
+    // La nouvelle vidéo passe au-dessus et apparaît en fondu (1 seconde)
+    heroNew.classList.add("hero-video-active");
+    // Après le fondu, on cache l'ancienne vidéo et on prépare la vidéo d'après
+    setTimeout(function () {
+      heroOld.classList.remove("hero-video-active");
+      heroOld.pause();
+      heroActive = heroNew;
+      heroStandby = heroOld;
+      heroVideoIndex = heroNextIndex;
+      heroNextIndex = heroNextIndex + 1;
+      if (heroNextIndex >= heroVideos.length) {
+        heroNextIndex = 0;
+      }
+      heroStandby.preload = "auto";
+      heroStandby.src = heroVideos[heroNextIndex];
+      heroStandby.load();
+      heroSwitching = false;
+    }, 1000);
+  }
+
+  // Quand la vidéo qui joue est presque finie (1 seconde avant la fin), on passe à la suivante
+  function heroCheckEnd(video) {
+    if (video === heroActive && video.duration && video.currentTime > video.duration - 1) {
+      heroNextVideo();
+    }
+  }
+
+  // Surveille les 2 vidéos : quand l'une est presque finie, on passe à la suivante
+  heroVideoA.addEventListener("timeupdate", function () { heroCheckEnd(heroVideoA); });
+  heroVideoB.addEventListener("timeupdate", function () { heroCheckEnd(heroVideoB); });
+
+  // Sécurité pour la boucle : si une vidéo se termine sans que le passage
+  // 1 seconde avant la fin l'ait attrapé, on passe quand même à la suivante
+  heroVideoA.addEventListener("ended", function () { if (heroVideoA === heroActive) { heroNextVideo(); } });
+  heroVideoB.addEventListener("ended", function () { if (heroVideoB === heroActive) { heroNextVideo(); } });
+
+  // Démarre la 1re vidéo au chargement (pas d'autoplay sur la balise,
+  // sinon la vidéo A démarrait toute seule à chaque nouveau fichier)
+  // Sauf si l'utilisateur a demandé moins de mouvement : on montre l'affiche
+  if (!heroPaused) {
+    heroVideoA.play();
+  }
+  // Charge la 2e vidéo pendant que la 1re joue (une après l'autre, pas tout en même temps)
+  heroStandby.src = heroVideos[1];
+  heroStandby.load();
+
+  // Arrête la vidéo quand on descend et qu'on ne voit plus le hero, reprend quand on remonte
+  var heroSection = document.querySelector(".hero");
+  if (heroSection && "IntersectionObserver" in window) {
+    var heroObserver = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) {
+        // Ne reprend que si l'utilisateur n'a pas mis pause
+        if (!heroPaused) {
+          heroActive.play();
+        }
+      } else {
+        heroVideoA.pause();
+        heroVideoB.pause();
+      }
+    });
+    heroObserver.observe(heroSection);
+  }
+
+  // Bouton pause du hero : arrête / reprend les vidéos
+  var heroMotionButton = document.getElementById("hero-motion-btn");
+  function heroSetPaused(paused) {
+    heroPaused = paused;
+    if (paused) {
+      heroVideoA.pause();
+      heroVideoB.pause();
+    } else {
+      heroActive.play();
+    }
+    if (heroMotionButton) {
+      heroMotionButton.textContent = paused ? "Lecture" : "Pause";
+      heroMotionButton.setAttribute("aria-pressed", paused ? "true" : "false");
+    }
+  }
+  if (heroMotionButton) {
+    heroMotionButton.addEventListener("click", function () { heroSetPaused(!heroPaused); });
+    // État de départ : en pause si mouvement réduit, sinon en lecture
+    heroMotionButton.textContent = heroPaused ? "Lecture" : "Pause";
+    heroMotionButton.setAttribute("aria-pressed", heroPaused ? "true" : "false");
+  }
+}
+
+// Photos d'équipe : si GitHub ne répond pas, on enlève l'image cassée
+// et les initiales (déjà dans le HTML) restent visibles
+var teamPhotos = document.querySelectorAll(".team-avatar img");
+teamPhotos.forEach(function (photo) {
+  if (photo.complete && photo.naturalWidth === 0) {
+    photo.remove();
+  } else {
+    photo.addEventListener("error", function () { photo.remove(); });
+  }
+});

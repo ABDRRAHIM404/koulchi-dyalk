@@ -1,147 +1,317 @@
-/* ==========================================================================
-   VARIABLES GLOBALES (Styles temporaires - À mettre à jour avec TA-1)
-   ========================================================================== */
+/* Kolchi Dyalk — composant Footer
+   Le footer de la page d'accueil (branche feature/Homepage), copié ici
+   pour que les autres pages l'utilisent. Remplace l'ancien footer
+   (3 colonnes, faux téléphone et faux e-mail).
+   Contient : palette + base, logo .brand, et les règles du footer.
+   Palette : accent Tangerine #F28500, sauge #87A96B, fond #F8E8C9,
+   texte brun titres #382303, corps #5A3E2B. */
 :root {
-  --green: #87A96B;
-  --brown: #5A3E2B;
-  --orange: #D5815F;
-  --beige: #FBF7F0;
+  --green: #87a96b; /* vert sauge, utilise plus sur le site */
+  --text-brown: #5a3e2b; /* texte du corps */
+  --accent: #f28500; /* Tangerine, accent principal */
+  --accent-dark: #c66a00; /* Tangerine fonce, survol des boutons */
+  --accent-soft: #ffebd6; /* Tangerine tres clair, fonds de survol */
+  --background-beige: #f8e8c9; /* fond creme chaud */
 
-    --color-text: #000000;
-    --transition: all 0.25s ease;
-    --container-max: 1200px;
+  --green-deep: #5f7f49;
+  --green-dark: #35543b;
+  --green-soft: #e9eedc;
+  --brown-deep: #382303; /* brun fonce, titres */
+  --brown-muted: #80634d;
+  --cream: #fffdf8;
+  --line: #e9dfd1;
+  --shadow: 0 12px 32px rgba(90, 62, 43, 0.08);
+  --radius: 22px;
+  --container: 1200px;
 }
 
-/* Reset minimal & Conteneur commun */
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+* {
+  box-sizing: border-box;
 }
-
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
 body {
-    font-family: system-ui, -apple-system, sans-serif;
-    background-color: var(--beige);
-    color: black;    
-    line-height: 1.6;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
+  margin: 0;
+  font-size: 16px;
+  background: var(--background-beige);
+  color: var(--text-brown);
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
-
-main {
-    flex: 1;
+a {
+  color: inherit;
+  text-decoration: none;
 }
-
+button,
+input,
+select {
+  font: inherit;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+svg {
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.svg-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
 .container {
-    width: 100%;
-    max-width: var(--container-max);
-    margin: 0 auto;
-    padding: 0 1.25rem;
+  width: min(var(--container), calc(100% - 64px));
+  margin-inline: auto;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-/* Imports des composants partagés */
-@import url('./components/buttons.css');
-@import url('./components/cards.css');
-@import url('./components/footer.css');
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+.brand img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+}
+.brand-name {
+  color: var(--brown-deep);
+  font-size: 19px;
+  line-height: 1.12;
+  font-weight: 850;
+  letter-spacing: -0.6px;
+}
+.brand-name span {
+  display: block;
+  margin-top: 5px;
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: 0;
+}
 
+/* Footer */
 .site-footer {
-    background-color: var(--brown);
-    color: var(--beige);
-    padding-top: 3rem;
-    margin-top: auto;
+  background: var(--green-dark);
+  color: #f8f4e9;
 }
-
+.footer-main {
+  position: relative;
+  overflow: hidden;
+  padding: 42px 0 34px;
+}
+.footer-main::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  left: -2%;
+  right: -2%;
+  bottom: -75px;
+  height: 150px;
+  opacity: 0.09;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 42px,
+    #e5e8d5 43px 45px,
+    transparent 46px 86px
+  );
+  transform: skewY(-3deg);
+}
 .footer-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-    padding-bottom: 2.5rem;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.55fr 0.75fr 0.7fr 1fr;
+  gap: 35px;
 }
-
-.footer-title {
-    font-size: 1.25rem;
-    margin-bottom: 0.75rem;
-    color: var(--green);
+.brand-footer {
+  color: white;
 }
-
-.footer-heading {
-    font-size: 1rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 1rem;
-    color: var(--orange);
+.brand-footer img {
+  width: 75px;
+  height: 75px;
 }
-
-.footer-desc {
-    color: black;
-    font-size: 0.95rem;
+.brand-footer .brand-name {
+  color: white;
+  font-size: 18px;
 }
-
-.footer-links,
-.footer-contact {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
+.brand-footer .brand-name span {
+  color: #f0e2c9;
 }
-
-.footer-links a,
-.footer-contact a {
-    color: black;
-    text-decoration: none;
-    transition: var(--transition);
+.footer-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
 }
-
-.footer-links a:hover,
-.footer-contact a:hover {
-    color:var(--green);
-    text-decoration: underline;
+.footer-slogan {
+  margin: 18px 0 0 5px;
+  color: #e7d8bd;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.55;
 }
-
+.footer-slogan em {
+  color: #f4ebdd;
+}
+.footer-column h3 {
+  margin: 7px 0 14px;
+  color: white;
+  font-size: 13px;
+}
+.footer-column > a {
+  display: block;
+  width: fit-content;
+  margin: 8px 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+.footer-column > a:hover {
+  color: white;
+}
+.social-links {
+  display: flex;
+  gap: 10px;
+}
+.social-links a {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  color: white;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+.social-links a:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-2px);
+}
+.social-links svg {
+  width: 15px;
+  height: 15px;
+}
+.x-social {
+  font-size: 16px;
+  font-weight: 700;
+}
+.newsletter p {
+  margin: -5px 0 12px;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 13px;
+}
+.newsletter-form {
+  display: flex;
+  overflow: hidden;
+  min-height: 39px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.96);
+}
+.newsletter-form input {
+  width: 100%;
+  min-width: 0;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  color: var(--text-brown);
+  font-size: 13px;
+}
+/* Champ newsletter : un contour orange bien visible au focus */
+.newsletter-form input:focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.newsletter-form button {
+  width: 42px;
+  flex: 0 0 42px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: var(--accent); /* bouton newsletter, orange */
+  color: white;
+  cursor: pointer;
+}
+.newsletter-form button svg {
+  width: 16px;
+  height: 16px;
+}
+.newsletter small {
+  display: block;
+  margin-top: 7px;
+  color: rgba(255, 255, 255, 0.54);
+  font-size: 13px;
+}
 .footer-bottom {
-    background-color: var(--brown);
-    padding: 1.25rem 0;
-    text-align: center;
-    font-size: 0.875rem;
-    color:black;
+  padding: 14px 0;
+  background: var(--background-beige);
+  color: var(--text-brown);
 }
-
-/* Tablette (max 992px) */
-@media (max-width: 992px) {
-    .footer-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+.footer-bottom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
 }
-
-/* Mobile (max 640px) */
-@media (max-width: 640px) {
-    .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 1.75rem;
-        text-align: center;
-    }
-
-    .footer-links,
-    .footer-contact {
-        align-items: center;
-    }
-
- 
-    }
-
-
-.footer-links--two-cols {
-    display: grid;
-    grid-template-columns: repeat(3, max-content);
-    column-gap: 2.5rem;
-    row-gap: 0.75rem;
+.footer-bottom p {
+  margin: 0;
+  font-size: 13px;
 }
-
-@media (max-width: 480px) {
-    .footer-links--two-cols {
-        grid-template-columns: 1fr;
-    }
+.footer-languages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  color: #8a745e;
+  font-size: 13px;
+}
+.footer-languages a {
+  color: var(--text-brown);
+}
+.footer-languages a:first-child {
+  color: var(--accent); /* langue active, orange */
+  font-weight: 850;
+}
+.back-top {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--accent); /* bouton retour en haut, orange */
+  color: white;
+  font-size: 19px;
+  font-weight: 800;
 }

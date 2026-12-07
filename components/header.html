@@ -14,7 +14,7 @@
     Pour l'utiliser dans une autre page : copier tout le <header> ci-dessous.
     La <nav> vient de components/navbar.html ; les icones <use href="#i-...">
     viennent du sprite SVG ci-dessous (a retirer si la page a deja ce sprite).
-    Chemins : depuis components/, le logo est ../assets/logo/logo.png (emplacement actuel du repo).
+    Chemins : depuis components/, le logo est ../assets/logo/logo-200.webp (emplacement actuel du repo).
     Liens du menu : vers pages/ (structure du projet) — ../index.html pour Accueil.
   -->
 <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -29,28 +29,44 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="../index.html" aria-label="Kolchi Dyalk, accueil">
-        <img src="../assets/logo/logo.png" alt="Emblème Kolchi Dyalk">
+        <img src="../assets/logo/logo-200.webp" alt="Emblème Kolchi Dyalk">
         <span class="brand-name">Kolchi Dyalk <span lang="ar" dir="rtl">كلشي ديالك</span></span>
       </a>
 
       <!-- Navbar : voir components/navbar.html -->
       <nav class="main-nav" aria-label="Navigation principale">
-        <a class="nav-link active" href="../index.html"><svg><use href="#i-home"/></svg>Accueil</a>
+        <a class="nav-link" href="../index.html"><svg><use href="#i-home"/></svg>Accueil</a>
         <a class="nav-link" href="../pages/souk-local.html"><svg><use href="#i-basket"/></svg>Souk Local</a>
         <a class="nav-link" href="../pages/hirfa.html"><svg><use href="#i-wrench"/></svg>Hirfa</a>
         <a class="nav-link" href="../pages/opportunites.html"><svg><use href="#i-calendar"/></svg>Opportunités</a>
         <a class="nav-link" href="../pages/transport.html"><svg><use href="#i-bus"/></svg>Transport</a>
         <a class="nav-link" href="../pages/sawtna.html"><svg><use href="#i-message"/></svg>Sawtna</a>
+      <span class="nav-line" aria-hidden="true"></span>
       </nav>
 
       <div class="header-actions">
-        <label class="language-select">
-          <span class="sr-only">Choisir la langue</span>
-          <select aria-label="Choisir la langue">
-            <option>FR</option><option>العربية</option><option>ⵜⴰⵛⵍⵃⵉⵜ</option><option>EN</option>
-          </select>
-        </label>
         <a class="button button-small" href="../auth/login.html"><span class="user-dot">●</span> Se connecter</a>
+        <details class="more-menu">
+          <summary aria-label="Plus de pages et réglages">⋯</summary>
+          <div class="more-panel">
+            <p class="more-group-title">Pages</p>
+            <a href="../pages/about.html">À propos</a>
+            <a href="../pages/contact.html">Contact</a>
+            <a href="../pages/publication.html">Publier</a>
+            <p class="more-group-title">Compte et réglages</p>
+            <div class="more-languages">
+              <button type="button" data-lang="fr" class="more-lang-active">Français</button>
+              <button type="button" data-lang="ar" lang="ar" dir="rtl">العربية</button>
+              <button type="button" data-lang="shi">ⵜⴰⵛⵍⵃⵉⵜ</button>
+              <button type="button" data-lang="en">English</button>
+            </div>
+            <a href="../user/profile.html">Mon profil</a>
+            <a href="../user/profile.html#reglages">Paramètres</a>
+            <p class="more-group-title">Aide</p>
+            <a href="../pages/aide.html">Aide</a>
+            <a href="../pages/confidentialite.html">Confidentialité</a>
+          </div>
+        </details>
       </div>
 
       <details class="mobile-menu">
@@ -59,9 +75,26 @@
           <a href="../index.html">Accueil</a><a href="../pages/souk-local.html">Souk Local</a><a href="../pages/hirfa.html">Hirfa</a>
           <a href="../pages/opportunites.html">Opportunités</a><a href="../pages/transport.html">Transport</a><a href="../pages/sawtna.html">Sawtna</a>
           <a href="../auth/login.html">Se connecter</a>
+      <p class="more-group-title">Pages</p>
+      <a href="../pages/about.html">À propos</a>
+      <a href="../pages/contact.html">Contact</a>
+      <a href="../pages/publication.html">Publier</a>
+      <p class="more-group-title">Compte et réglages</p>
+      <div class="more-languages">
+        <button type="button" data-lang="fr" class="more-lang-active">Français</button>
+        <button type="button" data-lang="ar" lang="ar" dir="rtl">العربية</button>
+        <button type="button" data-lang="shi">ⵜⴰⵛⵍⵃⵉⵜ</button>
+        <button type="button" data-lang="en">English</button>
+      </div>
+      <a href="../user/profile.html">Mon profil</a>
+      <a href="../user/profile.html#reglages">Paramètres</a>
+      <p class="more-group-title">Aide</p>
+      <a href="../pages/aide.html">Aide</a>
+      <a href="../pages/confidentialite.html">Confidentialité</a>
         </nav>
       </details>
     </div>
   </header>
+  <script src="../js/components.js"></script>
 </body>
 </html>

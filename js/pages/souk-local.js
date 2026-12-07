@@ -4,16 +4,16 @@
 // 3. Fenêtre « Voir le lieu » : le lieu, sa zone, le lien Google Maps
 // 4. Le lien Souk Local est marqué actif dans le menu quand le header arrive
 
-// Les annonces : un produit, le lieu où le trouver, sa catégorie, son icône.
+// Les annonces : un produit, le lieu où le trouver, sa catégorie, sa photo.
 // Pas de prix sur les produits dont le prix change (légumes, fruits, miel…) :
 // le prix ne s'affiche que sur les produits à prix fixe (ex : la bouteille de gaz).
 var ANNONCES = [
-  { nom: "Miel de thym 500g", detail: "Pur & naturel", lieu: "Coopérative féminine", zone: "Souk Belfaa", categorie: "Miel", icone: "i-pot", prix: null },
-  { nom: "Oranges Navel 5kg", detail: "Fraîchement cueillies", lieu: "Marché central de Belfaa", zone: "Étal 07", categorie: "Agrumes", icone: "i-bowl", prix: null },
-  { nom: "Huile d'argan 250ml", detail: "Pressée à froid", lieu: "Coopérative Argan Belfaa", zone: "Étal 12", categorie: "Argan", icone: "i-oil", prix: null },
-  { nom: "Tomates cerise 1kg", detail: "Récoltées ce matin", lieu: "Ferme coopérative Al Khir", zone: "Point de collecte Belfaa", categorie: "Légumes", icone: "i-carrot", prix: null },
-  { nom: "Ras el Hanout 100g", detail: "Mélange artisanal", lieu: "Échoppe Épices du Sud", zone: "Souk Belfaa, Étal 03", categorie: "Épices", icone: "i-spice", prix: null },
-  { nom: "Bouteille de gaz butane 12kg", detail: "", lieu: "Station Service Takadoum", zone: "Belfaa", categorie: "Autres", icone: "i-gear", prix: "50 DH" }
+  { nom: "Miel de thym 500g", detail: "Pur & naturel", lieu: "Coopérative féminine", zone: "Souk Belfaa", categorie: "Miel", image: "../assets/images/souk-local/miel-thym.webp", icone: "i-pot", prix: null },
+  { nom: "Oranges Navel 5kg", detail: "Fraîchement cueillies", lieu: "Marché central de Belfaa", zone: "Étal 07", categorie: "Agrumes", image: "../assets/images/souk-local/oranges-navel.webp", icone: "i-bowl", prix: null },
+  { nom: "Huile d'argan 250ml", detail: "Pressée à froid", lieu: "Coopérative Argan Belfaa", zone: "Étal 12", categorie: "Argan", image: "../assets/images/souk-local/huile-argan.webp", icone: "i-oil", prix: null },
+  { nom: "Tomates cerise 1kg", detail: "Récoltées ce matin", lieu: "Ferme coopérative Al Khir", zone: "Point de collecte Belfaa", categorie: "Légumes", image: "../assets/images/souk-local/tomates-cerise.webp", icone: "i-carrot", prix: null },
+  { nom: "Ras el Hanout 100g", detail: "Mélange artisanal", lieu: "Échoppe Épices du Sud", zone: "Souk Belfaa, Étal 03", categorie: "Épices", image: "../assets/images/souk-local/ras-el-hanout.webp", icone: "i-spice", prix: null },
+  { nom: "Bouteille de gaz butane 12kg", detail: "", lieu: "Station Service Takadoum", zone: "Belfaa", categorie: "Autres", image: "../assets/images/souk-local/bouteille-gaz.webp", icone: "i-gear", prix: "50 DH" }
 ];
 
 // La catégorie choisie (Tous au départ) et les éléments de la page
@@ -28,7 +28,7 @@ function normaliser(texte) {
   return texte.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 
-// Une carte d'annonce : tuile sauge avec icône, badge Exemple ou Prix fixe,
+// Une carte d'annonce : photo du produit (chargement paresseux), badge Exemple ou Prix fixe,
 // nom, détail, prix seulement s'il est fixe, lieu, bouton « Voir le lieu »
 function creerCarte(annonce, index) {
   var carte = document.createElement("article");
@@ -42,9 +42,13 @@ function creerCarte(annonce, index) {
   var prix = annonce.prix
     ? '<p class="souk-carte-prix">' + annonce.prix + "</p>"
     : "";
+  // La photo ne charge que quand la carte arrive à l'écran (loading="lazy") ;
+  // sans photo, on garde la tuile sauge avec icône.
+  var visuel = annonce.image
+    ? '<img src="' + annonce.image + '" alt="' + annonce.nom + '" loading="lazy">'
+    : '<svg aria-hidden="true"><use href="#' + annonce.icone + '"/></svg>';
   carte.innerHTML =
-    '<div class="souk-carte-visuel">' + badge +
-    '<svg aria-hidden="true"><use href="#' + annonce.icone + '"/></svg></div>' +
+    '<div class="souk-carte-visuel">' + badge + visuel + '</div>' +
     '<div class="souk-carte-corps"><h3>' + annonce.nom + "</h3>" + detail + prix +
     '<p class="souk-carte-lieu"><svg aria-hidden="true"><use href="#i-pin"/></svg>' +
     annonce.lieu + " • " + annonce.zone + "</p>" +

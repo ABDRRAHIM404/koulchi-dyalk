@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Souk Local — Kolchi Dyalk</title>
+  <!-- Styles de base (polices, couleurs, conteneur) + header, navbar, footer -->
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/components/header.css">
+  <link rel="stylesheet" href="../css/components/navbar.css">
+  <link rel="stylesheet" href="../css/components/footer.css">
+  <!-- CSS de cette page -->
+  <link rel="stylesheet" href="../css/pages/souk-local.css">
+</head>
+<body>
+  <!--
+    Sprite SVG de cette page : icones des produits et du pied de page.
+    Copie exacte des symboles de index.html (ne pas recopier ceux du header :
+    i-home, i-basket, i-wrench, i-calendar, i-bus, i-message, deja dans
+    components/header.html). Pas de photos dans le repo pour l'instant :
+    les annonces utilisent des tuiles sauge avec ces icones.
+  -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-carrot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 9.5C9.5 8 10.5 7.5 12 7.5c1.5 0 3.5 1 3.8 2.7.4 2.3-1 6.3-2.5 9.6-.5 1.1-2.1 1.1-2.6 0C9.2 16.5 8.8 12 9.5 9.5Z"/><path d="M11 12.5h2.5M10.8 15.5h2.2"/><path d="M12 7.5C12 5.5 13 4 15 3c-.5 2-1.5 3.5-3 4.5ZM12 7.5C12 5.5 11 4 9 3c.5 2 1.5 3.5 3 4.5ZM12 7.5V3.5"/></symbol>
+    <symbol id="i-spice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5h6v3H9z"/><path d="M7.5 8.5c0-1 1-1.5 2-1.5h5c1 0 2 .5 2 1.5V19a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2Z"/><path d="M9.5 12h5v4h-5z"/><path d="M12 14h.01"/></symbol>
+    <symbol id="i-oil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5h4V7c1.8 1 3 2.6 3 4.8V19a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-7.2C7 9.6 8.2 8 10 7z"/><path d="M12 13.5c1.1 1.4 1.8 2.3 1.8 3.3a1.8 1.8 0 1 1-3.6 0c0-1 .7-1.9 1.8-3.3Z"/><path d="M9.2 9.5V17"/></symbol>
+    <symbol id="i-pot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3.5h7v2h-7z"/><path d="M9.5 5.5C7.5 6.5 6.2 8.5 6.2 11c0 4.3 2.4 7.5 5.8 7.5s5.8-3.2 5.8-7.5c0-2.5-1.3-4.5-3.3-5.5"/><path d="M7.2 12.5h9.6"/><path d="M9.5 21h5M10 18.5v2.5h4v-2.5"/></symbol>
+    <symbol id="i-bowl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5h16c0 4.2-3.6 7-8 7s-8-2.8-8-7Z"/><path d="M9.5 9C9.5 8 10.5 7.5 9.5 6.5M14 9c0-1 1-1.5 0-2.5"/><path d="M9.5 18.5v1h5v-1"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3.5V6M12 18v2.5M3.5 12H6M18 12h2.5M6 6l1.8 1.8M16.2 16.2 18 18M18 6l-1.8 1.8M7.8 16.2 6 18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 8h4V4h-4a5 5 0 0 0-5 5v3H6v4h3v5h4v-5h4l1-4h-5V9a1 1 0 0 1 1-1z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M21 8a3 3 0 0 0-2-2c-1.7-.5-7-.5-7-.5s-5.3 0-7 .5a3 3 0 0 0-2 2A31 31 0 0 0 2.5 12 31 31 0 0 0 3 16a3 3 0 0 0 2 2c1.7.5 7 .5 7 .5s5.3 0 7-.5a3 3 0 0 0 2-2 31 31 0 0 0-.5-4 31 31 0 0 0-.5-4z"/><path d="m10 9 5 3-5 3z"/></symbol>
+  </svg>
+
+  <!-- Le header se charge tout seul depuis components/header.html (voir js/components.js et README) -->
+  <div id="site-header" data-file="../components/header.html"></div>
+
+  <main>
+    <!-- Hero : titre de la page + recherche par produit et par zone -->
+    <section class="souk-hero">
+      <div class="container">
+        <h1>Le marché local de Belfaa</h1>
+        <p class="souk-hero-texte">Produits frais &amp; artisanat, directement du producteur. Sans intermédiaire — récupération sur place uniquement.</p>
+        <div class="souk-recherche" role="search">
+          <svg aria-hidden="true"><use href="#i-search"/></svg>
+          <label class="visuellement-cache" for="recherche">Rechercher un produit</label>
+          <input id="recherche" type="search" placeholder="Rechercher un produit : miel, légumes, argan, artisanat…" autocomplete="off">
+          <span class="souk-zone"><svg aria-hidden="true"><use href="#i-pin"/></svg>Belfaa, Maroc</span>
+          <button id="bouton-rechercher" class="button" type="button">Rechercher</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filtres : une puce par catégorie (les annonces sont des exemples) -->
+    <section class="souk-filtres">
+      <div class="container">
+        <div class="souk-puces" role="group" aria-label="Filtrer par catégorie">
+          <button type="button" class="souk-puce souk-puce-active" data-categorie="Tous">Tous</button>
+          <button type="button" class="souk-puce" data-categorie="Légumes">Légumes</button>
+          <button type="button" class="souk-puce" data-categorie="Fruits">Fruits</button>
+          <button type="button" class="souk-puce" data-categorie="Agrumes">Agrumes</button>
+          <button type="button" class="souk-puce" data-categorie="Épices">Épices</button>
+          <button type="button" class="souk-puce" data-categorie="Argan">Argan</button>
+          <button type="button" class="souk-puce" data-categorie="Miel">Miel</button>
+          <button type="button" class="souk-puce" data-categorie="Artisanat">Artisanat</button>
+          <button type="button" class="souk-puce" data-categorie="Autres">Autres</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Annonces : la liste est remplie par js/pages/souk-local.js (données en dur, pas de base de données pour l'instant) -->
+    <section class="souk-annonces">
+      <div class="container">
+        <h2>Annonces récentes à Belfaa</h2>
+        <p id="nombre-annonces" class="souk-compte" aria-live="polite"></p>
+        <div id="grille-annonces" class="souk-grille"></div>
+        <p id="aucune-annonce" class="souk-vide" hidden>Aucune annonce dans cette catégorie pour le moment.</p>
+        <p class="souk-note">Toutes les annonces sont des exemples, à remplacer par de vraies annonces.</p>
+      </div>
+    </section>
+
+    <!-- Appel à publier : pour les producteurs et artisans de Belfaa -->
+    <section class="souk-publier">
+      <div class="container">
+        <h2>Vous êtes producteur ou artisan à Belfaa ?</h2>
+        <p>Rejoignez Souk Local et vendez directement à votre communauté. 100&nbsp;% local, 0 intermédiaire, récupération sur place.</p>
+        <a class="button" href="../pages/publication.html">+ Publier votre première annonce</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fenêtre « Voir le lieu » : le lieu, sa zone, le lien Google Maps, et la note de retrait sur place -->
+  <div id="fenetre-lieu" class="souk-modale" hidden>
+    <div class="souk-modale-carte" role="dialog" aria-modal="true" aria-labelledby="lieu-nom">
+      <button id="fermer-lieu" class="souk-modale-fermer" type="button" aria-label="Fermer">×</button>
+      <h2 id="lieu-nom"></h2>
+      <p id="lieu-zone" class="souk-modale-zone"></p>
+      <a id="lieu-carte" class="button button-outline" href="#" target="_blank" rel="noopener">Voir sur Google Maps</a>
+      <p class="souk-modale-note">Récupération sur place uniquement.</p>
+    </div>
+  </div>
+
+  <!-- Le footer se charge tout seul depuis components/footer.html -->
+  <div id="site-footer" data-file="../components/footer.html"></div>
+
+  <!-- Le script qui charge le header et le footer, et fait glisser la ligne du menu -->
+  <script src="../js/components.js"></script>
+  <!-- Le script de cette page : annonces en dur, recherche, filtres, fenêtre « Voir le lieu » -->
+  <script src="../js/pages/souk-local.js"></script>
+</body>
+</html>

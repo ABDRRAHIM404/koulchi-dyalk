@@ -28,14 +28,14 @@ function normaliser(texte) {
   return texte.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 
-// Une carte d'annonce : photo du produit (chargement paresseux), badge Exemple ou Prix fixe,
+// Une carte d'annonce : photo du produit (chargement paresseux), badge Prix varié ou Prix fixe,
 // nom, détail, prix seulement s'il est fixe, lieu, bouton « Voir le lieu »
 function creerCarte(annonce, index) {
   var carte = document.createElement("article");
   carte.className = "souk-carte";
   var badge = annonce.prix
     ? '<span class="souk-badge souk-badge-fixe">Prix fixe</span>'
-    : '<span class="souk-badge">Exemple</span>';
+    : '<span class="souk-badge">Prix varié</span>';
   var detail = annonce.detail
     ? '<p class="souk-carte-detail">' + annonce.detail + "</p>"
     : "";

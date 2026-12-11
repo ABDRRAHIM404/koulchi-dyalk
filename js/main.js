@@ -242,7 +242,7 @@ teamPhotos.forEach(function (photo) {
     enCours = true;
     var depart = window.scrollY;
     var distance = cible - depart;
-    var duree = 700;
+    var duree = 500;
     var debut = null;
     function etape(temps) {
       if (!debut) debut = temps;
@@ -269,7 +269,7 @@ teamPhotos.forEach(function (photo) {
       if (distance < distanceMin) { distanceMin = distance; plusProche = cible; }
     });
     // Aimant seulement si on est proche (moins de 35% de l'écran)
-    if (plusProche !== null && distanceMin > 6 && distanceMin < window.innerHeight * 0.35) {
+    if (plusProche !== null && distanceMin > 6 && distanceMin < window.innerHeight * 0.18) {
       glisserVers(plusProche);
     }
   }
@@ -277,6 +277,6 @@ teamPhotos.forEach(function (photo) {
   window.addEventListener("wheel", function () {
     if (enCours) return;
     clearTimeout(minuteur);
-    minuteur = setTimeout(aimanter, 160);
+    minuteur = setTimeout(aimanter, 350);
   }, { passive: true });
 })();

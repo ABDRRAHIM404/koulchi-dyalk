@@ -9,6 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/components/header.css" />
+  <link rel="stylesheet" href="css/components/navbar.css" />
+  <link rel="stylesheet" href="css/components/footer.css" />
   <link rel="stylesheet" href="css/pages/transport.css" />
 </head>
 <body>
@@ -18,46 +22,8 @@
     <div class="marquee-track" id="marquee"></div>
   </div>
 
-  <!-- ══════════ En-tête ══════════ -->
-  <header class="site-header">
-    <div class="header-bar">
-      <a class="brand" href="../index.html" id="brandLink">
-        <img class="brand-logo" src="../assets/logo/logo.png" alt="Kolchi Dyalk" />
-        <span class="brand-text">
-          <span class="brand-name">Kolchi <b>Dyalk</b></span>
-          <span class="brand-ar" dir="rtl">كولشي ديالك</span>
-        </span>
-      </a>
-
-      <nav class="main-nav" id="mainNav" aria-label="Navigation principale"></nav>
-
-      <div class="header-actions">
-        <!-- Langue -->
-        <div class="dd" id="langDd">
-          <button class="btn-lang" id="langBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Langue">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
-            <span id="langShort">FR</span>
-            <span class="chev">▾</span>
-          </button>
-          <div class="menu lang-menu" id="langMenu" role="menu" hidden></div>
-        </div>
-
-        <!-- Connexion -->
-        <button class="btn-login" id="loginBtn" type="button">
-          <span class="ping"><span></span><i></i></span>
-          <span id="loginLabel" data-i18n="login">Se connecter</span>
-        </button>
-
-        <!-- Plus -->
-        <div class="dd" id="moreDd">
-          <button class="btn-more" id="moreBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Plus">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
-          </button>
-          <div class="menu more-menu" id="moreMenu" role="menu" hidden></div>
-        </div>
-      </div>
-    </div>
-  </header>
+  <!-- En-tête partagé (components/header.html) -->
+  <div id="site-header" data-file="../components/header.html"></div>
 
   <main id="top">
 
@@ -216,51 +182,8 @@
   </main>
 
   <!-- ══════════ Pied de page ══════════ -->
-  <footer class="site-footer">
-    <div class="container foot-grid">
-      <div class="foot-brand">
-        <span class="foot-logo"><img src="../assets/logo/logo.png" alt="Kolchi Dyalk" /></span>
-        <div>
-          <span class="foot-name">Kolchi Dyalk</span>
-          <span class="foot-ar" dir="rtl">كولشي ديالك</span>
-        </div>
-        <p class="foot-tag" data-i18n="brandTagline">Belfaa, notre fierté.\nNotre avenir ensemble.</p>
-      </div>
-      <nav class="foot-col" aria-label="Liens utiles">
-        <p class="foot-h" data-i18n="footerLinks">Liens utiles</p>
-        <button class="foot-link" type="button" data-soon="linkAbout" data-i18n="linkAbout">À propos</button>
-        <button class="foot-link" type="button" data-soon="linkServices" data-i18n="linkServices">Nos services</button>
-        <button class="foot-link" type="button" data-soon="linkContact" data-i18n="linkContact">Contact</button>
-        <button class="foot-link" type="button" data-soon="linkLegal" data-i18n="linkLegal">Mentions légales</button>
-      </nav>
-      <div class="foot-col">
-        <p class="foot-h" data-i18n="footerFollow">Suivez-nous</p>
-        <div class="socials">
-          <button type="button" data-social="Facebook" aria-label="Facebook">f</button>
-          <button type="button" data-social="YouTube" aria-label="YouTube">▶</button>
-          <button type="button" data-social="Instagram" aria-label="Instagram">◎</button>
-          <button type="button" data-social="X" aria-label="X">✕</button>
-        </div>
-      </div>
-      <div class="foot-col">
-        <p class="foot-h" data-i18n="footerNewsletter">Restez informé</p>
-        <p class="foot-p" data-i18n="footerNewsletterSub">Recevez les actualités de votre région.</p>
-        <form class="news-form" id="newsForm" novalidate>
-          <label class="sr-only" for="newsEmail">Email</label>
-          <input id="newsEmail" type="email" dir="ltr" data-i18n-ph="footerEmailPlaceholder" placeholder="Votre email" />
-          <button type="submit" aria-label="S'inscrire">→</button>
-        </form>
-        <p class="foot-small" data-i18n="footerDemo">Formulaire de démonstration — inscription non activée.</p>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <div class="container foot-bottom-in">
-        <p data-i18n="footerRights">© 2026 Kolchi Dyalk. Tous droits réservés.</p>
-        <div class="foot-langs" id="footLangs"></div>
-        <button class="to-top" id="toTop" type="button" aria-label="Retour en haut">↑</button>
-      </div>
-    </div>
-  </footer>
+  <!-- Pied de page partagé (components/footer.html) -->
+  <div id="site-footer" data-file="../components/footer.html"></div>
 
   <!-- ══════════ Fenêtre : lignes, destinations & tarifs ══════════ -->
   <div class="modal" id="linesModal" role="dialog" aria-modal="true" aria-labelledby="linesTitle" hidden>
@@ -332,6 +255,7 @@
   <!-- ══════════ Notification ══════════ -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
+  <script src="../js/components.js"></script>
   <script src="../js/transport.js"></script>
 </body>
 </html>

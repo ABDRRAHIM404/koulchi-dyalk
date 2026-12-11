@@ -447,7 +447,26 @@
     $('#marquee').innerHTML = one + one;
   }
 
+  // Header partagé : marquer « Transport » comme page active quand il est chargé
+  function markSharedNavActive() {
+    var links = document.querySelectorAll('#site-header .nav-link');
+    links.forEach(function (a) {
+      if ((a.getAttribute('href') || '').indexOf('transport.html') !== -1) {
+        a.classList.add('active');
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+    return links.length > 0;
+  }
+  if (!markSharedNavActive()) {
+    var navObserver = new MutationObserver(function () {
+      if (markSharedNavActive()) navObserver.disconnect();
+    });
+    navObserver.observe(document.body, { childList: true, subtree: true });
+  }
+
   function renderNav() {
+    if (!$('#mainNav')) return; // header partagé : pas de nav locale
     var items = [
       { id: 'accueil', key: 'navAccueil' }, { id: 'souk', key: 'navSouk' }, { id: 'hirfa', key: 'navHirfa' },
       { id: 'opportunites', key: 'navOpp' }, { id: 'transport', key: 'navTransport' }, { id: 'sawtna', key: 'navSawtna' }
@@ -458,6 +477,7 @@
   }
 
   function renderLangUI() {
+    if (!$('#langShort')) return; // header partagé : pas de sélecteur de langue local
     $('#langShort').textContent = cur().short;
     $('#langMenu').innerHTML = LANGS.map(function (l) {
       var on = l.id === lang;
@@ -469,6 +489,7 @@
   }
 
   function renderMoreMenu() {
+    if (!$('#moreMenu')) return; // header partagé : menu Plus du composant
     var langs = LANGS.map(function (l) {
       return '<button type="button" data-lang="' + l.id + '" class="' + (l.id === lang ? 'on' : '') + '"><span class="dot"></span><span>' + esc(l.label) + '</span></button>';
     }).join('');
@@ -492,6 +513,7 @@
   }
 
   function renderLoginBtn() {
+    if (!$('#loginLabel')) return; // header partagé : bouton Se connecter du composant
     var label = $('#loginLabel');
     label.textContent = state.user ? state.user.name : t('login');
   }
@@ -819,6 +841,7 @@
   function setMenu(which, open) {
     var map = { lang: ['#langMenu', '#langBtn'], more: ['#moreMenu', '#moreBtn'] };
     if (!map[which]) return;
+    if (!$(map[which][0]) || !$(map[which][1])) return;
     $(map[which][0]).hidden = !open;
     $(map[which][1]).setAttribute('aria-expanded', String(open));
   }
@@ -1011,7 +1034,7 @@
     });
 
     // Formulaire newsletter
-    $('#newsForm').addEventListener('submit', function (e) {
+    if ($('#newsForm')) $('#newsForm').addEventListener('submit', function (e) {
       e.preventDefault();
       var v = $('#newsEmail').value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { notify(t('newsletterInvalid'), 'info'); return; }

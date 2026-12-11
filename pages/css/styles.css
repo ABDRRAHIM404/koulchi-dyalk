@@ -2795,3 +2795,14 @@ p {
 
 /* --- Photo mission masquée complètement --- */
 .mission-photo { display: none !important; }
+
+/* --- Mot rotatif du titre mission --- */
+.mot-rotatif {
+  display: inline-block;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.mot-rotatif.mot-sortie { opacity: 0; transform: translateY(-12px); }
+.mot-rotatif.mot-entree { opacity: 0; transform: translateY(12px); transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .mot-rotatif { transition: none; }
+}

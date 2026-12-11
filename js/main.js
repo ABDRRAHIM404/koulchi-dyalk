@@ -221,3 +221,26 @@ teamPhotos.forEach(function (photo) {
   });
   relancerDefilement();
 })();
+
+// Titre mission : le mot change en rotation (4 mots)
+(function motRotatif() {
+  var element = document.getElementById("mot-rotatif");
+  if (!element) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var mots = ["plus connectée", "plus proche", "plus unie", "plus visible"];
+  var index = 0;
+  setInterval(function () {
+    element.classList.add("mot-sortie");
+    setTimeout(function () {
+      index = (index + 1) % mots.length;
+      element.textContent = mots[index];
+      element.classList.remove("mot-sortie");
+      element.classList.add("mot-entree");
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          element.classList.remove("mot-entree");
+        });
+      });
+    }, 450);
+  }, 2600);
+})();

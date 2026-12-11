@@ -178,3 +178,46 @@ teamPhotos.forEach(function (photo) {
   }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
   cibles.forEach(function (cible) { observateur.observe(cible); });
 })();
+
+// Services vitrine : la photo change au survol, au focus et au toucher,
+// et défile toute seule toutes les 3,5 secondes si on ne touche à rien
+(function vitrineServices() {
+  var lignes = document.querySelectorAll(".service-ligne");
+  var image = document.querySelector("#services-photo-img");
+  var nom = document.querySelector("#services-photo-nom");
+  if (!lignes.length || !image) return;
+  var mouvementReduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var indexActif = 0;
+  var minuteur = null;
+
+  function activer(index) {
+    indexActif = index;
+    lignes.forEach(function (ligne, i) { ligne.classList.toggle("actif", i === index); });
+    var ligne = lignes[index];
+    var nouvellePhoto = ligne.dataset.photo;
+    nom.textContent = ligne.querySelector("strong").textContent;
+    if (image.getAttribute("src") === nouvellePhoto) return;
+    if (mouvementReduit) { image.src = nouvellePhoto; return; }
+    image.classList.add("changement");
+    setTimeout(function () {
+      image.src = nouvellePhoto;
+      image.onload = function () { image.classList.remove("changement"); };
+      setTimeout(function () { image.classList.remove("changement"); }, 350);
+    }, 220);
+  }
+
+  function relancerDefilement() {
+    clearInterval(minuteur);
+    if (mouvementReduit) return;
+    minuteur = setInterval(function () {
+      activer((indexActif + 1) % lignes.length);
+    }, 3500);
+  }
+
+  lignes.forEach(function (ligne, index) {
+    ligne.addEventListener("mouseenter", function () { activer(index); relancerDefilement(); });
+    ligne.addEventListener("focus", function () { activer(index); relancerDefilement(); });
+    ligne.addEventListener("touchstart", function () { activer(index); relancerDefilement(); }, { passive: true });
+  });
+  relancerDefilement();
+})();

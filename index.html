@@ -158,39 +158,41 @@
       <div class="container">
         <div class="section-heading services-heading">
           <div><p class="eyebrow">Tout commence ici</p><h2>Nos services</h2></div>
-          <p class="services-intro">Tout ce qu'il faut pour vivre et travailler à Belfaa, réuni en cinq services.</p>
+          <p class="services-intro">Tout ce qu'il faut pour vivre et travailler à Belfaa, réuni en cinq services. Survolez ou touchez un service pour le découvrir.</p>
         </div>
-        <div class="service-grid">
-          <a class="service-card" id="souk" href="pages/souk-local.html">
-            <span class="service-photo"><img src="assets/images/souk-local/souk-el-had.webp" alt="Le Souk El Had de Belfaa le dimanche" loading="lazy"></span>
-            <h3>Souk Local</h3>
-            <p>Trouvez facilement vos produits locaux et les lieux où les découvrir.</p>
-            <span class="card-link">Voir les produits <svg><use href="#i-arrow"/></svg></span>
-          </a>
-          <a class="service-card" id="hirfa" href="pages/hirfa.html">
-            <span class="service-photo"><img src="assets/images/souk-local/categorie-outils.webp" alt="Artisanat et outils à Belfaa" loading="lazy"></span>
-            <h3>Hirfa</h3>
-            <p>Découvrez nos artisans, leurs savoir-faire et les services de proximité.</p>
-            <span class="card-link">Voir les artisans <svg><use href="#i-arrow"/></svg></span>
-          </a>
-          <a class="service-card" id="opportunites" href="pages/oppo.html">
-            <span class="service-photo"><img src="assets/images/souk-local/tomates-cerise.webp" alt="Produits frais de Belfaa" loading="lazy"></span>
-            <h3>Opportunités &amp; événements</h3>
-            <p>Emplois, formations, stages, ateliers et rendez-vous locaux.</p>
-            <span class="card-link">Voir les offres <svg><use href="#i-arrow"/></svg></span>
-          </a>
-          <a class="service-card" id="transport" href="pages/transport.html">
-            <span class="service-photo"><img src="assets/videos/hero-poster-720.jpg" alt="Belfaa et ses environs" loading="lazy"></span>
-            <h3>Transport</h3>
-            <p>Repérez les moyens de transport, les destinations et les points de départ.</p>
-            <span class="card-link">Voir les trajets <svg><use href="#i-arrow"/></svg></span>
-          </a>
-          <a class="service-card" href="pages/sawtna.html">
-            <span class="service-photo"><img src="assets/images/mission-belfaa.jpg" alt="Vue aérienne de Belfaa" loading="lazy"></span>
-            <h3>Sawtna</h3>
-            <p>Signalez un problème, partagez une idée et faites entendre votre voix.</p>
-            <span class="card-link">Participer <svg><use href="#i-arrow"/></svg></span>
-          </a>
+        <div class="services-vitrine">
+          <div class="services-liste" role="tablist" aria-label="Nos services">
+            <a class="service-ligne actif" href="pages/souk-local.html" data-photo="assets/images/souk-local/souk-el-had.webp">
+              <span class="service-numero">01</span>
+              <span class="service-texte"><strong>Souk Local</strong><small>Trouvez vos produits locaux et les lieux où les découvrir.</small></span>
+              <span class="service-fleche" aria-hidden="true">→</span>
+            </a>
+            <a class="service-ligne" href="pages/hirfa.html" data-photo="assets/images/souk-local/categorie-outils.webp">
+              <span class="service-numero">02</span>
+              <span class="service-texte"><strong>Hirfa</strong><small>Nos artisans, leurs savoir-faire et les services de proximité.</small></span>
+              <span class="service-fleche" aria-hidden="true">→</span>
+            </a>
+            <a class="service-ligne" href="pages/oppo.html" data-photo="assets/images/souk-local/tomates-cerise.webp">
+              <span class="service-numero">03</span>
+              <span class="service-texte"><strong>Opportunités &amp; événements</strong><small>Emplois, formations, stages, ateliers et rendez-vous locaux.</small></span>
+              <span class="service-fleche" aria-hidden="true">→</span>
+            </a>
+            <a class="service-ligne" href="pages/transport.html" data-photo="assets/videos/hero-poster-720.jpg">
+              <span class="service-numero">04</span>
+              <span class="service-texte"><strong>Transport</strong><small>Les moyens de transport, destinations et points de départ.</small></span>
+              <span class="service-fleche" aria-hidden="true">→</span>
+            </a>
+            <a class="service-ligne" href="pages/sawtna.html" data-photo="assets/images/mission-belfaa.jpg">
+              <span class="service-numero">05</span>
+              <span class="service-texte"><strong>Sawtna</strong><small>Signalez un problème, partagez une idée, faites entendre votre voix.</small></span>
+              <span class="service-fleche" aria-hidden="true">→</span>
+            </a>
+          </div>
+          <div class="services-photo" aria-hidden="true">
+            <img id="services-photo-img" src="assets/images/souk-local/souk-el-had.webp" alt="">
+            <span class="services-photo-voile"></span>
+            <span class="services-photo-nom" id="services-photo-nom">Souk Local</span>
+          </div>
         </div>
       </div>
     </section>

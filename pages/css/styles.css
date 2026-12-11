@@ -2429,3 +2429,190 @@ p {
   .service-photo img { transition: none; }
   .service-card:hover .service-photo img { transform: none; }
 }
+
+/* ============================================================
+   Approche du propriétaire (2026-12-11) : moderne pro,
+   photos en lieux clés, motion bold/smooth/interactive,
+   scroll section par section, typographie forte.
+   ============================================================ */
+
+/* --- Scroll section par section (doux, jamais bloquant) --- */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  html { scroll-snap-type: y proximity; }
+  .hero, .services, .mission, .team, .contact {
+    scroll-snap-align: start;
+    scroll-margin-top: 76px;
+  }
+}
+.services, .mission, .team, .contact {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+}
+.services .container, .mission .container, .team .container, .contact .container {
+  width: 100%;
+}
+
+/* --- Services vitrine interactive : liste géante + photo --- */
+.services-vitrine {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(28px, 4vw, 64px);
+  align-items: stretch;
+  margin-top: clamp(28px, 4vw, 48px);
+}
+.services-liste {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.service-ligne {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 24px 18px;
+  border-bottom: 1px solid rgba(90, 62, 43, 0.16);
+  text-decoration: none;
+  border-radius: 20px;
+  transition: background-color 300ms ease, transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.service-ligne:first-child { border-top: 1px solid rgba(90, 62, 43, 0.16); }
+.service-ligne.actif {
+  background: var(--cream);
+  transform: translateX(10px);
+  box-shadow: 0 16px 40px rgba(90, 62, 43, 0.12);
+}
+.service-numero {
+  font-weight: 900;
+  font-size: 15px;
+  color: var(--accent-dark);
+  letter-spacing: 0.08em;
+}
+.service-texte { flex: 1; min-width: 0; }
+.service-texte strong {
+  display: block;
+  font-size: clamp(26px, 3vw, 40px);
+  line-height: 1.05;
+  letter-spacing: -1px;
+  color: var(--brown-deep);
+  transition: color 300ms ease;
+}
+.service-ligne.actif .service-texte strong { color: var(--accent-dark); }
+.service-texte small {
+  display: block;
+  margin-top: 6px;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--text-brown);
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 400ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease;
+}
+.service-ligne.actif .service-texte small {
+  max-height: 80px;
+  opacity: 1;
+}
+.service-fleche {
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--accent);
+  opacity: 0;
+  transform: translateX(-12px);
+  transition: opacity 300ms ease, transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.service-ligne.actif .service-fleche {
+  opacity: 1;
+  transform: translateX(0);
+}
+.services-photo {
+  position: relative;
+  border-radius: 32px;
+  overflow: hidden;
+  min-height: 520px;
+  box-shadow: 0 28px 64px rgba(56, 35, 3, 0.28);
+}
+.services-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 450ms ease, transform 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.services-photo img.changement { opacity: 0; transform: scale(1.06); }
+.services-photo-voile {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(56, 35, 3, 0.72), transparent 55%);
+}
+.services-photo-nom {
+  position: absolute;
+  left: 32px;
+  bottom: 28px;
+  color: #fff;
+  font-size: clamp(30px, 3.4vw, 46px);
+  font-weight: 900;
+  letter-spacing: -1px;
+  text-shadow: 0 2px 18px rgba(0,0,0,0.35);
+}
+@media (max-width: 900px) {
+  .services-vitrine { grid-template-columns: 1fr; }
+  .services-photo { min-height: 320px; order: -1; }
+  .service-ligne.actif { transform: none; }
+  .services, .mission, .team, .contact { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-ligne, .service-texte small, .service-fleche, .services-photo img { transition: none; }
+}
+
+/* --- Mission plein écran : photo en fond, texte par-dessus --- */
+.mission .container {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  background: var(--brown-deep);
+}
+.mission-photo {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border-radius: 0;
+  aspect-ratio: auto;
+}
+.mission-photo img { height: 100%; }
+.mission-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgba(56,35,3,0.88) 30%, rgba(56,35,3,0.45) 70%, rgba(56,35,3,0.25));
+}
+.illustration-caption { display: none; }
+.mission-header, .mission-values {
+  position: relative;
+  z-index: 2;
+  padding-left: clamp(32px, 5vw, 72px);
+  padding-right: clamp(32px, 5vw, 72px);
+}
+.mission-header { padding-top: clamp(44px, 6vw, 80px); }
+.mission-header h2, .mission-header p { color: #fff; }
+.mission-header h2 em { color: var(--accent); font-style: normal; }
+.mission-header .eyebrow { color: #ffebd6; }
+.mission-audience span {
+  background: rgba(255,255,255,0.16);
+  color: #fff;
+  backdrop-filter: blur(6px);
+}
+.mission-values {
+  margin-top: clamp(36px, 5vw, 64px);
+  padding-bottom: clamp(44px, 6vw, 80px);
+}
+.value-card { color: #fff; }
+.value-card h3 { color: #fff; font-size: 21px; }
+.value-card p { color: #f7ead9; }
+.value-card + .value-card { border-left-color: rgba(255,255,255,0.25); }
+
+/* --- Équipe : photos géantes --- */
+.team-avatar { width: 128px; height: 128px; font-size: 36px; }
+.team-card { padding: 40px 22px 32px; }
+.team-card h3 { font-size: 21px; }

@@ -16,6 +16,15 @@ function loadComponent(place, file) {
     .then(function (response) { return response.text(); })
     .then(function (html) {
       var page = new DOMParser().parseFromString(html, "text/html");
+      var componentUrl = new URL(file, document.baseURI);
+      page.body.querySelectorAll("[href], [src]").forEach(function (element) {
+        ["href", "src"].forEach(function (attribute) {
+          var value = element.getAttribute(attribute);
+          if (value && value.charAt(0) !== "#" && !/^(?:[a-z]+:|\/)/i.test(value)) {
+            element.setAttribute(attribute, new URL(value, componentUrl).href);
+          }
+        });
+      });
       spot.innerHTML = page.body.innerHTML;
       // Le menu vient d'arriver : la ligne peut glisser, et les menus peuvent se fermer
       setupNavLine();

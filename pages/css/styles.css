@@ -2677,3 +2677,25 @@ p {
 .service-ligne { padding: 16px 16px; }
 .team-avatar { width: 96px; height: 96px; }
 .contact-map { height: 200px; }
+
+/* --- Chaque section tient dans l'écran quand le scroll s'y arrête --- */
+.services, .mission, .team, .contact {
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
+.services-heading { margin-bottom: 8px; }
+.services-vitrine { margin-top: 20px; }
+.services-photo { min-height: 340px; }
+.service-ligne { padding: 12px 16px; }
+.service-texte strong { font-size: clamp(20px, 2vw, 28px); }
+.mission-header {
+  text-align: left;
+  margin: 0;
+  padding-top: 40px;
+}
+.mission-header p { margin-left: 0; }
+.mission-audience { justify-content: flex-start; margin-top: 18px; }
+.mission-values { margin-top: 28px; padding-bottom: 40px; }
+.value-card h3 { margin: 0 0 6px; font-size: 18px; }
+.team-card { padding: 28px 18px 24px; }
+.contact-grid { padding: clamp(24px, 3vw, 40px); }

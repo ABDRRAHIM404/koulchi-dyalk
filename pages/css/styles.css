@@ -2866,3 +2866,6 @@ p {
 @media (prefers-reduced-motion: reduce) {
   .mot-rotatif::after { animation: none; }
 }
+
+/* --- Nav : une seule ligne au survol (la ligne glissante) --- */
+.nav-link::after { content: none !important; }

@@ -2699,3 +2699,22 @@ p {
 .value-card h3 { margin: 0 0 6px; font-size: 18px; }
 .team-card { padding: 28px 18px 24px; }
 .contact-grid { padding: clamp(24px, 3vw, 40px); }
+
+/* --- Écrans laptop courts : tout tient dans la hauteur visible --- */
+@media (max-height: 820px) and (min-width: 901px) {
+  .services, .mission, .team, .contact { padding-top: 16px; padding-bottom: 16px; }
+  .section-heading h2, .mission-header h2 { font-size: 32px; }
+  .services-intro { font-size: 15px; }
+  .services-photo { min-height: 280px; }
+  .service-ligne { padding: 8px 14px; }
+  .service-texte strong { font-size: 21px; }
+  .service-texte small { font-size: 13.5px; }
+  .mission-header { padding-top: 26px; }
+  .mission-header p { font-size: 15px; }
+  .mission-values { margin-top: 18px; padding-bottom: 26px; }
+  .value-card p { font-size: 13.5px; }
+  .team-avatar { width: 72px; height: 72px; }
+  .team-card { padding: 20px 14px 18px; }
+  .contact-map { height: 150px; }
+  .contact-form textarea { min-height: 84px; }
+}

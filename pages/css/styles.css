@@ -2869,3 +2869,17 @@ p {
 
 /* --- Nav : une seule ligne au survol (la ligne glissante) --- */
 .nav-link::after { content: none !important; }
+
+/* --- Nav : Opportunités / et événements sur deux lignes --- */
+.nav-deux-lignes {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1.05;
+  text-align: left;
+}
+.nav-deux-lignes small {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--green-deep);
+  letter-spacing: 0.02em;
+}

@@ -2616,3 +2616,31 @@ p {
 .team-avatar { width: 128px; height: 128px; font-size: 36px; }
 .team-card { padding: 40px 22px 32px; }
 .team-card h3 { font-size: 21px; }
+
+/* --- Ajustements propriétaire (2026-12-11) : scroll plus lent,
+   sections 20% plus petites, fond mission plus lumineux --- */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+  }
+}
+.services, .mission, .team, .contact {
+  min-height: 80svh;
+}
+/* Mission : voile clair côté texte, photo visible et lumineuse */
+.mission .container { background: var(--cream); }
+.mission-photo::after {
+  background: linear-gradient(100deg, rgba(251,247,240,0.96) 26%, rgba(251,247,240,0.72) 52%, rgba(251,247,240,0.08) 78%);
+}
+.mission-header h2, .mission-header p { color: var(--brown-deep); }
+.mission-header p { color: var(--text-brown); }
+.mission-header .eyebrow { color: var(--accent-dark); }
+.mission-audience span {
+  background: var(--green-soft);
+  color: var(--green-dark);
+  backdrop-filter: none;
+}
+.value-card h3 { color: var(--brown-deep); }
+.value-card p { color: var(--text-brown); }
+.value-card + .value-card { border-left-color: var(--line); }

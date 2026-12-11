@@ -2744,3 +2744,11 @@ p {
   padding-top: 24px;
   padding-bottom: 24px;
 }
+
+/* --- Photo services plus grande, mission cachée sous le pli --- */
+.services-photo { min-height: 440px; }
+.services.section-pad { padding-bottom: 90px; }
+@media (max-height: 820px) and (min-width: 901px) {
+  .services-photo { min-height: 360px; }
+  .services.section-pad { padding-bottom: 70px; }
+}

@@ -2752,3 +2752,22 @@ p {
   .services-photo { min-height: 360px; }
   .services.section-pad { padding-bottom: 70px; }
 }
+
+/* --- Fond Notre mission : photo Belfaa mise en valeur --- */
+.mission .container {
+  background:
+    linear-gradient(100deg, rgba(56, 35, 3, 0.88) 0%, rgba(56, 35, 3, 0.72) 42%, rgba(56, 35, 3, 0.25) 72%, rgba(56, 35, 3, 0.05) 100%),
+    url("../../assets/images/mission-belfaa.jpg") center / cover no-repeat;
+  border-radius: 32px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(90, 62, 43, 0.22);
+}
+.mission-header .eyebrow { color: #F5B04C; }
+.mission-header h2 { color: #FFFDF8; }
+.mission-header p { color: rgba(255, 253, 248, 0.88); }
+.mission-audience span {
+  background: rgba(255, 253, 248, 0.14);
+  border: 1px solid rgba(255, 253, 248, 0.35);
+  color: #FFFDF8;
+  backdrop-filter: blur(6px);
+}

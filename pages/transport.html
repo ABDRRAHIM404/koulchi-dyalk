@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kolchi Dyalk — Transport à Belfaa : lignes, tarifs, points d'arrêt, transporteurs." />
+  <title>Kolchi Dyalk — Transport à Belfaa</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="module.css" />
+</head>
+<body>
+
+  <!-- ══════════ Bandeau défilant ══════════ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee"></div>
+  </div>
+
+  <!-- ══════════ En-tête ══════════ -->
+  <header class="site-header">
+    <div class="header-bar">
+      <a class="brand" href="#top" id="brandLink">
+        <img class="brand-logo" src="images/logo.png" alt="Kolchi Dyalk" />
+        <span class="brand-text">
+          <span class="brand-name">Kolchi <b>Dyalk</b></span>
+          <span class="brand-ar" dir="rtl">كولشي ديالك</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navigation principale"></nav>
+
+      <div class="header-actions">
+        <!-- Langue -->
+        <div class="dd" id="langDd">
+          <button class="btn-lang" id="langBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Langue">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
+            <span id="langShort">FR</span>
+            <span class="chev">▾</span>
+          </button>
+          <div class="menu lang-menu" id="langMenu" role="menu" hidden></div>
+        </div>
+
+        <!-- Connexion -->
+        <button class="btn-login" id="loginBtn" type="button">
+          <span class="ping"><span></span><i></i></span>
+          <span id="loginLabel" data-i18n="login">Se connecter</span>
+        </button>
+
+        <!-- Plus -->
+        <div class="dd" id="moreDd">
+          <button class="btn-more" id="moreBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Plus">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+          </button>
+          <div class="menu more-menu" id="moreMenu" role="menu" hidden></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ══════════ HERO ══════════ -->
+    <section class="hero" id="transport">
+      <img class="hero-bg" src="images/bg-belfaa.jpg" alt="" aria-hidden="true" />
+      <div class="hero-shade"></div>
+      <div class="container hero-inner">
+        <nav class="crumbs" aria-label="breadcrumb">
+          <span dir="ltr">Kolchi Dyalk</span><span class="sep">›</span><span data-i18n="breadcrumbTransport">Transport</span>
+        </nav>
+
+        <span class="badge">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 17l-2 4M16 17l2 4"/></svg>
+          <span data-i18n="heroBadge">Module Transport — Commune de Belfaa</span>
+        </span>
+
+        <h1 class="hero-title">
+          <span data-i18n="heroTitle1">Tout le </span><span class="hl" data-i18n="heroTitleHighlight">transport</span><span data-i18n="heroTitle2">,</span>
+          <br /><span data-i18n="heroTitle3">au même endroit.</span>
+        </h1>
+
+        <p class="hero-desc" data-i18n="heroDesc">Taxis et bus : lignes aller-retour, tarifs, points de départ, emplacements des stations et contacts des transporteurs.</p>
+
+        <div class="hero-ctas">
+          <button class="btn-cta" id="heroLines" type="button"><span data-i18n="heroCtaLines">Voir toutes les lignes et tarifs</span> <span class="arr">→</span></button>
+          <a class="btn-ghost" href="#carte"><span data-i18n="heroCtaMap">Carte &amp; stations</span></a>
+        </div>
+
+        <dl class="stats">
+          <div><dd><span class="n" id="statMeans">0</span><span class="plus">+</span></dd><dt data-i18n="statMeans">moyens de transport</dt></div>
+          <div><dd><span class="n" id="statLines">0</span><span class="plus">+</span></dd><dt data-i18n="statLines">lignes (A/R)</dt></div>
+          <div><dd><span class="n" id="statStations">0</span><span class="plus">+</span></dd><dt data-i18n="statStations">stations précises</dt></div>
+          <div><dd><span class="n" id="statProviders">0</span><span class="plus">+</span></dd><dt data-i18n="statProviders">transporteurs</dt></div>
+        </dl>
+
+        <p class="notice" data-i18n="heroNotice">Horaires approximatifs et indicatifs (pas d'horaires officiels exacts) — voir le tableau ci-dessous.</p>
+      </div>
+    </section>
+
+    <!-- ══════════ 01 — Moyens de transport ══════════ -->
+    <section class="section" id="moyens">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-index" data-i18n="sectionMeansIndex">01</span>
+          <span class="sec-eyebrow" data-i18n="sectionMeansEyebrow">Moyens de transport</span>
+          <span class="sec-line"></span>
+          <h2 class="sec-title" data-i18n="sectionMeansTitle">Moyens de transport disponibles</h2>
+        </div>
+        <div class="means-grid" id="meansGrid"></div>
+      </div>
+    </section>
+
+    <!-- ══════════ Bouton principal : lignes, destinations & tarifs ══════════ -->
+    <section class="ticket-band">
+      <div class="container">
+        <button class="ticket" id="ticketBtn" type="button" aria-haspopup="dialog">
+          <span class="ticket-notch l"></span><span class="ticket-notch r"></span>
+          <span class="ticket-main">
+            <span class="ticket-icon">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 9V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a3 3 0 0 0 0 6v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a3 3 0 0 0 0-6z"/><path d="M14 6v12" stroke-dasharray="2 3"/></svg>
+            </span>
+            <span class="ticket-text">
+              <span class="ticket-title" data-i18n="ticketTitle">Lignes, destinations &amp; tarifs</span>
+              <span class="ticket-sub" data-i18n="ticketSub">Belfaa ⇄ Inezgane (aller-retour) • Agadir • Tiznit • Sidi Bibi</span>
+            </span>
+          </span>
+          <span class="ticket-open"><span data-i18n="ticketOpen">Ouvrir la liste</span> <span class="arr">→</span></span>
+        </button>
+        <div class="route-line" aria-hidden="true"><span class="route-dash"></span><span class="route-bus">🚌</span></div>
+      </div>
+    </section>
+
+    <!-- ══════════ 02 — Points d'arrêt, transports & tarifs ══════════ -->
+    <section class="section" id="horaires">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-index" data-i18n="sectionSchedIndex">02</span>
+          <span class="sec-eyebrow" data-i18n="netEyebrow">Points d'arrêt &amp; tarifs</span>
+          <span class="sec-line"></span>
+          <h2 class="sec-title" data-i18n="netTitle">Où prendre quel transport</h2>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title" data-i18n="netPlacesTitle">Points d'arrêt &amp; transports qui s'y arrêtent</h3>
+          </div>
+          <div class="table-wrap">
+            <table class="tbl places-tbl">
+              <thead><tr><th data-i18n="netPlacesCol1">Point d'arrêt</th><th data-i18n="netPlacesCol2">Transports qui s'y arrêtent</th></tr></thead>
+              <tbody id="placesBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card matrix-card">
+          <div class="card-head">
+            <h3 class="card-title" data-i18n="netMatrixTitle">Tarif de chaque point à chaque point</h3>
+            <p class="card-note" data-i18n="netMatrixNote">Prix par place en DH — indicatif. — = pas de ligne directe</p>
+          </div>
+          <div class="table-wrap">
+            <table class="tbl matrix-tbl">
+              <thead><tr><th class="sticky" data-i18n="netPlacesCol1">Point d'arrêt</th><th id="matrixHead" style="display:none"></th></tr></thead>
+              <tbody id="matrixBody"></tbody>
+            </table>
+          </div>
+          <div class="card-foot">
+            <span class="legend"><i class="dot taxi"></i><span data-i18n="netTaxi">Taxi</span></span>
+            <span class="legend"><i class="dot bus"></i><span data-i18n="netBus">Bus</span></span>
+            <span class="foot-note" data-i18n="netFoot">* Tarifs indicatifs selon la distance. Vérifiez auprès du transporteur.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 03 — Carte & stations ══════════ -->
+    <section class="section" id="carte">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-index" data-i18n="sectionMapIndex">03</span>
+          <span class="sec-eyebrow" data-i18n="sectionMapEyebrow">Carte &amp; Stations</span>
+          <span class="sec-line"></span>
+          <h2 class="sec-title" data-i18n="sectionMapTitle">Emplacements des stations sur la carte</h2>
+        </div>
+
+        <div class="map-grid">
+          <ul class="station-list" id="stationList" aria-label="Liste des stations"></ul>
+          <div class="card map-card">
+            <div class="map-bar">
+              <p class="map-name" id="mapName"></p>
+              <span class="map-coords" id="mapCoords" dir="ltr"></span>
+            </div>
+            <iframe id="mapFrame" class="map-frame" title="Carte" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <div class="map-actions">
+              <button class="btn-small" id="copyBtn" type="button" data-i18n="copyCoords">Copier les coordonnées</button>
+              <a class="btn-small dark" id="mapsLink" href="#" target="_blank" rel="noreferrer" data-i18n="openMaps">Google Maps</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 04 — Transporteurs ══════════ -->
+    <section class="section" id="transporteurs">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-index" data-i18n="sectionProvIndex">04</span>
+          <span class="sec-eyebrow" data-i18n="sectionProvEyebrow">Transporteurs</span>
+          <span class="sec-line"></span>
+          <h2 class="sec-title" data-i18n="sectionProvTitle">Contacts des transporteurs</h2>
+        </div>
+        <div class="prov-grid" id="provGrid"></div>
+        <p class="prov-note" data-i18n="providerDemoNote">* Numéros de contact temporaires (démo).</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════ Pied de page ══════════ -->
+  <footer class="site-footer">
+    <div class="container foot-grid">
+      <div class="foot-brand">
+        <span class="foot-logo"><img src="images/logo.png" alt="Kolchi Dyalk" /></span>
+        <div>
+          <span class="foot-name">Kolchi Dyalk</span>
+          <span class="foot-ar" dir="rtl">كولشي ديالك</span>
+        </div>
+        <p class="foot-tag" data-i18n="brandTagline">Belfaa, notre fierté.\nNotre avenir ensemble.</p>
+      </div>
+      <nav class="foot-col" aria-label="Liens utiles">
+        <p class="foot-h" data-i18n="footerLinks">Liens utiles</p>
+        <button class="foot-link" type="button" data-soon="linkAbout" data-i18n="linkAbout">À propos</button>
+        <button class="foot-link" type="button" data-soon="linkServices" data-i18n="linkServices">Nos services</button>
+        <button class="foot-link" type="button" data-soon="linkContact" data-i18n="linkContact">Contact</button>
+        <button class="foot-link" type="button" data-soon="linkLegal" data-i18n="linkLegal">Mentions légales</button>
+      </nav>
+      <div class="foot-col">
+        <p class="foot-h" data-i18n="footerFollow">Suivez-nous</p>
+        <div class="socials">
+          <button type="button" data-social="Facebook" aria-label="Facebook">f</button>
+          <button type="button" data-social="YouTube" aria-label="YouTube">▶</button>
+          <button type="button" data-social="Instagram" aria-label="Instagram">◎</button>
+          <button type="button" data-social="X" aria-label="X">✕</button>
+        </div>
+      </div>
+      <div class="foot-col">
+        <p class="foot-h" data-i18n="footerNewsletter">Restez informé</p>
+        <p class="foot-p" data-i18n="footerNewsletterSub">Recevez les actualités de votre région.</p>
+        <form class="news-form" id="newsForm" novalidate>
+          <label class="sr-only" for="newsEmail">Email</label>
+          <input id="newsEmail" type="email" dir="ltr" data-i18n-ph="footerEmailPlaceholder" placeholder="Votre email" />
+          <button type="submit" aria-label="S'inscrire">→</button>
+        </form>
+        <p class="foot-small" data-i18n="footerDemo">Formulaire de démonstration — inscription non activée.</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="container foot-bottom-in">
+        <p data-i18n="footerRights">© 2026 Kolchi Dyalk. Tous droits réservés.</p>
+        <div class="foot-langs" id="footLangs"></div>
+        <button class="to-top" id="toTop" type="button" aria-label="Retour en haut">↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════ Fenêtre : lignes, destinations & tarifs ══════════ -->
+  <div class="modal" id="linesModal" role="dialog" aria-modal="true" aria-labelledby="linesTitle" hidden>
+    <div class="modal-backdrop" data-close="lines"></div>
+    <div class="modal-panel lines-panel">
+      <div class="modal-head">
+        <div class="modal-ico">🎫</div>
+        <div class="modal-titles">
+          <h2 id="linesTitle" data-i18n="modalTitle">Lignes, destinations &amp; tarifs</h2>
+          <p data-i18n="modalSub">Lignes — tableau complet, imprimable</p>
+        </div>
+        <button class="close-btn" type="button" data-close="lines" aria-label="Fermer">✕</button>
+      </div>
+
+      <div class="lines-tools">
+        <div class="tool-row">
+          <input class="search" id="lineSearch" type="search" data-i18n-ph="searchPlaceholder" placeholder="Où voulez-vous aller ?" aria-label="Rechercher" />
+          <div class="seg" id="dirBtns" role="group" aria-label="Direction"></div>
+        </div>
+        <div class="tool-row">
+          <div class="seg" id="typeBtns" role="group" aria-label="Type de véhicule"></div>
+          <span class="result-count" id="resultCount" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="card">
+          <div class="card-head with-action">
+            <div>
+              <h3 class="card-title"><span data-i18n="modalTableTitle">Grille tarifaire &amp; départs 2026</span> <span class="ar-small" data-i18n="modalTableTitleAr">— الجدول الشامل</span></h3>
+              <p class="card-note" data-i18n="modalTableSub">En dirhams (MAD) — lignes, tarifs, points de départ, horaires approx., stations et transporteurs</p>
+            </div>
+            <button class="btn-small" id="printBtn" type="button" data-i18n="printTable">Imprimer le tableau</button>
+          </div>
+          <div class="table-wrap">
+            <table class="tbl lines-tbl">
+              <thead>
+                <tr>
+                  <th data-i18n="colVehicle">Véhicule</th>
+                  <th data-i18n="colLine">Ligne</th>
+                  <th data-i18n="colRoute">Trajet</th>
+                  <th class="hide-sm" data-i18n="colStops">Arrêts</th>
+                  <th class="hide-sm" data-i18n="colDistance">Distance</th>
+                  <th class="hide-md" data-i18n="colDuration">Durée</th>
+                  <th data-i18n="colFare">Tarif</th>
+                  <th data-i18n="colProvider">Transporteur</th>
+                  <th data-i18n="colContact">Contact + ★</th>
+                </tr>
+              </thead>
+              <tbody id="linesBody"></tbody>
+            </table>
+          </div>
+          <p class="card-foot-note" data-i18n="fareFootnote">* Bus 33X Express : 8 DH • Bus 33 : 6 DH • Tarifs indicatifs.</p>
+        </div>
+        <p class="notice-box" data-i18n="modalNotice">Les horaires sont approximatifs et indicatifs (≈).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ Fenêtre : connexion ══════════ -->
+  <div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-label="Connexion" hidden>
+    <div class="modal-backdrop" data-close="login"></div>
+    <div class="modal-panel login-panel">
+      <button class="close-btn light" type="button" data-close="login" aria-label="Fermer">✕</button>
+      <div class="login-body" id="loginBody"></div>
+    </div>
+  </div>
+
+  <!-- ══════════ Notification ══════════ -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="module.js"></script>
+</body>
+</html>

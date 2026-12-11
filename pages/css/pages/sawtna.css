@@ -34,16 +34,8 @@
     position: relative;
     padding: 25px 2% 20px;
 
-    background:
-        linear-gradient(
-            rgba(255, 248, 233, 0.16),
-            rgba(255, 248, 233, 0.16)
-        ),
-        url("../../../assets/images/mission-belfaa.jpg");
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    /* Fond beige du projet (photo retirée pour le moment) */
+    background: #F8E8C9;
 }
 
 .hero-title {

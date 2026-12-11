@@ -321,6 +321,31 @@ main {
 .souk-pilule button:active {
   transform: scale(0.97);
 }
+/* Bouton GPS dans la barre de filtre : orange du site, plus foncé quand activé */
+#bouton-gps {
+  padding: 8px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+#bouton-gps:hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
+#bouton-gps:active {
+  transform: scale(0.97);
+}
+#bouton-gps[aria-pressed="true"] {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
+#bouton-gps[aria-pressed="true"]::before {
+  content: "✓ ";
+}
 .souk-filtre-jour {
   color: var(--brown-muted);
   font-weight: 700;
@@ -335,84 +360,100 @@ main {
   font-weight: 700;
 }
 
-/* Carte d'un lieu : photo, nom, badges, note, produits, bouton Maps */
+/* Liste compacte des lieux : une ligne par lieu, dépliable en accordéon.
+   En-tête toujours visible (photo, nom, badges, adresse, boutons),
+   produits et note dans le panneau déplié. */
 .souk-lieux {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 .souk-lieu {
-  overflow: hidden;
   background: var(--souk-ivoire);
   border: 1px solid var(--souk-ligne);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  animation: souk-apparition 220ms ease both;
+  animation: souk-apparition 260ms ease both;
 }
-.souk-lieu-ferme {
-  opacity: 0.85;
-}
+/* Entrée en cascade : chaque ligne arrive un peu après la précédente */
+.souk-lieu:nth-child(2) { animation-delay: 40ms; }
+.souk-lieu:nth-child(3) { animation-delay: 80ms; }
+.souk-lieu:nth-child(4) { animation-delay: 120ms; }
+.souk-lieu:nth-child(5) { animation-delay: 160ms; }
+.souk-lieu:nth-child(6) { animation-delay: 200ms; }
+.souk-lieu:nth-child(7) { animation-delay: 240ms; }
+.souk-lieu:nth-child(8) { animation-delay: 280ms; }
 @keyframes souk-apparition {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
-.souk-lieu-visuel {
-  height: 170px;
-  background: var(--souk-ivoire-2);
+.souk-lieu-ferme {
+  opacity: 0.85;
 }
-.souk-lieu-visuel img {
-  width: 100%;
-  height: 100%;
+
+/* En-tête de la ligne : photo à gauche, infos au milieu, boutons à droite */
+.souk-lieu-entete {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 14px 16px;
+  cursor: pointer;
+}
+.souk-lieu-photo {
+  width: 72px;
+  height: 72px;
+  flex: none;
+  border-radius: 16px;
   object-fit: cover;
   display: block;
 }
-.souk-lieu-visuel-icone {
-  display: flex;
+.souk-lieu-photo-icone {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 100%;
+  width: 72px;
+  height: 72px;
+  flex: none;
+  border-radius: 16px;
+  background: var(--souk-ivoire-2);
   color: var(--souk-emeraude-fonce);
 }
-.souk-lieu-visuel-icone svg {
-  width: 64px;
-  height: 64px;
+.souk-lieu-photo-icone svg {
+  width: 38px;
+  height: 38px;
 }
-.souk-lieu-corps {
-  padding: 18px 20px 20px;
-}
-.souk-lieu-entete {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px;
+.souk-lieu-info {
+  flex: 1;
+  min-width: 200px;
 }
 .souk-lieu-nom {
+  display: inline;
   color: var(--brown-deep);
-  font-size: 1.2rem;
+  font-size: 1.12rem;
   font-weight: 800;
   line-height: 1.25;
-  margin: 0;
+  margin: 0 8px 0 0;
 }
 .souk-lieu-badges {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 6px;
+  vertical-align: middle;
 }
 .souk-badge-ouvert,
 .souk-badge-ferme,
 .souk-badge-proche {
   flex: none;
-  padding: 5px 12px;
+  padding: 4px 11px;
   border-radius: 999px;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 800;
   white-space: nowrap;
 }
@@ -429,15 +470,15 @@ main {
   color: var(--souk-emeraude-fonce);
   border: 1px solid var(--souk-emeraude);
 }
-.souk-lieu-adresse {
+.souk-lieu-meta {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin: 8px 0 0;
+  margin: 6px 0 0;
   color: var(--brown-muted);
   font-size: 0.92rem;
 }
-.souk-lieu-adresse svg {
+.souk-lieu-meta svg {
   width: 15px;
   height: 15px;
   flex: none;
@@ -447,38 +488,99 @@ main {
   color: var(--souk-emeraude-fonce);
   font-weight: 800;
 }
-.souk-lieu-horaires {
-  display: flex;
+
+/* Boutons à la fin de la ligne, visibles sans déplier */
+.souk-lieu-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: none;
+  margin-left: auto;
+}
+.souk-voir-lieu {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--souk-emeraude);
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 180ms ease, background 180ms ease;
+}
+.souk-voir-lieu:hover {
+  background: var(--souk-emeraude-fonce);
+}
+.souk-voir-lieu:active {
+  transform: scale(0.97);
+}
+.souk-lieu-toggle {
+  display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin: 4px 0 0;
-  color: var(--brown-muted);
-  font-size: 0.92rem;
+  padding: 10px 16px;
+  border: 1px solid var(--souk-ligne);
+  border-radius: 999px;
+  background: var(--souk-fond);
+  color: var(--souk-emeraude-fonce);
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease;
 }
-.souk-lieu-horaires svg {
-  width: 15px;
-  height: 15px;
-  flex: none;
+.souk-lieu-toggle:hover {
+  border-color: var(--souk-emeraude);
+}
+.souk-lieu-toggle:active {
+  transform: scale(0.97);
+}
+.souk-lieu-toggle svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.souk-lieu-ouvert .souk-lieu-toggle svg {
+  transform: rotate(180deg);
+}
+
+/* Panneau dépliable : note + produits, hauteur animée en douceur */
+.souk-lieu-corps {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.souk-lieu-ouvert .souk-lieu-corps {
+  grid-template-rows: 1fr;
+}
+.souk-lieu-corps-inner {
+  overflow: hidden;
+  padding: 0 16px;
+}
+.souk-lieu-ouvert .souk-lieu-corps-inner {
+  padding-bottom: 16px;
 }
 .souk-lieu-note {
-  margin: 10px 0 0;
+  margin: 2px 0 12px;
   color: var(--text-brown);
   font-size: 0.95rem;
 }
 
-/* Produits dans le lieu : photo, nom, prix fixe en orange, sinon « Prix varié » */
+/* Produits dans le panneau : grille 2 colonnes, photo + nom + prix */
 .souk-produits {
-  margin: 14px 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--souk-ligne);
 }
 .souk-produit {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--souk-ligne);
+  padding: 8px 12px 8px 8px;
+  background: var(--souk-fond);
+  border: 1px solid var(--souk-ligne);
+  border-radius: 16px;
 }
 .souk-produit img {
   width: 52px;
@@ -529,62 +631,6 @@ main {
   white-space: nowrap;
 }
 
-/* Bouton « Voir tout » : déplie le reste des produits en douceur */
-.souk-deplier {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 12px;
-  padding: 8px 14px;
-  border: 1px solid var(--souk-ligne);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--souk-emeraude-fonce);
-  font-weight: 800;
-  cursor: pointer;
-  transition: transform 180ms ease, border-color 180ms ease;
-}
-.souk-deplier:active {
-  transform: scale(0.97);
-}
-.souk-deplier svg {
-  width: 16px;
-  height: 16px;
-  transition: transform 200ms ease;
-}
-.souk-deplier[aria-expanded="true"] svg {
-  transform: rotate(180deg);
-}
-.souk-produits-suite {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 240ms ease;
-}
-.souk-produits-suite > ul {
-  overflow: hidden;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.souk-produits-suite-ouvert {
-  grid-template-rows: 1fr;
-}
-
-/* Bouton Google Maps du lieu : emeraude */
-.souk-lieu-actions {
-  margin-top: 16px;
-}
-.souk-lieu-actions .button {
-  background: var(--souk-emeraude);
-  transition: transform 180ms ease, background 180ms ease;
-}
-.souk-lieu-actions .button:hover {
-  background: var(--souk-emeraude-fonce);
-}
-.souk-lieu-actions .button:active {
-  transform: scale(0.97);
-}
-
 /* Aucun résultat + note de bas de section */
 .souk-vide {
   padding: 26px;
@@ -618,12 +664,7 @@ main {
   max-width: 520px;
 }
 
-/* Téléphone : catégories 2 par ligne, lieux en colonne, recherche simplifiée */
-@media (max-width: 900px) {
-  .souk-lieux {
-    grid-template-columns: 1fr;
-  }
-}
+/* Téléphone : catégories 2 par ligne, recherche simplifiée, lignes de lieux compactes */
 @media (max-width: 700px) {
   .souk-hero {
     padding-top: 34px;
@@ -638,8 +679,22 @@ main {
   .souk-categorie-photo {
     height: 100px;
   }
-  .souk-lieu-visuel {
-    height: 140px;
+  .souk-lieu-photo,
+  .souk-lieu-photo-icone {
+    width: 60px;
+    height: 60px;
+  }
+  .souk-lieu-actions {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+  .souk-voir-lieu,
+  .souk-lieu-toggle {
+    flex: 1;
+    justify-content: center;
+  }
+  .souk-produits {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -652,11 +707,12 @@ main {
   .souk-populaire,
   .souk-retour,
   .souk-bascule,
-  .souk-deplier,
-  .souk-deplier svg,
-  .souk-produits-suite,
-  .souk-recherche .button,
-  .souk-lieu-actions .button {
+  #bouton-gps,
+  .souk-voir-lieu,
+  .souk-lieu-toggle,
+  .souk-lieu-toggle svg,
+  .souk-lieu-corps,
+  .souk-recherche .button {
     transition: none;
   }
 }

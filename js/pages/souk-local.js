@@ -499,9 +499,10 @@ function ligneProduit(produit) {
   return '<li class="souk-produit">' + visuel + '<span class="souk-produit-nom">' + echapper(produit.nom) + "</span>" + prix + "</li>";
 }
 
-// La carte d'un lieu : photo, nom, badges ouvert/fermé et proximité, note,
-// produits, bouton Maps. Au-delà de 4 produits, le reste se déplie.
-function carteLieu(resultat, jour) {
+// La ligne compacte d'un lieu : photo, nom, badges, adresse et boutons
+// toujours visibles ; la note et les produits se déplient en accordéon.
+// autoOuvrir : vrai quand il n'y a qu'un seul lieu (on le déplie d'office).
+function carteLieu(resultat, jour, autoOuvrir) {
   var lieu = resultat.lieu;
   var ouvert = estOuvert(lieu, jour);
   var badges = ouvert
@@ -510,35 +511,33 @@ function carteLieu(resultat, jour) {
   if (resultat.plusProche) {
     badges += '<span class="souk-badge-proche">Le plus proche</span>';
   }
-  var visuel = lieu.image
-    ? '<img src="' + lieu.image + '" alt="' + echapper(lieu.nom) + '" loading="lazy" data-icone="' + lieu.icone + '" data-classe-secours="souk-lieu-visuel-icone">'
-    : '<span class="souk-lieu-visuel-icone">' + iconeSvg(lieu.icone) + "</span>";
+  var photo = lieu.image
+    ? '<img class="souk-lieu-photo" src="' + lieu.image + '" alt="' + echapper(lieu.nom) + '" loading="lazy" data-icone="' + lieu.icone + '" data-classe-secours="souk-lieu-photo-icone">'
+    : '<span class="souk-lieu-photo-icone">' + iconeSvg(lieu.icone) + "</span>";
   var distance = resultat.distance !== null && resultat.distance !== undefined
     ? ' · <span class="souk-lieu-distance">à ' + formaterDistance(resultat.distance) + "</span>"
     : "";
-  var premiers = resultat.produits.slice(0, 4);
-  var suite = resultat.produits.slice(4);
-  var html =
-    '<article class="souk-lieu' + (ouvert ? "" : " souk-lieu-ferme") + '">' +
-    '<div class="souk-lieu-visuel">' + visuel + "</div>" +
-    '<div class="souk-lieu-corps">' +
-    '<div class="souk-lieu-entete"><h3 class="souk-lieu-nom">' + echapper(lieu.nom) + "</h3>" +
-    '<span class="souk-lieu-badges">' + badges + "</span></div>" +
-    '<p class="souk-lieu-adresse">' + iconeSvg("i-pin") + echapper(lieu.adresse) + distance + "</p>" +
-    '<p class="souk-lieu-horaires">' + iconeSvg("i-horloge") + echapper(lieu.horaires) + "</p>" +
+  var classes = "souk-lieu" + (ouvert ? "" : " souk-lieu-ferme") + (autoOuvrir ? " souk-lieu-ouvert" : "");
+  return (
+    '<article class="' + classes + '">' +
+    '<div class="souk-lieu-entete">' +
+    photo +
+    '<div class="souk-lieu-info">' +
+    '<h3 class="souk-lieu-nom">' + echapper(lieu.nom) + "</h3>" +
+    '<span class="souk-lieu-badges">' + badges + "</span>" +
+    '<p class="souk-lieu-meta">' + iconeSvg("i-pin") + echapper(lieu.adresse) + distance +
+    " · " + echapper(lieu.horaires) + "</p>" +
+    "</div>" +
+    '<div class="souk-lieu-actions">' +
+    '<a class="souk-voir-lieu" href="' + lieu.maps + '" target="_blank" rel="noopener">Voir le lieu</a>' +
+    '<button type="button" class="souk-lieu-toggle" aria-expanded="' + (autoOuvrir ? "true" : "false") + '">Produits (' +
+    resultat.produits.length + ") " + iconeSvg("i-chevron") + "</button>" +
+    "</div></div>" +
+    '<div class="souk-lieu-corps"><div class="souk-lieu-corps-inner">' +
     '<p class="souk-lieu-note">' + echapper(lieu.note) + "</p>" +
-    '<ul class="souk-produits">' + premiers.map(ligneProduit).join("") + "</ul>";
-  if (suite.length > 0) {
-    html +=
-      '<div class="souk-produits-suite"><ul>' + suite.map(ligneProduit).join("") + "</ul></div>" +
-      '<button type="button" class="souk-deplier" aria-expanded="false">Voir tout (' +
-      resultat.produits.length + " produits) " + iconeSvg("i-chevron") + "</button>";
-  }
-  html +=
-    '<div class="souk-lieu-actions"><a class="button" href="' + lieu.maps +
-    '" target="_blank" rel="noopener">Itinéraire Google Maps</a></div>' +
-    "</div></article>";
-  return html;
+    '<ul class="souk-produits">' + resultat.produits.map(ligneProduit).join("") + "</ul>" +
+    "</div></div></article>"
+  );
 }
 
 // Affiche les résultats selon l'état (catégorie choisie ou recherche).
@@ -594,8 +593,9 @@ function afficherResultats() {
 
   var resultats = construireResultats(categoriesTrouvees, produitsTrouves, jour, positionUtilisateur);
   var liste = document.querySelector("#liste-lieux");
+  var unSeulLieu = resultats.length === 1;
   liste.innerHTML = resultats.map(function (resultat) {
-    return carteLieu(resultat, jour);
+    return carteLieu(resultat, jour, unSeulLieu);
   }).join("");
   brancherImagesSecours(liste);
   document.querySelector("#aucun-resultat").hidden = resultats.length > 0;
@@ -697,7 +697,7 @@ document.querySelector("#bascule-jour").addEventListener("click", function () {
   afficherResultats();
 });
 
-// GPS « Près de moi » : demande la position, puis trie par distance
+// GPS « Plus proche (GPS) » : demande la position, puis trie par distance
 // (lieux ouverts d'abord) et marque le plus proche. Un second clic désactive.
 document.querySelector("#bouton-gps").addEventListener("click", function () {
   var bouton = this;
@@ -705,7 +705,7 @@ document.querySelector("#bouton-gps").addEventListener("click", function () {
   if (positionUtilisateur) {
     positionUtilisateur = null;
     bouton.setAttribute("aria-pressed", "false");
-    bouton.textContent = "Près de moi";
+    bouton.textContent = "Plus proche (GPS)";
     statut.hidden = true;
     afficherResultats();
     return;
@@ -723,12 +723,9 @@ document.querySelector("#bouton-gps").addEventListener("click", function () {
       bouton.textContent = "Position activée";
       statut.hidden = true;
       afficherResultats();
-      if (etat.mode) {
-        defilerVersResultats();
-      }
     },
     function () {
-      bouton.textContent = "Près de moi";
+      bouton.textContent = "Plus proche (GPS)";
       statut.textContent = "Position non disponible — les lieux restent triés par ouverture.";
       statut.hidden = false;
     },
@@ -736,19 +733,20 @@ document.querySelector("#bouton-gps").addEventListener("click", function () {
   );
 });
 
-// Boutons « Voir tout » dans les cartes des lieux (délégation).
+// Accordéon des lieux : clic sur « Produits (N) » ou sur l'en-tête de la
+// ligne (sauf le lien « Voir le lieu », qui ouvre Google Maps).
 document.querySelector("#liste-lieux").addEventListener("click", function (evenement) {
-  var bouton = evenement.target.closest(".souk-deplier");
-  if (!bouton) {
+  if (evenement.target.closest(".souk-voir-lieu")) {
     return;
   }
-  var suite = bouton.parentElement.querySelector(".souk-produits-suite");
-  if (!bouton.getAttribute("data-libelle")) {
-    bouton.setAttribute("data-libelle", bouton.firstChild.textContent);
+  var entete = evenement.target.closest(".souk-lieu-entete");
+  if (!entete) {
+    return;
   }
-  var ouvert = suite.classList.toggle("souk-produits-suite-ouvert");
+  var article = entete.parentElement;
+  var bouton = article.querySelector(".souk-lieu-toggle");
+  var ouvert = article.classList.toggle("souk-lieu-ouvert");
   bouton.setAttribute("aria-expanded", ouvert);
-  bouton.firstChild.textContent = ouvert ? "Voir moins " : bouton.getAttribute("data-libelle");
 });
 
 // Le lien Souk Local est marqué actif dans le menu (le header arrive après la page,

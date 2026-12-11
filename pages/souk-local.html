@@ -43,7 +43,7 @@
   <div id="site-header" data-file="../components/header.html"></div>
 
   <main>
-    <!-- Hero : la question + la recherche (produit, en francais, darija ou arabe) -->
+    <!-- Hero : la question + la recherche (produit, en francais ou en darija) -->
     <section class="souk-hero">
       <div class="container">
         <h1>Où trouver un produit à Belfaa ?</h1>
@@ -75,10 +75,8 @@
           <div class="souk-jour">
             <span id="jour-actuel"></span>
             <button type="button" id="bascule-jour" class="souk-bascule" aria-pressed="false">Simuler dimanche</button>
-            <button type="button" id="bouton-gps" class="souk-bascule" aria-pressed="false">Près de moi</button>
           </div>
         </div>
-        <p id="gps-statut" class="souk-gps-statut" hidden></p>
         <div id="grille-categories" class="souk-grille-categories"></div>
       </div>
     </section>
@@ -90,8 +88,11 @@
         <div class="souk-filtre-actif">
           <button type="button" id="retour-categories" class="souk-retour">← Toutes les catégories</button>
           <span id="filtre-pilule" class="souk-pilule"></span>
+          <!-- GPS : trie les lieux par distance, marque le plus proche -->
+          <button type="button" id="bouton-gps" aria-pressed="false">Plus proche (GPS)</button>
           <span id="filtre-jour" class="souk-filtre-jour"></span>
         </div>
+        <p id="gps-statut" class="souk-gps-statut" hidden></p>
         <!-- Alerte speciale (ex. animaux : dimanche uniquement) -->
         <p id="alerte-resultats" class="souk-alerte" hidden></p>
         <!-- Cartes des lieux -->
@@ -99,7 +100,7 @@
         <!-- Aucun resultat : message d'aide, les categories restent visibles au-dessus -->
         <div id="aucun-resultat" class="souk-vide" hidden>
           <p><strong>On n'a rien trouvé pour cette recherche.</strong></p>
-          <p>Essayez un autre mot (en français, darija ou arabe), ou venez dimanche à Souk El Had : on y trouve presque tout.</p>
+          <p>Essayez un autre mot en français ou en darija, ou venez dimanche à Souk El Had : on y trouve presque tout.</p>
         </div>
         <p class="souk-note">Les lieux et produits sont des exemples en attendant les vraies informations de Belfaa. Récupération sur place uniquement.</p>
       </div>

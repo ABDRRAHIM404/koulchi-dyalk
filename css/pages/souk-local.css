@@ -1,0 +1,719 @@
+/* css/pages/souk-local.css : styles de la page Souk Local (TA-25) */
+/* Couleurs du projet : fond beige #F8E8C9, cartes crème, orange tangerine, */
+/* vert sauge/profond pour « Ouvert » et les boutons Maps, orange doux pour « Fermé ». */
+/* La page répond à « Où trouver ce produit aujourd'hui ? » : catégories en photos d'abord, */
+/* puis les lieux triés ouverts d'abord (et par distance si le GPS est activé). */
+
+/* Titre actif dans le menu : le lien Souk Local est vert, avec une barre orange dessous */
+.nav-link-active {
+  color: var(--green-deep);
+}
+.nav-link-active::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 9px;
+  background: var(--accent);
+}
+.mobile-menu nav a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+/* Étiquette cachée à l'écran, lue seulement par les lecteurs d'écran */
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* Couleurs de la page : celles du projet (variables de styles.css) */
+main {
+  --souk-fond: var(--cream);
+  --souk-ivoire: var(--cream);
+  --souk-ivoire-2: var(--background-beige);
+  --souk-emeraude: var(--green-deep);
+  --souk-emeraude-fonce: var(--green-dark);
+  --souk-emeraude-doux: var(--green-soft);
+  --souk-terracotta: var(--accent-dark);
+  --souk-terracotta-doux: var(--accent-soft);
+  --souk-ligne: var(--line);
+  background: var(--background-beige);
+}
+
+/* Hero : la question, le texte, la barre de recherche */
+.souk-hero {
+  padding: 48px 0 24px;
+  text-align: center;
+}
+.souk-hero h1 {
+  color: var(--brown-deep);
+  font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+  margin: 0 0 10px;
+}
+.souk-hero-texte {
+  max-width: 620px;
+  margin: 0 auto 26px;
+  color: var(--text-brown);
+}
+.souk-recherche {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 8px 8px 8px 18px;
+  background: var(--souk-fond);
+  border: 1px solid var(--souk-ligne);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+}
+.souk-recherche > svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  color: var(--brown-muted);
+}
+.souk-recherche input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--brown-deep);
+  font-size: 1rem;
+}
+.souk-zone {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--souk-emeraude-doux);
+  color: var(--souk-emeraude-fonce);
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+.souk-zone svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+.souk-recherche .button {
+  flex: none;
+  background: var(--souk-emeraude);
+  transition: transform 180ms ease, background 180ms ease;
+}
+.souk-recherche .button:hover {
+  background: var(--souk-emeraude-fonce);
+}
+.souk-recherche .button:active {
+  transform: scale(0.97);
+}
+
+/* Recherches fréquentes : petites pilules sous la barre */
+.souk-populaires {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  color: var(--brown-muted);
+  font-size: 0.92rem;
+}
+.souk-populaire {
+  padding: 7px 14px;
+  border: 1px solid var(--souk-ligne);
+  border-radius: 999px;
+  background: var(--souk-ivoire);
+  color: var(--text-brown);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+.souk-populaire:hover {
+  border-color: var(--souk-emeraude);
+  color: var(--souk-emeraude-fonce);
+}
+.souk-populaire:active {
+  transform: scale(0.97);
+}
+
+/* Catégories : titre + jour + GPS, puis la grille de cartes photos (4x2, 2x4 sur téléphone) */
+.souk-categories {
+  padding: 18px 0 8px;
+}
+.souk-categories-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.souk-categories-entete h2 {
+  color: var(--brown-deep);
+  margin: 0;
+}
+.souk-jour {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: var(--brown-muted);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+.souk-bascule {
+  padding: 7px 14px;
+  border: 1px solid var(--souk-ligne);
+  border-radius: 999px;
+  background: var(--souk-ivoire);
+  color: var(--souk-emeraude-fonce);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+}
+.souk-bascule:active {
+  transform: scale(0.97);
+}
+.souk-bascule[aria-pressed="true"] {
+  background: var(--souk-emeraude);
+  border-color: var(--souk-emeraude);
+  color: #fff;
+}
+.souk-gps-statut {
+  margin: 0 0 14px;
+  color: var(--souk-terracotta);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+.souk-grille-categories {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.souk-categorie {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  background: var(--souk-ivoire);
+  border: 1px solid var(--souk-ligne);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+.souk-categorie:hover {
+  border-color: var(--souk-emeraude);
+}
+.souk-categorie:active {
+  transform: scale(0.97);
+}
+.souk-categorie-active {
+  border-color: var(--souk-emeraude);
+  background: var(--souk-emeraude-doux);
+}
+.souk-categorie-photo {
+  height: 130px;
+  background: var(--souk-ivoire-2);
+}
+.souk-categorie-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.souk-categorie-photo-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--souk-emeraude-fonce);
+}
+.souk-categorie-photo-icone svg {
+  width: 52px;
+  height: 52px;
+}
+.souk-categorie-texte {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px 16px;
+}
+.souk-categorie-nom {
+  color: var(--brown-deep);
+  font-weight: 800;
+  font-size: 1.02rem;
+  line-height: 1.25;
+}
+.souk-categorie-sous {
+  color: var(--brown-muted);
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+/* Résultats : barre de filtre actif, alerte, cartes des lieux */
+.souk-resultats {
+  padding: 26px 0 8px;
+}
+.souk-filtre-actif {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.souk-retour {
+  padding: 8px 16px;
+  border: 1px solid var(--souk-ligne);
+  border-radius: 999px;
+  background: var(--souk-ivoire);
+  color: var(--souk-emeraude-fonce);
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+.souk-retour:hover {
+  border-color: var(--souk-emeraude);
+}
+.souk-retour:active {
+  transform: scale(0.97);
+}
+.souk-pilule {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 16px;
+  border-radius: 999px;
+  background: var(--souk-ivoire-2);
+  color: var(--brown-deep);
+  font-weight: 800;
+}
+.souk-pilule button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--souk-emeraude);
+  color: #fff;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 180ms ease;
+}
+.souk-pilule button:active {
+  transform: scale(0.97);
+}
+/* Bouton GPS dans la barre de filtre : orange du site, plus foncé quand activé */
+#bouton-gps {
+  margin-left: auto;
+  padding: 8px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+#bouton-gps:hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
+#bouton-gps:active {
+  transform: scale(0.97);
+}
+#bouton-gps[aria-pressed="true"] {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
+#bouton-gps[aria-pressed="true"]::before {
+  content: "✓ ";
+}
+.souk-filtre-jour {
+  color: var(--brown-muted);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+.souk-alerte {
+  padding: 14px 18px;
+  margin: 0 0 16px;
+  border-radius: var(--radius);
+  background: var(--souk-terracotta-doux);
+  color: var(--brown-deep);
+  font-weight: 700;
+}
+
+/* Liste compacte des lieux : une ligne par lieu, dépliable en accordéon.
+   En-tête toujours visible (photo, nom, badges, adresse, boutons),
+   produits et note dans le panneau déplié. */
+.souk-lieux {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.souk-lieu {
+  background: var(--souk-ivoire);
+  border: 1px solid var(--souk-ligne);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  animation: souk-apparition 260ms ease both;
+}
+/* Entrée en cascade : chaque ligne arrive un peu après la précédente */
+.souk-lieu:nth-child(2) { animation-delay: 40ms; }
+.souk-lieu:nth-child(3) { animation-delay: 80ms; }
+.souk-lieu:nth-child(4) { animation-delay: 120ms; }
+.souk-lieu:nth-child(5) { animation-delay: 160ms; }
+.souk-lieu:nth-child(6) { animation-delay: 200ms; }
+.souk-lieu:nth-child(7) { animation-delay: 240ms; }
+.souk-lieu:nth-child(8) { animation-delay: 280ms; }
+@keyframes souk-apparition {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.souk-lieu-ferme {
+  opacity: 0.85;
+}
+
+/* En-tête de la ligne : photo à gauche, infos au milieu, boutons à droite */
+.souk-lieu-entete {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 14px 16px;
+  cursor: pointer;
+}
+.souk-lieu-photo {
+  width: 72px;
+  height: 72px;
+  flex: none;
+  border-radius: 16px;
+  object-fit: cover;
+  display: block;
+}
+.souk-lieu-photo-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  flex: none;
+  border-radius: 16px;
+  background: var(--souk-ivoire-2);
+  color: var(--souk-emeraude-fonce);
+}
+.souk-lieu-photo-icone svg {
+  width: 38px;
+  height: 38px;
+}
+.souk-lieu-info {
+  flex: 1;
+  min-width: 200px;
+}
+.souk-lieu-nom {
+  display: inline;
+  color: var(--brown-deep);
+  font-size: 1.12rem;
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 0 8px 0 0;
+}
+.souk-lieu-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  vertical-align: middle;
+}
+.souk-badge-ouvert,
+.souk-badge-ferme,
+.souk-badge-proche {
+  flex: none;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.souk-badge-ouvert {
+  background: var(--souk-emeraude);
+  color: #fff;
+}
+.souk-badge-ferme {
+  background: var(--souk-terracotta-doux);
+  color: var(--souk-terracotta);
+}
+.souk-badge-proche {
+  background: var(--souk-emeraude-doux);
+  color: var(--souk-emeraude-fonce);
+  border: 1px solid var(--souk-emeraude);
+}
+.souk-lieu-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 0;
+  color: var(--brown-muted);
+  font-size: 0.92rem;
+}
+.souk-lieu-meta svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  fill: currentColor;
+}
+.souk-lieu-distance {
+  color: var(--souk-emeraude-fonce);
+  font-weight: 800;
+}
+
+/* Boutons à la fin de la ligne, visibles sans déplier */
+.souk-lieu-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: none;
+  margin-left: auto;
+}
+.souk-voir-lieu {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--souk-emeraude);
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 180ms ease, background 180ms ease;
+}
+.souk-voir-lieu:hover {
+  background: var(--souk-emeraude-fonce);
+}
+.souk-voir-lieu:active {
+  transform: scale(0.97);
+}
+.souk-lieu-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border: 1px solid var(--souk-ligne);
+  border-radius: 999px;
+  background: var(--souk-ivoire-2);
+  color: var(--souk-emeraude-fonce);
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+.souk-lieu-toggle:hover {
+  border-color: var(--souk-emeraude);
+}
+.souk-lieu-toggle:active {
+  transform: scale(0.97);
+}
+.souk-lieu-toggle svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.souk-lieu-ouvert .souk-lieu-toggle svg {
+  transform: rotate(180deg);
+}
+
+/* Panneau dépliable : note + produits, hauteur animée en douceur */
+.souk-lieu-corps {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.souk-lieu-ouvert .souk-lieu-corps {
+  grid-template-rows: 1fr;
+}
+.souk-lieu-corps-inner {
+  overflow: hidden;
+  padding: 0 16px;
+}
+.souk-lieu-ouvert .souk-lieu-corps-inner {
+  padding-bottom: 16px;
+}
+.souk-lieu-note {
+  margin: 2px 0 12px;
+  color: var(--text-brown);
+  font-size: 0.95rem;
+}
+
+/* Produits dans le panneau : grille 2 colonnes, photo + nom + prix */
+.souk-produits {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.souk-produit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px 8px 8px;
+  background: var(--souk-ivoire-2);
+  border: 1px solid var(--souk-ligne);
+  border-radius: 16px;
+}
+.souk-produit img {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 12px;
+  object-fit: cover;
+}
+.souk-produit-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 12px;
+  background: var(--souk-ivoire-2);
+  color: var(--souk-emeraude-fonce);
+}
+.souk-produit-icone svg {
+  width: 28px;
+  height: 28px;
+}
+.souk-produit-nom {
+  flex: 1;
+  min-width: 0;
+  color: var(--brown-deep);
+  font-weight: 700;
+}
+.souk-prix-fixe {
+  flex: none;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.souk-prix-varie {
+  flex: none;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--souk-emeraude-doux);
+  color: var(--souk-emeraude-fonce);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Aucun résultat + note de bas de section */
+.souk-vide {
+  padding: 26px;
+  text-align: center;
+  background: var(--souk-ivoire);
+  border: 1px solid var(--souk-ligne);
+  border-radius: var(--radius);
+  color: var(--text-brown);
+}
+.souk-vide p {
+  margin: 4px 0;
+}
+.souk-note {
+  margin: 18px 0 0;
+  color: var(--brown-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* Appel à publier */
+.souk-publier {
+  padding: 44px 0 56px;
+  text-align: center;
+}
+.souk-publier h2 {
+  color: var(--brown-deep);
+  margin: 0 0 8px;
+}
+.souk-publier p {
+  margin: 0 auto 20px;
+  max-width: 520px;
+}
+
+/* Téléphone : catégories 2 par ligne, recherche simplifiée, lignes de lieux compactes */
+@media (max-width: 700px) {
+  .souk-hero {
+    padding-top: 34px;
+  }
+  .souk-zone {
+    display: none;
+  }
+  .souk-grille-categories {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .souk-categorie-photo {
+    height: 100px;
+  }
+  .souk-lieu-photo,
+  .souk-lieu-photo-icone {
+    width: 60px;
+    height: 60px;
+  }
+  .souk-lieu-actions {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+  .souk-voir-lieu,
+  .souk-lieu-toggle {
+    flex: 1;
+    justify-content: center;
+  }
+  .souk-produits {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Respecte le réglage « réduire les animations » du téléphone */
+@media (prefers-reduced-motion: reduce) {
+  .souk-lieu {
+    animation: none;
+  }
+  .souk-categorie,
+  .souk-populaire,
+  .souk-retour,
+  .souk-bascule,
+  #bouton-gps,
+  .souk-voir-lieu,
+  .souk-lieu-toggle,
+  .souk-lieu-toggle svg,
+  .souk-lieu-corps,
+  .souk-recherche .button {
+    transition: none;
+  }
+}

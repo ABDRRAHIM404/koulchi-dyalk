@@ -2827,3 +2827,23 @@ p {
   margin-bottom: 8px;
 }
 .value-card p { color: var(--text-brown); font-size: 14.5px; line-height: 1.55; }
+
+/* --- Équipe : cartes flottantes infinies, une monte une descend --- */
+@keyframes flotterHaut {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes flotterBas {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(14px); }
+}
+.team-grid .team-card:nth-child(odd) { animation: flotterHaut 4.5s ease-in-out infinite; }
+.team-grid .team-card:nth-child(even) { animation: flotterBas 4.5s ease-in-out infinite; }
+.team-grid .team-card:nth-child(2) { animation-delay: 0.4s; }
+.team-grid .team-card:nth-child(3) { animation-delay: 0.8s; }
+.team-grid .team-card:nth-child(4) { animation-delay: 1.2s; }
+.team-grid .team-card:nth-child(5) { animation-delay: 1.6s; }
+.team-grid .team-card:hover { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .team-grid .team-card { animation: none; }
+}

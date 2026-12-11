@@ -3,7 +3,7 @@
    Contient : palette + base, barre .site-header, logo .brand,
    actions .header-actions, menu .more-menu, boutons .button.
    La navigation (.main-nav, .nav-link) est dans css/components/navbar.css.
-   Palette : accent Tangerine #F28500, sauge #87A96B, fond #F8E8C9,
+   Palette : accent Tangerine #F28500, sauge #87A96B, fond #F8EBCF,
    texte brun titres #382303, corps #5A3E2B. */
 /* Kolchi Dyalk — responsive homepage preview
    Palette finale (decidee 1 dec 2026, confirmee 2 dec 2026) :
@@ -17,7 +17,7 @@
   --accent: #f28500; /* Tangerine, accent principal */
   --accent-dark: #c66a00; /* Tangerine fonce, survol des boutons */
   --accent-soft: #ffebd6; /* Tangerine tres clair, fonds de survol */
-  --background-beige: #f8e8c9; /* fond creme chaud */
+  --background-beige: #f8ebcf; /* fond creme chaud */
 
   --green-deep: #5f7f49;
   --green-dark: #35543b;
@@ -105,7 +105,7 @@ svg {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(248, 232, 201, 0.93);
+  background: rgba(248, 235, 207, 0.93);
   border-bottom: 1px solid rgba(90, 62, 43, 0.07);
   backdrop-filter: blur(16px);
 }

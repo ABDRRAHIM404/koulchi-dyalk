@@ -71,7 +71,7 @@ button { cursor: pointer; }
 
 /* ══════════ Hero ══════════ */
 /* Fond beige du projet (photo retirée pour le moment) */
-.hero { position: relative; overflow: hidden; display: flex; align-items: center; background: #F8E8C9; color: var(--cocoa-900); border-bottom: 1px solid rgb(43 32 20 / .12); }
+.hero { position: relative; overflow: hidden; display: flex; align-items: center; background: #F8EBCF; color: var(--cocoa-900); border-bottom: 1px solid rgb(43 32 20 / .12); }
 .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: kenburns 24s ease-in-out infinite alternate; }
 @keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.12) translate(-1.5%, -1%); } }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(43 32 20 / .92), rgb(43 32 20 / .6) 55%, rgb(43 32 20 / .15)); }

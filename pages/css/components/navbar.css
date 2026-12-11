@@ -2,13 +2,13 @@
    Extrait de css/styles.css (page d'accueil, branche feature/Homepage).
    Contient : palette + base, menu .main-nav / .nav-link, menu mobile .mobile-menu.
    A utiliser avec css/components/header.css dans le <header> de la page.
-   Palette : accent Tangerine #F28500, sauge #87A96B, fond #F8E8C9,
+   Palette : accent Tangerine #F28500, sauge #87A96B, fond #F8EBCF,
    texte brun titres #382303, corps #5A3E2B. */
 /* Kolchi Dyalk — responsive homepage preview
    Palette finale (decidee 1 dec 2026, confirmee 2 dec 2026) :
    - Accent : Tangerine #F28500 (choisi par Hind, 3 dec 2026)
    - Vert sauge #87A96B, utilise plus sur le site (dec 3)
-   - Fond : creme chaud #F8E8C9
+   - Fond : creme chaud #F8EBCF
    - Texte : brun, titres #382303, corps #5A3E2B */
 :root {
   --green: #87a96b; /* vert sauge, utilise plus sur le site */
@@ -16,7 +16,7 @@
   --accent: #f28500; /* Tangerine, accent principal */
   --accent-dark: #c66a00; /* Tangerine fonce, survol des boutons */
   --accent-soft: #ffebd6; /* Tangerine tres clair, fonds de survol */
-  --background-beige: #f8e8c9; /* fond creme chaud */
+  --background-beige: #f8ebcf; /* fond creme chaud */
 
   --green-deep: #5f7f49;
   --green-dark: #35543b;

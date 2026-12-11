@@ -236,8 +236,7 @@ teamPhotos.forEach(function (photo) {
 
   function cibleDe(section) {
     var haut = section.getBoundingClientRect().top + window.scrollY;
-    var marge = Math.max((window.innerHeight - section.offsetHeight) / 2, 76);
-    return Math.max(haut - marge, 0);
+    return Math.max(haut - 76, 0);
   }
   function allerA(index) {
     indexActuel = Math.max(0, Math.min(index, sections.length - 1));

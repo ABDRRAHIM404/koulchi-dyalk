@@ -2725,3 +2725,16 @@ p {
   margin-top: 0;
 }
 .section-heading, .mission-header { margin-top: 0; }
+
+/* --- Zéro espace entre sections, valeurs mission lisibles --- */
+.services, .mission, .team, .contact { padding-bottom: 0; }
+.mission .container { margin-top: 0; }
+.mission-values {
+  background: rgba(251, 247, 240, 0.88);
+  backdrop-filter: blur(8px);
+  border-radius: 24px;
+  margin-left: clamp(20px, 3vw, 40px);
+  margin-right: clamp(20px, 3vw, 40px);
+  margin-bottom: clamp(20px, 3vw, 36px);
+  padding: 22px clamp(20px, 3vw, 36px);
+}

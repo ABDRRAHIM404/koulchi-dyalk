@@ -223,7 +223,7 @@ teamPhotos.forEach(function (photo) {
 })();
 
 // Scroll automatique section par section : un geste = une section,
-// glissement lent (1,4 s) avec easing doux. PC uniquement.
+// glissement lent (1,4 s), section centrée dans l'écran. PC uniquement.
 (function scrollParSection() {
   if (window.innerWidth < 901) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -231,18 +231,21 @@ teamPhotos.forEach(function (photo) {
     document.querySelectorAll(".hero, .services, .mission, .team, .contact, .site-footer")
   );
   if (sections.length < 2) return;
+  var indexActuel = 0;
   var enCours = false;
 
-  function positionSection(section) {
-    // Centre la section dans l'écran pour qu'elle soit entièrement visible
+  function cibleDe(section) {
     var haut = section.getBoundingClientRect().top + window.scrollY;
-    var marge = Math.max((window.innerHeight - section.offsetHeight) / 2, 70);
+    var marge = Math.max((window.innerHeight - section.offsetHeight) / 2, 76);
     return Math.max(haut - marge, 0);
   }
-  function glisserVers(cible) {
-    enCours = true;
+  function allerA(index) {
+    indexActuel = Math.max(0, Math.min(index, sections.length - 1));
+    var cible = cibleDe(sections[indexActuel]);
     var depart = window.scrollY;
     var distance = cible - depart;
+    if (Math.abs(distance) < 4) return;
+    enCours = true;
     var duree = 1400;
     var debut = null;
     function etape(temps) {
@@ -254,37 +257,24 @@ teamPhotos.forEach(function (photo) {
         requestAnimationFrame(etape);
       } else {
         window.scrollTo(0, cible);
-        setTimeout(function () { enCours = false; }, 450);
+        setTimeout(function () { enCours = false; }, 400);
       }
     }
     requestAnimationFrame(etape);
   }
-  function sectionActuelle() {
-    var y = window.scrollY + 120;
-    var index = 0;
-    sections.forEach(function (section, i) {
-      if (positionSection(section) <= y) index = i;
-    });
-    return index;
-  }
 
   window.addEventListener("wheel", function (evenement) {
-    if (enCours) { evenement.preventDefault(); return; }
-    if (Math.abs(evenement.deltaY) < 8) return;
-    var index = sectionActuelle();
-    var suivant = evenement.deltaY > 0 ? index + 1 : index - 1;
-    if (suivant < 0 || suivant >= sections.length) return;
     evenement.preventDefault();
-    glisserVers(positionSection(sections[suivant]));
+    if (enCours || Math.abs(evenement.deltaY) < 8) return;
+    allerA(indexActuel + (evenement.deltaY > 0 ? 1 : -1));
   }, { passive: false });
 
   window.addEventListener("keydown", function (evenement) {
     if (enCours) return;
-    var index = sectionActuelle();
     if (evenement.key === "ArrowDown" || evenement.key === "PageDown") {
-      if (index + 1 < sections.length) { evenement.preventDefault(); glisserVers(positionSection(sections[index + 1])); }
+      evenement.preventDefault(); allerA(indexActuel + 1);
     } else if (evenement.key === "ArrowUp" || evenement.key === "PageUp") {
-      if (index - 1 >= 0) { evenement.preventDefault(); glisserVers(positionSection(sections[index - 1])); }
+      evenement.preventDefault(); allerA(indexActuel - 1);
     }
   });
 })();

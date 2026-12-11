@@ -234,7 +234,10 @@ teamPhotos.forEach(function (photo) {
   var enCours = false;
 
   function positionSection(section) {
-    return section.getBoundingClientRect().top + window.scrollY - 70;
+    // Centre la section dans l'écran pour qu'elle soit entièrement visible
+    var haut = section.getBoundingClientRect().top + window.scrollY;
+    var marge = Math.max((window.innerHeight - section.offsetHeight) / 2, 70);
+    return Math.max(haut - marge, 0);
   }
   function glisserVers(cible) {
     enCours = true;

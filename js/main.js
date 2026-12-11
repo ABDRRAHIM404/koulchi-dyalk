@@ -221,3 +221,65 @@ teamPhotos.forEach(function (photo) {
   });
   relancerDefilement();
 })();
+
+// Scroll automatique section par section : un geste = une section,
+// glissement lent (1,4 s) avec easing doux. PC uniquement.
+(function scrollParSection() {
+  if (window.innerWidth < 901) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var sections = Array.prototype.slice.call(
+    document.querySelectorAll(".hero, .services, .mission, .team, .contact, .site-footer")
+  );
+  if (sections.length < 2) return;
+  var enCours = false;
+
+  function positionSection(section) {
+    return section.getBoundingClientRect().top + window.scrollY - 70;
+  }
+  function glisserVers(cible) {
+    enCours = true;
+    var depart = window.scrollY;
+    var distance = cible - depart;
+    var duree = 1400;
+    var debut = null;
+    function etape(temps) {
+      if (!debut) debut = temps;
+      var progression = Math.min((temps - debut) / duree, 1);
+      var easing = 1 - Math.pow(1 - progression, 4);
+      window.scrollTo(0, depart + distance * easing);
+      if (progression < 1) {
+        requestAnimationFrame(etape);
+      } else {
+        setTimeout(function () { enCours = false; }, 250);
+      }
+    }
+    requestAnimationFrame(etape);
+  }
+  function sectionActuelle() {
+    var y = window.scrollY + 120;
+    var index = 0;
+    sections.forEach(function (section, i) {
+      if (positionSection(section) <= y) index = i;
+    });
+    return index;
+  }
+
+  window.addEventListener("wheel", function (evenement) {
+    if (enCours || Math.abs(evenement.deltaY) < 8) return;
+    var index = sectionActuelle();
+    var suivant = evenement.deltaY > 0 ? index + 1 : index - 1;
+    if (suivant < 0 || suivant >= sections.length) return;
+    evenement.preventDefault();
+    glisserVers(positionSection(sections[suivant]));
+  }, { passive: false });
+
+  window.addEventListener("keydown", function (evenement) {
+    if (enCours) return;
+    var index = sectionActuelle();
+    if (evenement.key === "ArrowDown" || evenement.key === "PageDown") {
+      if (index + 1 < sections.length) { evenement.preventDefault(); glisserVers(positionSection(sections[index + 1])); }
+    } else if (evenement.key === "ArrowUp" || evenement.key === "PageUp") {
+      if (index - 1 >= 0) { evenement.preventDefault(); glisserVers(positionSection(sections[index - 1])); }
+    }
+  });
+})();

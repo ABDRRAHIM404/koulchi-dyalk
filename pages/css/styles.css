@@ -2644,3 +2644,14 @@ p {
 .value-card h3 { color: var(--brown-deep); }
 .value-card p { color: var(--text-brown); }
 .value-card + .value-card { border-left-color: var(--line); }
+
+/* --- Sections plus petites, marges latérales généreuses --- */
+.services, .mission, .team, .contact {
+  min-height: 68svh;
+  padding-left: clamp(20px, 4vw, 64px);
+  padding-right: clamp(20px, 4vw, 64px);
+  box-sizing: border-box;
+}
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  html { scroll-snap-type: none; scroll-behavior: auto; }
+}

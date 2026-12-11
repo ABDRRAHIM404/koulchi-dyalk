@@ -42,6 +42,48 @@ var LIEUX = [
     maps: "https://maps.app.goo.gl/uPDhseNJ5aZ2hAKQ6"
   },
   {
+    // Boutique d'alimentation (point donne par l'equipe, pas de fiche Google Maps).
+    id: "bouddi",
+    nom: "Bouddi — Produits alimentaires",
+    adresse: "2CXQ+GGW, Belfaa",
+    horaires: "Lundi à samedi (à confirmer)",
+    joursOuverts: [1, 2, 3, 4, 5, 6],
+    lat: 30.048872,
+    lng: -9.561164,
+    note: "Produits alimentaires du quotidien.",
+    image: "../assets/images/souk-local/boutique-bouddi.webp",
+    icone: "i-spice",
+    maps: "https://maps.app.goo.gl/BosvbEmPASRFFey48"
+  },
+  {
+    // Boutique d'alimentation (point donne par l'equipe, pas de fiche Google Maps).
+    id: "gezro",
+    nom: "Gezro — Marché alimentaire",
+    adresse: "2CXQ+9V6, Belfaa",
+    horaires: "Lundi à samedi (à confirmer)",
+    joursOuverts: [1, 2, 3, 4, 5, 6],
+    lat: 30.048414,
+    lng: -9.560353,
+    note: "Produits alimentaires du quotidien.",
+    image: "../assets/images/souk-local/boutique-gezro.webp",
+    icone: "i-spice",
+    maps: "https://maps.app.goo.gl/kNwcoWHQtoW1EZyL8"
+  },
+  {
+    // Superette avec fiche Google Maps : ouverte tous les jours, 9h-22h.
+    id: "superette-boujmiaa",
+    nom: "Superette Boujmiaa",
+    adresse: "2CWP+QG3, Belfaa",
+    horaires: "Tous les jours, 9h – 22h",
+    joursOuverts: [0, 1, 2, 3, 4, 5, 6],
+    lat: 30.0468994,
+    lng: -9.563711,
+    note: "Supérette — produits alimentaires du quotidien.",
+    image: "../assets/images/souk-local/boutique-boujmiaa.webp",
+    icone: "i-spice",
+    maps: "https://maps.app.goo.gl/t53NHJYzS7S56VZ5A"
+  },
+  {
     // Emplacement exact pas encore confirmé : nom, adresse, coordonnées et lien Maps à mettre à jour ici.
     id: "marche-quotidien",
     nom: "Marché quotidien & commerces de proximité",
@@ -76,7 +118,7 @@ var CATEGORIES = [
     sous: "Épices, miel, huile et bouteille de gaz",
     image: "../assets/images/souk-local/miel-thym.webp",
     icone: "i-spice",
-    lieux: ["souk-el-had", "marche-quotidien"],
+    lieux: ["bouddi", "gezro", "superette-boujmiaa", "souk-el-had"],
     alias: ["alimentation", "epices", "3atriya", "gaz", "bota", "bouta", "lbota", "miel", "3sel", "huile", "zit", "argan", "farine", "d9i9", "atay", "sucre", "sokar", "epicerie", "hanout"]
   },
   {

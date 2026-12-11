@@ -2738,3 +2738,9 @@ p {
   margin-bottom: clamp(20px, 3vw, 36px);
   padding: 22px clamp(20px, 3vw, 36px);
 }
+
+/* --- Correction spécificité : padding des sections vraiment à zéro --- */
+.services.section-pad, .mission.section-pad, .team.section-pad, .contact.section-pad {
+  padding-top: 24px;
+  padding-bottom: 24px;
+}

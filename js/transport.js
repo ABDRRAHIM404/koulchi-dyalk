@@ -291,7 +291,7 @@
   }
 
   /* ───────────── Données ───────────── */
-  var BG_BELFAA = 'images/bg-belfaa.jpg';
+  var BG_BELFAA = '../assets/images/mission-belfaa.jpg';
   function px(id) {
     return 'https://images.pexels.com/photos/' + id + '/pexels-photo-' + id + '.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=480&h=340';
   }
@@ -302,8 +302,8 @@
   function destImg(name) { return DEST_IMG[name] || px('10282949'); }
 
   var MEANS = [
-    { id: 'grand-taxi', name: 'typeGrandTaxi', img: 'images/vehicles/grand-taxi.jpg', lines: 8, from: 8 },
-    { id: 'bus', name: 'typeBus', img: 'images/vehicles/bus.jpg', lines: 6, from: 4 }
+    { id: 'grand-taxi', name: 'typeGrandTaxi', img: '../assets/images/mission-belfaa.jpg', lines: 8, from: 8 },
+    { id: 'bus', name: 'typeBus', img: '../assets/images/mission-belfaa.jpg', lines: 6, from: 4 }
   ];
 
   var PROVIDERS = [
@@ -476,7 +476,7 @@
       ? '<button type="button" class="more-item" data-more="profile">' + esc(t('menuProfile')) + '</button>'
       : '<button type="button" class="more-item" data-more="login">' + esc(t('login')) + '</button>';
     $('#moreMenu').innerHTML =
-      '<div class="more-head"><img src="images/logo.png" alt="" /><div><div class="name">Kolchi <b>Dyalk</b></div><div class="ar" dir="rtl">كولشي ديالك</div></div></div>' +
+      '<div class="more-head"><img src="../assets/logo/logo.png" alt="" /><div><div class="name">Kolchi <b>Dyalk</b></div><div class="ar" dir="rtl">كولشي ديالك</div></div></div>' +
       '<div class="more-label">' + esc(t('menuPages')) + '</div>' +
       '<button type="button" class="more-item" data-more="about">' + esc(t('menuAbout')) + '</button>' +
       '<button type="button" class="more-item" data-more="contact">' + esc(t('menuContact')) + '</button>' +
@@ -580,7 +580,7 @@
   /* ───────────── Rendu : transporteurs ───────────── */
   function renderProviders() {
     $('#provGrid').innerHTML = PROVIDERS.map(function (p) {
-      var img = p.kind === 'bus' ? 'images/vehicles/bus.jpg' : 'images/vehicles/grand-taxi.jpg';
+      var img = p.kind === 'bus' ? '../assets/images/mission-belfaa.jpg' : '../assets/images/mission-belfaa.jpg';
       var kind = p.kind === 'bus' ? t('typeBus') : t('typeGrandTaxi');
       return '<article class="prov">' +
         '<div class="prov-top"><img class="prov-img" src="' + img + '" alt="" loading="lazy" />' +
@@ -726,7 +726,7 @@
 
   function renderLogin() {
     var lg = state.login;
-    var art = '<div class="login-art"><img src="images/hero-transport.jpg" alt="" /><div><h3>' + esc(t('welcome')) + ' <span dir="rtl">كولشي ديالك</span></h3><p>' + esc(t('loginSub')) + '</p></div></div>';
+    var art = '<div class="login-art"><img src="../assets/images/mission-belfaa.jpg" alt="" /><div><h3>' + esc(t('welcome')) + ' <span dir="rtl">كولشي ديالك</span></h3><p>' + esc(t('loginSub')) + '</p></div></div>';
     var body = '';
     if (lg.step === 'phone') {
       body = '<span class="eyebrow">' + esc(t('loginSecure')) + '</span>' +

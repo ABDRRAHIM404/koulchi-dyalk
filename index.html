@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#F8E8C9">
   <meta name="description" content="Kolchi Dyalk — votre portail local pour découvrir les produits, services, opportunités et initiatives de Belfaa et de la région Souss-Massa.">
   <title>Kolchi Dyalk — Votre portail local</title>
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="pages/css/styles.css">
 </head>
 <body>
   <!-- Reusable inline icon set. No JavaScript or icon library required. -->
@@ -57,10 +57,10 @@
       <nav class="main-nav" aria-label="Navigation principale">
         <a class="nav-link" href="#accueil"><svg><use href="#i-home"/></svg>Accueil</a>
         <a class="nav-link" href="pages/souk-local.html"><svg><use href="#i-basket"/></svg>Souk Local</a>
-        <a class="nav-link" href="#hirfa"><svg><use href="#i-wrench"/></svg>Hirfa</a>
-        <a class="nav-link" href="#opportunites"><svg><use href="#i-calendar"/></svg>Opportunités</a>
-        <a class="nav-link" href="#transport"><svg><use href="#i-bus"/></svg>Transport</a>
-        <a class="nav-link" href="#services"><svg><use href="#i-message"/></svg>Sawtna</a>
+        <a class="nav-link" href="pages/hirfa.html"><svg><use href="#i-wrench"/></svg>Hirfa</a>
+        <a class="nav-link" href="pages/oppo.html"><svg><use href="#i-calendar"/></svg>Opportunités</a>
+        <a class="nav-link" href="pages/transport.html"><svg><use href="#i-bus"/></svg>Transport</a>
+        <a class="nav-link" href="pages/sawtna.html"><svg><use href="#i-message"/></svg>Sawtna</a>
       <span class="nav-line" aria-hidden="true"></span>
       </nav>
 
@@ -70,8 +70,8 @@
           <summary aria-label="Plus de pages et réglages">⋯</summary>
           <div class="more-panel">
             <p class="more-group-title">Pages</p>
-            <a href="pages/about.html">À propos</a>
-            <a href="pages/contact.html">Contact</a>
+            <a href="#accueil">À propos</a>
+            <a href="#contact">Contact</a>
             <a href="pages/publication.html">Publier</a>
             <p class="more-group-title">Compte et réglages</p>
             <div class="more-languages">
@@ -92,12 +92,12 @@
       <details class="mobile-menu">
         <summary aria-label="Ouvrir le menu"><span></span><span></span><span></span></summary>
         <nav aria-label="Navigation mobile">
-          <a href="#accueil">Accueil</a><a href="pages/souk-local.html">Souk Local</a><a href="#hirfa">Hirfa</a>
-          <a href="#opportunites">Opportunités</a><a href="#transport">Transport</a><a href="#services">Sawtna</a>
+          <a href="#accueil">Accueil</a><a href="pages/souk-local.html">Souk Local</a><a href="pages/hirfa.html">Hirfa</a>
+          <a href="pages/oppo.html">Opportunités</a><a href="pages/transport.html">Transport</a><a href="pages/sawtna.html">Sawtna</a>
           <a href="#connexion">Se connecter</a>
           <p class="more-group-title">Pages</p>
-          <a href="pages/about.html">À propos</a>
-          <a href="pages/contact.html">Contact</a>
+          <a href="#accueil">À propos</a>
+          <a href="#contact">Contact</a>
           <a href="pages/publication.html">Publier</a>
           <p class="more-group-title">Compte et réglages</p>
           <div class="more-languages">
@@ -145,7 +145,7 @@
           <div class="art-hill hill-front"></div>
           <div class="art-palm palm-left"><i></i><b></b></div>
           <div class="art-palm palm-right"><i></i><b></b></div>
-          <div class="hero-logo-wrap"><img src="assets/logo.png" alt=""></div>
+          <div class="hero-logo-wrap"><img src="assets/logo/logo.png" alt=""></div>
           <div class="floating-label label-local"><span>✦</span> Proche de vous</div>
           <div class="floating-label label-region"><svg><use href="#i-pin"/></svg> Fiers de notre région</div>
         </div>
@@ -175,7 +175,7 @@
             <p>Trouvez facilement vos produits locaux et les lieux où les découvrir.</p>
             <span class="card-link">Voir les produits <svg><use href="#i-arrow"/></svg></span>
           </a>
-          <a class="service-card" id="hirfa" href="pages/hirfa/hirfa.html">
+          <a class="service-card" id="hirfa" href="pages/hirfa.html">
             <span class="service-visual">
               <span class="diagram-grid">
                 <span class="diagram-tile"><svg><use href="#i-pot"/></svg></span>
@@ -188,7 +188,7 @@
             <p>Découvrez nos artisans, leurs savoir-faire et les services de proximité.</p>
             <span class="card-link">Voir les artisans <svg><use href="#i-arrow"/></svg></span>
           </a>
-          <a class="service-card" id="opportunites" href="pages/opportunites.html">
+          <a class="service-card" id="opportunites" href="pages/oppo.html">
             <span class="service-visual">
               <span class="diagram-offers">
                 <span class="diagram-offer"><span class="diagram-tag">Emploi</span><span class="diagram-offer-text">Offre saisonnière à la coopérative agricole</span></span>

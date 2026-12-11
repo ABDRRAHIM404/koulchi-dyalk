@@ -4,9 +4,9 @@
    Les chemins sont calculés depuis Design/
 ========================================= */
 
-@import url("../css/components/header.css");
-@import url("../css/components/navbar.css");
-@import url("../css/components/footer.css");
+@import url("../components/header.css");
+@import url("../components/navbar.css");
+@import url("../components/footer.css");
 
 
 /* =========================================
@@ -39,7 +39,7 @@
             rgba(255, 248, 233, 0.16),
             rgba(255, 248, 233, 0.16)
         ),
-        url("../assets/images/sawtna-ville.jpg");
+        url("../../../assets/images/mission-belfaa.jpg");
 
     background-size: cover;
     background-position: center;

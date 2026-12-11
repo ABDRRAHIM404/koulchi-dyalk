@@ -222,58 +222,61 @@ teamPhotos.forEach(function (photo) {
   relancerDefilement();
 })();
 
-// Scroll automatique section par section : un geste = une section,
-// glissement lent (1,4 s), section centrée dans l'écran. PC uniquement.
-(function scrollParSection() {
+// Scroll hybride : défilement libre, mais quand on s'arrête près
+// d'une section, la page glisse doucement jusqu'à elle. PC uniquement.
+(function scrollHybride() {
   if (window.innerWidth < 901) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var sections = Array.prototype.slice.call(
     document.querySelectorAll(".hero, .services, .mission, .team, .contact, .site-footer")
   );
   if (sections.length < 2) return;
-  var indexActuel = 0;
+  var minuteur = null;
   var enCours = false;
 
   function cibleDe(section) {
     var haut = section.getBoundingClientRect().top + window.scrollY;
     return Math.max(haut - 76, 0);
   }
-  function allerA(index) {
-    indexActuel = Math.max(0, Math.min(index, sections.length - 1));
-    var cible = cibleDe(sections[indexActuel]);
+  function glisserVers(cible) {
+    enCours = true;
     var depart = window.scrollY;
     var distance = cible - depart;
-    if (Math.abs(distance) < 4) return;
-    enCours = true;
-    var duree = 1400;
+    var duree = 700;
     var debut = null;
     function etape(temps) {
       if (!debut) debut = temps;
       var progression = Math.min((temps - debut) / duree, 1);
-      var easing = 1 - Math.pow(1 - progression, 4);
+      var easing = 1 - Math.pow(1 - progression, 3);
       window.scrollTo(0, depart + distance * easing);
       if (progression < 1) {
         requestAnimationFrame(etape);
       } else {
         window.scrollTo(0, cible);
-        setTimeout(function () { enCours = false; }, 400);
+        enCours = false;
       }
     }
     requestAnimationFrame(etape);
   }
-
-  window.addEventListener("wheel", function (evenement) {
-    evenement.preventDefault();
-    if (enCours || Math.abs(evenement.deltaY) < 8) return;
-    allerA(indexActuel + (evenement.deltaY > 0 ? 1 : -1));
-  }, { passive: false });
-
-  window.addEventListener("keydown", function (evenement) {
+  function aimanter() {
     if (enCours) return;
-    if (evenement.key === "ArrowDown" || evenement.key === "PageDown") {
-      evenement.preventDefault(); allerA(indexActuel + 1);
-    } else if (evenement.key === "ArrowUp" || evenement.key === "PageUp") {
-      evenement.preventDefault(); allerA(indexActuel - 1);
+    var y = window.scrollY;
+    var plusProche = null;
+    var distanceMin = Infinity;
+    sections.forEach(function (section) {
+      var cible = cibleDe(section);
+      var distance = Math.abs(cible - y);
+      if (distance < distanceMin) { distanceMin = distance; plusProche = cible; }
+    });
+    // Aimant seulement si on est proche (moins de 35% de l'écran)
+    if (plusProche !== null && distanceMin > 6 && distanceMin < window.innerHeight * 0.35) {
+      glisserVers(plusProche);
     }
-  });
+  }
+
+  window.addEventListener("wheel", function () {
+    if (enCours) return;
+    clearTimeout(minuteur);
+    minuteur = setTimeout(aimanter, 160);
+  }, { passive: true });
 })();

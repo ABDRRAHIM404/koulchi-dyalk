@@ -127,12 +127,25 @@ function setupMoreLanguages() {
 // Le chemin du fichier est écrit dans la page :
 // <div id="site-header" data-file="../components/header.html"></div>
 var headerSpot = document.querySelector("#site-header");
-if (headerSpot) {
+if (headerSpot && headerSpot.dataset.file) {
   loadComponent("#site-header", headerSpot.dataset.file);
 }
 var footerSpot = document.querySelector("#site-footer");
-if (footerSpot) {
+if (footerSpot && footerSpot.dataset.file) {
   loadComponent("#site-footer", footerSpot.dataset.file);
+}
+
+// Marque le lien du menu correspondant à la page actuelle
+function setupActiveNav() {
+  var page = window.location.pathname.split("/").pop() || "index.html";
+  document.querySelectorAll(".main-nav .nav-link, .mobile-menu nav a").forEach(function (link) {
+    var href = link.getAttribute("href") || "";
+    var target = href.split("#")[0].split("/").pop();
+    if (target === page || (page === "index.html" && href === "#accueil")) {
+      link.classList.add("nav-link-active");
+      link.setAttribute("aria-current", "page");
+    }
+  });
 }
 
 // Si le menu est déjà dans la page (ex : index.html), la ligne glisse tout de suite
@@ -140,3 +153,4 @@ setupNavLine();
 setupMobileMenu();
 setupMoreMenu();
 setupMoreLanguages();
+setupActiveNav();

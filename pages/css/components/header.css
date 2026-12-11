@@ -280,3 +280,4 @@ svg {
 /* Nav : Opportunités / et événements sur deux lignes */
 .nav-deux-lignes { display: inline-flex; flex-direction: column; line-height: 1.05; text-align: left; }
 .nav-deux-lignes small { font-size: 10.5px; font-weight: 600; color: #5F7F49; letter-spacing: 0.02em; }
+.nav-deux-lignes small { color: inherit; }

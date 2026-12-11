@@ -2883,3 +2883,6 @@ p {
   color: var(--green-deep);
   letter-spacing: 0.02em;
 }
+
+/* Nav deux lignes : même couleur */
+.nav-deux-lignes small { color: inherit; }

@@ -2792,3 +2792,6 @@ p {
   background: rgba(255, 253, 248, 0.75);
   border: 1px solid var(--line);
 }
+
+/* --- Photo mission masquée complètement --- */
+.mission-photo { display: none !important; }

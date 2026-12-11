@@ -250,7 +250,8 @@ teamPhotos.forEach(function (photo) {
       if (progression < 1) {
         requestAnimationFrame(etape);
       } else {
-        setTimeout(function () { enCours = false; }, 250);
+        window.scrollTo(0, cible);
+        setTimeout(function () { enCours = false; }, 450);
       }
     }
     requestAnimationFrame(etape);
@@ -265,7 +266,8 @@ teamPhotos.forEach(function (photo) {
   }
 
   window.addEventListener("wheel", function (evenement) {
-    if (enCours || Math.abs(evenement.deltaY) < 8) return;
+    if (enCours) { evenement.preventDefault(); return; }
+    if (Math.abs(evenement.deltaY) < 8) return;
     var index = sectionActuelle();
     var suivant = evenement.deltaY > 0 ? index + 1 : index - 1;
     if (suivant < 0 || suivant >= sections.length) return;

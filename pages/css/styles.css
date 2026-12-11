@@ -2655,3 +2655,25 @@ p {
 @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
   html { scroll-snap-type: none; scroll-behavior: auto; }
 }
+
+/* --- Sections vraiment plus petites + marges horizontales visibles --- */
+.services, .mission, .team, .contact {
+  min-height: 0;
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+.services .container, .mission .container, .team .container, .contact .container {
+  max-width: 1180px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(24px, 4vw, 56px);
+  padding-right: clamp(24px, 4vw, 56px);
+  box-sizing: border-box;
+}
+.mission .container { padding-left: 0; padding-right: 0; }
+.section-heading h2, .mission-header h2 { font-size: clamp(30px, 3.6vw, 44px); }
+.services-photo { min-height: 400px; }
+.service-texte strong { font-size: clamp(22px, 2.4vw, 32px); }
+.service-ligne { padding: 16px 16px; }
+.team-avatar { width: 96px; height: 96px; }
+.contact-map { height: 200px; }

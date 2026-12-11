@@ -442,6 +442,7 @@
   }
 
   function renderMarquee() {
+    if (!$('#marquee')) return; // bandeau retiré
     var items = [t('marquee1'), t('marquee2'), t('marquee3')];
     var one = items.map(function (x) { return '<span>' + esc(x) + '</span><span class="dia">◆</span>'; }).join('');
     $('#marquee').innerHTML = one + one;

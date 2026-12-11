@@ -222,38 +222,39 @@ teamPhotos.forEach(function (photo) {
   relancerDefilement();
 })();
 
-// Titre mission : effet "word lock in" — les lettres aléatoires
-// se verrouillent de gauche à droite sur le nouveau mot (4 mots)
+// Titre mission : effet machine à écrire — le mot se tape lettre
+// par lettre comme au clavier, pause, s'efface, mot suivant (4 mots)
 (function motRotatif() {
   var element = document.getElementById("mot-rotatif");
   if (!element) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var mots = ["plus connectée", "plus proche", "plus unie", "plus visible"];
-  var caracteres = "abcdefghijklmnopqrstuvwxyzàéè";
   var index = 0;
 
-  function verrouiller(mot) {
-    var verrouillees = 0;
-    var intervalle = setInterval(function () {
-      var texte = "";
-      for (var i = 0; i < mot.length; i++) {
-        if (i < verrouillees || mot[i] === " ") {
-          texte += mot[i];
-        } else {
-          texte += caracteres[Math.floor(Math.random() * caracteres.length)];
-        }
-      }
-      element.textContent = texte;
-      verrouillees += 1;
-      if (verrouillees > mot.length) {
-        element.textContent = mot;
-        clearInterval(intervalle);
-      }
-    }, 55);
+  function taper(mot, position, fini) {
+    element.textContent = mot.slice(0, position);
+    if (position < mot.length) {
+      setTimeout(function () { taper(mot, position + 1, fini); }, 85);
+    } else {
+      setTimeout(fini, 1800);
+    }
   }
-
-  setInterval(function () {
-    index = (index + 1) % mots.length;
-    verrouiller(mots[index]);
-  }, 3000);
+  function effacer(mot, position, fini) {
+    element.textContent = mot.slice(0, position);
+    if (position > 0) {
+      setTimeout(function () { effacer(mot, position - 1, fini); }, 40);
+    } else {
+      fini();
+    }
+  }
+  function cycle() {
+    var mot = mots[index];
+    taper(mot, 0, function () {
+      effacer(mot, mot.length, function () {
+        index = (index + 1) % mots.length;
+        cycle();
+      });
+    });
+  }
+  cycle();
 })();

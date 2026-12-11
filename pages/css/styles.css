@@ -2806,3 +2806,24 @@ p {
 @media (prefers-reduced-motion: reduce) {
   .mot-rotatif { transition: none; }
 }
+
+/* --- Cartes valeurs bien visibles --- */
+.mission-values {
+  background: transparent;
+  border: none;
+  gap: 18px;
+}
+.value-card {
+  background: #FFFDF8;
+  border: 1px solid rgba(242, 133, 0, 0.28);
+  border-radius: 20px;
+  padding: 26px 22px;
+  box-shadow: 0 14px 30px rgba(90, 62, 43, 0.12);
+  text-align: left;
+}
+.value-card h3 {
+  color: var(--brown-deep);
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+.value-card p { color: var(--text-brown); font-size: 14.5px; line-height: 1.55; }

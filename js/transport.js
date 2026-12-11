@@ -861,7 +861,14 @@
   /* ───────────── Actions ───────────── */
   function handleNav(id) {
     if (id === 'transport') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
-    notify(t('navSectionSoon'), 'info');
+    var pages = {
+      accueil: '../index.html',
+      souk: 'souk-local.html',
+      hirfa: 'hirfa.html',
+      opportunites: 'oppo.html',
+      sawtna: 'sawtna.html'
+    };
+    if (pages[id]) window.location.href = pages[id];
   }
 
   function toggleFav(id) {
@@ -883,8 +890,9 @@
 
   function moreAction(key) {
     closeMenus();
-    if (key === 'about') return notify(t('aboutMsg'), 'info');
-    if (key === 'contact' || key === 'help') return notify(t('helpContactMsg'), 'info');
+    if (key === 'about') { window.location.href = '../index.html#accueil'; return; }
+    if (key === 'contact') { window.location.href = '../index.html#contact'; return; }
+    if (key === 'help') return notify(t('helpContactMsg'), 'info');
     if (key === 'settings') return notify(t('settingsMsg'), 'info');
     if (key === 'publish') return notify(t('navSectionSoon'), 'info');
     if (key === 'privacy') return notify(t('aboutMsg'), 'info');

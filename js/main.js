@@ -222,25 +222,38 @@ teamPhotos.forEach(function (photo) {
   relancerDefilement();
 })();
 
-// Titre mission : le mot change en rotation (4 mots)
+// Titre mission : effet "word lock in" — les lettres aléatoires
+// se verrouillent de gauche à droite sur le nouveau mot (4 mots)
 (function motRotatif() {
   var element = document.getElementById("mot-rotatif");
   if (!element) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var mots = ["plus connectée", "plus proche", "plus unie", "plus visible"];
+  var caracteres = "abcdefghijklmnopqrstuvwxyzàéè";
   var index = 0;
+
+  function verrouiller(mot) {
+    var verrouillees = 0;
+    var intervalle = setInterval(function () {
+      var texte = "";
+      for (var i = 0; i < mot.length; i++) {
+        if (i < verrouillees || mot[i] === " ") {
+          texte += mot[i];
+        } else {
+          texte += caracteres[Math.floor(Math.random() * caracteres.length)];
+        }
+      }
+      element.textContent = texte;
+      verrouillees += 1;
+      if (verrouillees > mot.length) {
+        element.textContent = mot;
+        clearInterval(intervalle);
+      }
+    }, 55);
+  }
+
   setInterval(function () {
-    element.classList.add("mot-sortie");
-    setTimeout(function () {
-      index = (index + 1) % mots.length;
-      element.textContent = mots[index];
-      element.classList.remove("mot-sortie");
-      element.classList.add("mot-entree");
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          element.classList.remove("mot-entree");
-        });
-      });
-    }, 450);
-  }, 2600);
+    index = (index + 1) % mots.length;
+    verrouiller(mots[index]);
+  }, 3000);
 })();

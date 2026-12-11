@@ -1,4 +1,4 @@
-// js/connexion.js : page Connexion / Inscription (auth/login.html)
+// js/connexion.js : page Connexion / Inscription (pages/login.html)
 // 1. Panneau coulissant Se connecter <-> Créer un compte (+ bascule mobile)
 // 2. Œil afficher/masquer le mot de passe
 // 3. Validation côté navigateur (démo, en attendant le vrai système de comptes)

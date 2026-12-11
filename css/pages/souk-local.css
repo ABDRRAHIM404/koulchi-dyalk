@@ -1,8 +1,8 @@
 /* css/pages/souk-local.css : styles de la page Souk Local (TA-25) */
-/* Couleurs du projet : fond crème, Tangerine en accent, sauge en secondaire, texte brun. */
-/* Les styles de base (boutons, conteneur, header, footer) viennent de css/styles.css. */
-/* La page répond à « Où trouver ce produit aujourd'hui ? » : catégories d'abord, */
-/* puis les lieux triés ouverts d'abord, avec les produits dedans. */
+/* Surface blanche, cartes ivoire chaud, emeraude pour « Ouvert » et les boutons Maps, */
+/* terracotta douce pour « Fermé ». Le header et le footer gardent les couleurs du site. */
+/* La page répond à « Où trouver ce produit aujourd'hui ? » : catégories en photos d'abord, */
+/* puis les lieux triés ouverts d'abord (et par distance si le GPS est activé). */
 
 /* Titre actif dans le menu : le lien Souk Local est vert, avec une barre orange dessous */
 .nav-link-active {
@@ -33,7 +33,21 @@
   white-space: nowrap;
 }
 
-/* Hero : la question, le texte, la barre de recherche blanche */
+/* Couleurs propres à cette page */
+main {
+  --souk-fond: #ffffff;
+  --souk-ivoire: #faf7f2;
+  --souk-ivoire-2: #f5f0e6;
+  --souk-emeraude: #15803d;
+  --souk-emeraude-fonce: #116932;
+  --souk-emeraude-doux: #e3f2e7;
+  --souk-terracotta: #b4653a;
+  --souk-terracotta-doux: #f7e8dd;
+  --souk-ligne: #e7ddcb;
+  background: var(--souk-fond);
+}
+
+/* Hero : la question, le texte, la barre de recherche */
 .souk-hero {
   padding: 48px 0 24px;
   text-align: center;
@@ -55,8 +69,8 @@
   max-width: 760px;
   margin: 0 auto;
   padding: 8px 8px 8px 18px;
-  background: var(--cream);
-  border: 1px solid var(--line);
+  background: var(--souk-fond);
+  border: 1px solid var(--souk-ligne);
   border-radius: 999px;
   box-shadow: var(--shadow);
 }
@@ -82,8 +96,8 @@
   flex: none;
   padding: 8px 12px;
   border-radius: 999px;
-  background: var(--green-soft);
-  color: var(--green-dark);
+  background: var(--souk-emeraude-doux);
+  color: var(--souk-emeraude-fonce);
   font-weight: 700;
   font-size: 0.9rem;
   white-space: nowrap;
@@ -95,7 +109,11 @@
 }
 .souk-recherche .button {
   flex: none;
-  transition: transform 180ms ease;
+  background: var(--souk-emeraude);
+  transition: transform 180ms ease, background 180ms ease;
+}
+.souk-recherche .button:hover {
+  background: var(--souk-emeraude-fonce);
 }
 .souk-recherche .button:active {
   transform: scale(0.97);
@@ -114,23 +132,23 @@
 }
 .souk-populaire {
   padding: 7px 14px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--souk-ligne);
   border-radius: 999px;
-  background: var(--cream);
+  background: var(--souk-ivoire);
   color: var(--text-brown);
   font-weight: 700;
   cursor: pointer;
   transition: transform 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 .souk-populaire:hover {
-  border-color: var(--accent);
-  color: var(--accent-dark);
+  border-color: var(--souk-emeraude);
+  color: var(--souk-emeraude-fonce);
 }
 .souk-populaire:active {
   transform: scale(0.97);
 }
 
-/* Catégories : titre + jour, puis la grille de cartes (4 par ligne, 2 sur téléphone) */
+/* Catégories : titre + jour + GPS, puis la grille de cartes photos (4x2, 2x4 sur téléphone) */
 .souk-categories {
   padding: 18px 0 8px;
 }
@@ -148,6 +166,7 @@
 }
 .souk-jour {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   color: var(--brown-muted);
@@ -156,10 +175,10 @@
 }
 .souk-bascule {
   padding: 7px 14px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--souk-ligne);
   border-radius: 999px;
-  background: var(--cream);
-  color: var(--green-dark);
+  background: var(--souk-ivoire);
+  color: var(--souk-emeraude-fonce);
   font-weight: 700;
   cursor: pointer;
   transition: transform 180ms ease, background 180ms ease, color 180ms ease;
@@ -168,9 +187,15 @@
   transform: scale(0.97);
 }
 .souk-bascule[aria-pressed="true"] {
-  background: var(--green-deep);
-  border-color: var(--green-deep);
+  background: var(--souk-emeraude);
+  border-color: var(--souk-emeraude);
   color: #fff;
+}
+.souk-gps-statut {
+  margin: 0 0 14px;
+  color: var(--souk-terracotta);
+  font-weight: 700;
+  font-size: 0.92rem;
 }
 .souk-grille-categories {
   display: grid;
@@ -180,50 +205,64 @@
 .souk-categorie {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  padding: 20px;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
   text-align: left;
-  background: var(--cream);
-  border: 1px solid var(--line);
+  background: var(--souk-ivoire);
+  border: 1px solid var(--souk-ligne);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   cursor: pointer;
   transition: transform 180ms ease, border-color 180ms ease;
 }
 .souk-categorie:hover {
-  border-color: var(--accent);
+  border-color: var(--souk-emeraude);
 }
 .souk-categorie:active {
   transform: scale(0.97);
 }
 .souk-categorie-active {
-  border-color: var(--accent);
-  background: var(--accent-soft);
+  border-color: var(--souk-emeraude);
+  background: var(--souk-emeraude-doux);
 }
-.souk-categorie-icone {
-  display: inline-flex;
+.souk-categorie-photo {
+  height: 130px;
+  background: var(--souk-ivoire-2);
+}
+.souk-categorie-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.souk-categorie-photo-icone {
+  display: flex;
   align-items: center;
   justify-content: center;
+  height: 100%;
+  color: var(--souk-emeraude-fonce);
+}
+.souk-categorie-photo-icone svg {
   width: 52px;
   height: 52px;
-  border-radius: 16px;
-  background: var(--green-soft);
-  color: var(--green-dark);
 }
-.souk-categorie-icone svg {
-  width: 30px;
-  height: 30px;
+.souk-categorie-texte {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px 16px;
 }
 .souk-categorie-nom {
   color: var(--brown-deep);
   font-weight: 800;
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   line-height: 1.25;
 }
 .souk-categorie-sous {
   color: var(--brown-muted);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   line-height: 1.35;
 }
 
@@ -240,16 +279,16 @@
 }
 .souk-retour {
   padding: 8px 16px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--souk-ligne);
   border-radius: 999px;
-  background: var(--cream);
-  color: var(--green-dark);
+  background: var(--souk-ivoire);
+  color: var(--souk-emeraude-fonce);
   font-weight: 800;
   cursor: pointer;
   transition: transform 180ms ease, border-color 180ms ease;
 }
 .souk-retour:hover {
-  border-color: var(--green);
+  border-color: var(--souk-emeraude);
 }
 .souk-retour:active {
   transform: scale(0.97);
@@ -260,7 +299,7 @@
   gap: 8px;
   padding: 8px 8px 8px 16px;
   border-radius: 999px;
-  background: var(--accent-soft);
+  background: var(--souk-ivoire-2);
   color: var(--brown-deep);
   font-weight: 800;
 }
@@ -272,7 +311,7 @@
   height: 24px;
   border: 0;
   border-radius: 999px;
-  background: var(--accent);
+  background: var(--souk-emeraude);
   color: #fff;
   font-weight: 800;
   line-height: 1;
@@ -291,12 +330,12 @@
   padding: 14px 18px;
   margin: 0 0 16px;
   border-radius: var(--radius);
-  background: var(--accent-soft);
+  background: var(--souk-terracotta-doux);
   color: var(--brown-deep);
   font-weight: 700;
 }
 
-/* Carte d'un lieu : photo, nom, badge ouvert/fermé, note, produits, bouton Maps */
+/* Carte d'un lieu : photo, nom, badges, note, produits, bouton Maps */
 .souk-lieux {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -305,14 +344,14 @@
 }
 .souk-lieu {
   overflow: hidden;
-  background: var(--cream);
-  border: 1px solid var(--line);
+  background: var(--souk-ivoire);
+  border: 1px solid var(--souk-ligne);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   animation: souk-apparition 220ms ease both;
 }
 .souk-lieu-ferme {
-  opacity: 0.82;
+  opacity: 0.85;
 }
 @keyframes souk-apparition {
   from {
@@ -326,7 +365,7 @@
 }
 .souk-lieu-visuel {
   height: 170px;
-  background: var(--green-soft);
+  background: var(--souk-ivoire-2);
 }
 .souk-lieu-visuel img {
   width: 100%;
@@ -339,7 +378,7 @@
   align-items: center;
   justify-content: center;
   height: 100%;
-  color: var(--green-dark);
+  color: var(--souk-emeraude-fonce);
 }
 .souk-lieu-visuel-icone svg {
   width: 64px;
@@ -362,8 +401,14 @@
   line-height: 1.25;
   margin: 0;
 }
+.souk-lieu-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
 .souk-badge-ouvert,
-.souk-badge-ferme {
+.souk-badge-ferme,
+.souk-badge-proche {
   flex: none;
   padding: 5px 12px;
   border-radius: 999px;
@@ -372,12 +417,17 @@
   white-space: nowrap;
 }
 .souk-badge-ouvert {
-  background: var(--green-deep);
+  background: var(--souk-emeraude);
   color: #fff;
 }
 .souk-badge-ferme {
-  background: #efe6da;
-  color: var(--brown-muted);
+  background: var(--souk-terracotta-doux);
+  color: var(--souk-terracotta);
+}
+.souk-badge-proche {
+  background: var(--souk-emeraude-doux);
+  color: var(--souk-emeraude-fonce);
+  border: 1px solid var(--souk-emeraude);
 }
 .souk-lieu-adresse {
   display: flex;
@@ -392,6 +442,10 @@
   height: 15px;
   flex: none;
   fill: currentColor;
+}
+.souk-lieu-distance {
+  color: var(--souk-emeraude-fonce);
+  font-weight: 800;
 }
 .souk-lieu-horaires {
   display: flex;
@@ -412,19 +466,19 @@
   font-size: 0.95rem;
 }
 
-/* Produits dans le lieu : lignes simples, prix fixe en orange, sinon « Prix varié » */
+/* Produits dans le lieu : photo, nom, prix fixe en orange, sinon « Prix varié » */
 .souk-produits {
   margin: 14px 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--souk-ligne);
 }
 .souk-produit {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 10px 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--souk-ligne);
 }
 .souk-produit img {
   width: 52px;
@@ -441,8 +495,8 @@
   height: 52px;
   flex: none;
   border-radius: 12px;
-  background: var(--green-soft);
-  color: var(--green-dark);
+  background: var(--souk-ivoire-2);
+  color: var(--souk-emeraude-fonce);
 }
 .souk-produit-icone svg {
   width: 28px;
@@ -468,8 +522,8 @@
   flex: none;
   padding: 4px 11px;
   border-radius: 999px;
-  background: var(--green-soft);
-  color: var(--green-dark);
+  background: var(--souk-emeraude-doux);
+  color: var(--souk-emeraude-fonce);
   font-size: 0.85rem;
   font-weight: 700;
   white-space: nowrap;
@@ -482,10 +536,10 @@
   gap: 6px;
   margin-top: 12px;
   padding: 8px 14px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--souk-ligne);
   border-radius: 999px;
   background: transparent;
-  color: var(--green-dark);
+  color: var(--souk-emeraude-fonce);
   font-weight: 800;
   cursor: pointer;
   transition: transform 180ms ease, border-color 180ms ease;
@@ -516,12 +570,16 @@
   grid-template-rows: 1fr;
 }
 
-/* Bouton Google Maps du lieu */
+/* Bouton Google Maps du lieu : emeraude */
 .souk-lieu-actions {
   margin-top: 16px;
 }
 .souk-lieu-actions .button {
-  transition: transform 180ms ease;
+  background: var(--souk-emeraude);
+  transition: transform 180ms ease, background 180ms ease;
+}
+.souk-lieu-actions .button:hover {
+  background: var(--souk-emeraude-fonce);
 }
 .souk-lieu-actions .button:active {
   transform: scale(0.97);
@@ -531,8 +589,8 @@
 .souk-vide {
   padding: 26px;
   text-align: center;
-  background: var(--cream);
-  border: 1px solid var(--line);
+  background: var(--souk-ivoire);
+  border: 1px solid var(--souk-ligne);
   border-radius: var(--radius);
   color: var(--text-brown);
 }
@@ -560,48 +618,6 @@
   max-width: 520px;
 }
 
-/* Pilule « Annuler » : fixée en bas, glisse en apparaissant */
-.souk-annuler {
-  position: fixed;
-  left: 50%;
-  bottom: 22px;
-  z-index: 60;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 10px 10px 10px 20px;
-  border-radius: 999px;
-  background: var(--brown-deep);
-  color: #fff;
-  font-weight: 700;
-  box-shadow: var(--shadow);
-  transform: translateX(-50%);
-  animation: souk-annuler-apparition 220ms ease both;
-}
-@keyframes souk-annuler-apparition {
-  from {
-    opacity: 0;
-    transform: translate(-50%, 10px);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
-}
-.souk-annuler button {
-  padding: 7px 16px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #fff;
-  font-weight: 800;
-  cursor: pointer;
-  transition: transform 180ms ease;
-}
-.souk-annuler button:active {
-  transform: scale(0.97);
-}
-
 /* Téléphone : catégories 2 par ligne, lieux en colonne, recherche simplifiée */
 @media (max-width: 900px) {
   .souk-lieux {
@@ -619,8 +635,8 @@
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
   }
-  .souk-categorie {
-    padding: 16px;
+  .souk-categorie-photo {
+    height: 100px;
   }
   .souk-lieu-visuel {
     height: 140px;
@@ -629,8 +645,7 @@
 
 /* Respecte le réglage « réduire les animations » du téléphone */
 @media (prefers-reduced-motion: reduce) {
-  .souk-lieu,
-  .souk-annuler {
+  .souk-lieu {
     animation: none;
   }
   .souk-categorie,
@@ -641,8 +656,7 @@
   .souk-deplier svg,
   .souk-produits-suite,
   .souk-recherche .button,
-  .souk-lieu-actions .button,
-  .souk-annuler button {
+  .souk-lieu-actions .button {
     transition: none;
   }
 }

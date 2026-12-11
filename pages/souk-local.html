@@ -51,14 +51,14 @@
         <div class="souk-recherche" role="search">
           <svg aria-hidden="true"><use href="#i-search"/></svg>
           <label class="visuellement-cache" for="recherche">Rechercher un produit</label>
-          <input id="recherche" type="search" placeholder="Chercher : bota, sardines, menthe, الفاخر…" autocomplete="off">
+          <input id="recherche" type="search" placeholder="Chercher : bota, sardines, menthe, fakher…" autocomplete="off">
           <span class="souk-zone"><svg aria-hidden="true"><use href="#i-pin"/></svg>Belfaa, Maroc</span>
           <button id="bouton-rechercher" class="button" type="button">Rechercher</button>
         </div>
         <!-- Recherches frequentes : un clic lance la recherche -->
         <div class="souk-populaires" aria-label="Recherches fréquentes">
           <span>Populaire :</span>
-          <button type="button" class="souk-populaire" data-recherche="bouteille de gaz">Bouteille de gaz 50 DH</button>
+          <button type="button" class="souk-populaire" data-recherche="bouteille de gaz">Bouteille de gaz</button>
           <button type="button" class="souk-populaire" data-recherche="sardines">Sardines</button>
           <button type="button" class="souk-populaire" data-recherche="menthe">Menthe</button>
           <button type="button" class="souk-populaire" data-recherche="aliments bétail">Aliments bétail</button>
@@ -75,8 +75,10 @@
           <div class="souk-jour">
             <span id="jour-actuel"></span>
             <button type="button" id="bascule-jour" class="souk-bascule" aria-pressed="false">Simuler dimanche</button>
+            <button type="button" id="bouton-gps" class="souk-bascule" aria-pressed="false">Près de moi</button>
           </div>
         </div>
+        <p id="gps-statut" class="souk-gps-statut" hidden></p>
         <div id="grille-categories" class="souk-grille-categories"></div>
       </div>
     </section>
@@ -112,12 +114,6 @@
       </div>
     </section>
   </main>
-
-  <!-- Pilule "Annuler" : apparait apres un retour aux categories ou un effacement -->
-  <div id="pilule-annuler" class="souk-annuler" hidden>
-    <span>Filtre retiré</span>
-    <button type="button" id="bouton-annuler">Annuler</button>
-  </div>
 
   <!-- Le footer se charge tout seul depuis components/footer.html -->
   <div id="site-footer" data-file="../components/footer.html"></div>

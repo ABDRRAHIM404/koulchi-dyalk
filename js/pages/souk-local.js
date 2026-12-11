@@ -1,24 +1,27 @@
 // js/pages/souk-local.js : page Souk Local (TA-25)
 // La page répond à « Où trouver ce produit aujourd'hui ? » :
 // 1. L'utilisateur choisit une catégorie ou cherche un produit
-//    (français, darija en lettres latines ou arabes, arabe, tachelhit).
+//    (français, darija en lettres latines, tachelhit — interface en français).
 // 2. On montre les lieux où le trouver, ouverts aujourd'hui d'abord,
-//    avec les produits dedans et un bouton Google Maps.
+//    et par distance si le GPS est activé, avec les produits dedans
+//    et un bouton Google Maps.
 // Pas de vendeurs, pas d'avis, pas de prix — sauf la bouteille de gaz (50 DH, prix fixe).
 // Les autres produits affichent « Prix varié ».
 
 // ===================== DONNÉES (en dur, pas de base de données pour l'instant) =====================
 
 // Les lieux de Belfaa. joursOuverts : 0 = dimanche, 1 = lundi, ... 6 = samedi.
-// Pour changer un lieu (nom, adresse, photo, lien Maps), on modifie juste sa ligne ici.
+// lat/lng servent au tri par distance quand l'utilisateur active le GPS.
+// Pour changer un lieu (nom, adresse, coordonnées, photo, lien Maps), on modifie sa ligne ici.
 var LIEUX = [
   {
     id: "souk-el-had",
     nom: "Souk El Had",
-    sousTitre: "سوق الأحد — بلفاع",
     adresse: "2CXR+5RJ, Belfaa",
     horaires: "Dimanche uniquement",
     joursOuverts: [0],
+    lat: 30.0479643,
+    lng: -9.5579747,
     note: "Emplacement variable à l'intérieur du souk chaque dimanche.",
     image: "../assets/images/souk-local/souk-el-had.webp",
     icone: "i-carrot",
@@ -27,159 +30,172 @@ var LIEUX = [
   {
     id: "marche-poisson",
     nom: "Marché aux poissons",
-    sousTitre: "سوق السمك — Fish Market",
     adresse: "2CXQ+JPR, P30, Belfaa",
     horaires: "Lundi à samedi — fermé le dimanche",
     joursOuverts: [1, 2, 3, 4, 5, 6],
+    // Coordonnées approximatives (route P30) : à confirmer avec le point exact.
+    lat: 30.0468,
+    lng: -9.5635,
     note: "Marché quotidien (fermé le dimanche). Poisson frais posé sur la glace, vendu au poids.",
     image: "../assets/images/souk-local/marche-poisson.webp",
     icone: "i-poisson",
     maps: "https://maps.app.goo.gl/uPDhseNJ5aZ2hAKQ6"
   },
   {
-    // Emplacement exact pas encore confirmé : nom, adresse et lien Maps à mettre à jour ici.
+    // Emplacement exact pas encore confirmé : nom, adresse, coordonnées et lien Maps à mettre à jour ici.
     id: "marche-quotidien",
     nom: "Marché quotidien & commerces de proximité",
-    sousTitre: "",
     adresse: "Belfaa (emplacement exact à confirmer)",
     horaires: "Lundi à samedi",
     joursOuverts: [1, 2, 3, 4, 5, 6],
-    note: "Produits alimentaires du quotidien, boucheries et dépôts (hors légumes/fruits principaux).",
+    lat: 30.04971,
+    lng: -9.56481,
+    note: "Produits alimentaires du quotidien, boucheries et dépôts (hors légumes et fruits principaux).",
     image: null,
     icone: "i-spice",
     maps: "https://www.google.com/maps/search/?api=1&query=Belfaa%2C+Chtouka+A%C3%AFt+Baha"
   }
 ];
 
-// Les catégories. Pour en ajouter une : copier un bloc, changer id/nom/sous/icone/lieux/alias.
-// lieux = où on trouve cette catégorie. alias = mots de recherche (français, darija, arabe, tachelhit).
+// Les catégories, avec leur photo. Pour en ajouter une : copier un bloc,
+// changer id/nom/sous/image/lieux/alias. lieux = où on trouve cette catégorie.
+// alias = mots de recherche (français, darija en lettres latines, tachelhit).
 var CATEGORIES = [
   {
     id: "legumes-fruits",
     nom: "Légumes & Fruits",
-    sous: "الخضرة، الفواكه، النعناع",
+    sous: "Menthe, herbes, légumes et fruits de saison",
+    image: "../assets/images/souk-local/tomates-cerise.webp",
     icone: "i-carrot",
     lieux: ["souk-el-had", "marche-quotidien"],
-    alias: ["legumes", "fruits", "khodra", "khadra", "الخضرة", "الفواكه", "menthe", "na3na3", "النعناع", "herbes", "coriandre", "persil", "tomates", "oranges"]
+    alias: ["legumes", "fruits", "khodra", "khadra", "menthe", "na3na3", "herbes", "coriandre", "persil", "tomates", "oranges"]
   },
   {
     id: "alimentation-epices",
-    nom: "Alimentation Générale & Épices",
-    sous: "مواد غذائية، العطرية، البوطة (50 DH)",
+    nom: "Alimentation générale & épices",
+    sous: "Épices, miel, huile et bouteille de gaz",
+    image: "../assets/images/souk-local/miel-thym.webp",
     icone: "i-spice",
     lieux: ["souk-el-had", "marche-quotidien"],
-    alias: ["alimentation", "epices", "3atriya", "العطرية", "مواد غذائية", "gaz", "bota", "bouta", "lbota", "البوطة", "miel", "3sel", "العسل", "huile", "zit", "الزيت", "argan", "farine", "d9i9", "الدقيق", "atay", "أتاي", "sucre", "sokar", "السكر", "epicerie", "hanout"]
+    alias: ["alimentation", "epices", "3atriya", "gaz", "bota", "bouta", "lbota", "miel", "3sel", "huile", "zit", "argan", "farine", "d9i9", "atay", "sucre", "sokar", "epicerie", "hanout"]
   },
   {
     id: "viandes-volaille",
-    nom: "Viandes & Volaille",
-    sous: "اللحم، الدجاج، الغنم، الديك الرومي",
+    nom: "Viandes & volaille",
+    sous: "Poulet, bœuf, mouton, dindon",
+    image: "../assets/images/souk-local/categorie-viandes.webp",
     icone: "i-viande",
     lieux: ["souk-el-had", "marche-quotidien"],
-    alias: ["viande", "lham", "اللحم", "poulet", "djaj", "الدجاج", "boeuf", "mouton", "ghanam", "الغنم", "agneau", "dindon", "dinde", "bibi", "الديك الرومي", "boucherie", "aksum"]
+    alias: ["viande", "lham", "poulet", "djaj", "boeuf", "mouton", "ghanam", "agneau", "dindon", "dinde", "bibi", "boucherie", "aksum"]
   },
   {
     id: "poisson",
     nom: "Poisson",
-    sous: "الحوت / سوق السمك",
+    sous: "Sardines et poisson frais du jour",
+    image: "../assets/images/souk-local/marche-poisson.webp",
     icone: "i-poisson",
     lieux: ["marche-poisson", "souk-el-had"],
-    alias: ["poisson", "hout", "الحوت", "سوق السمك", "sardines", "sardine", "dorade", "maquereau", "aslm"]
+    alias: ["poisson", "hout", "sardines", "sardine", "dorade", "maquereau", "aslm"]
   },
   {
     id: "animaux",
-    nom: "Animaux (Vivants)",
-    sous: "البهائم والدجاج الحي — Dimanche uniquement",
+    nom: "Animaux",
+    sous: "Poulets, moutons, vaches — dimanche uniquement",
+    image: "../assets/images/souk-local/categorie-animaux.webp",
     icone: "i-animal",
     lieux: ["souk-el-had"],
-    alias: ["animaux", "bahaïm", "البهائم", "poulets vivants", "moutons", "vaches", "chevres", "الدجاج الحي"]
+    alias: ["animaux", "bahaim", "poulets vivants", "moutons", "vaches", "chevres"]
   },
   {
     id: "aliments-betail",
-    nom: "Aliments Bétail & Céréales",
-    sous: "العلف، الشعير، النخالة، السيكاليم",
+    nom: "Aliments bétail & céréales",
+    sous: "Orge, son, sicalim, maïs, foin",
+    image: "../assets/images/souk-local/categorie-betail.webp",
     icone: "i-betail",
     lieux: ["souk-el-had", "marche-quotidien"],
-    alias: ["aliments betail", "3elf", "l3elf", "العلف", "orge", "chair", "الشعير", "nkhala", "النخالة", "sicalim", "السيكاليم", "mais", "foin", "luzerne", "cereales"]
+    alias: ["aliments betail", "3elf", "l3elf", "orge", "chair", "nkhala", "sicalim", "mais", "foin", "luzerne", "cereales"]
   },
   {
     id: "outils-construction",
-    nom: "Outils de Construction",
-    sous: "ماتريال البني والدروكري",
+    nom: "Outils de construction",
+    sous: "Ciment, briques, fer, quincaillerie",
+    image: null, // photo à ajouter : en attendant, l'icône s'affiche
     icone: "i-outils",
     lieux: ["souk-el-had", "marche-quotidien"],
-    alias: ["outils", "construction", "materiel", "ماتريال البني", "الدروكري", "droguerie", "quincaillerie", "ciment", "briques", "peinture", "fer"]
+    alias: ["outils", "construction", "materiel", "droguerie", "quincaillerie", "ciment", "briques", "peinture", "fer"]
   },
   {
     id: "charbon",
     nom: "Charbon",
-    sous: "الفاخر",
+    sous: "Charbon de bois, en sac ou au détail",
+    image: "../assets/images/souk-local/categorie-charbon.webp",
     icone: "i-charbon",
     lieux: ["souk-el-had", "marche-quotidien"],
-    alias: ["charbon", "fakher", "lfakher", "الفاخر"]
+    alias: ["charbon", "fakher", "lfakher"]
   }
 ];
 
-// Les produits, rangés par catégorie. prixFixe seulement quand le prix ne change pas
-// (la bouteille de gaz) ; sinon la page affiche « Prix varié ».
+// Les produits, rangés par catégorie, avec leur photo quand elle existe
+// (sinon la photo de la catégorie s'affiche). prixFixe seulement quand le
+// prix ne change pas (la bouteille de gaz) ; sinon « Prix varié ».
 var PRODUITS = [
   // Légumes & Fruits
-  { nom: "Tomates cerise", categorie: "legumes-fruits", image: "../assets/images/souk-local/tomates-cerise.webp", icone: "i-carrot", alias: ["tomates", "maticha", "مطيشة"] },
-  { nom: "Oranges Navel", categorie: "legumes-fruits", image: "../assets/images/souk-local/oranges-navel.webp", icone: "i-carrot", alias: ["oranges", "limoun", "الليمون", "agrumes"] },
-  { nom: "Menthe fraîche", categorie: "legumes-fruits", image: null, icone: "i-carrot", alias: ["menthe", "na3na3", "النعناع"] },
-  { nom: "Coriandre", categorie: "legumes-fruits", image: null, icone: "i-carrot", alias: ["coriandre", "9osbor", "القزبر"] },
-  { nom: "Persil", categorie: "legumes-fruits", image: null, icone: "i-carrot", alias: ["persil", "ma3dnous", "المعدنوس"] },
-  { nom: "Pommes de terre", categorie: "legumes-fruits", image: null, icone: "i-carrot", alias: ["pommes de terre", "batata", "بطاطا"] },
-  { nom: "Oignons", categorie: "legumes-fruits", image: null, icone: "i-carrot", alias: ["oignons", "basla", "البصلة"] },
-  { nom: "Citrons", categorie: "legumes-fruits", image: null, icone: "i-carrot", alias: ["citrons", "hamed", "الحامض"] },
-  // Alimentation Générale & Épices
-  { nom: "Bouteille de gaz 12 kg", categorie: "alimentation-epices", prixFixe: "50 DH", image: "../assets/images/souk-local/bouteille-gaz.webp", icone: "i-gaz", alias: ["gaz", "bota", "bouta", "lbota", "البوطة", "butane"] },
-  { nom: "Miel de thym", categorie: "alimentation-epices", image: "../assets/images/souk-local/miel-thym.webp", icone: "i-spice", alias: ["miel", "3sel", "العسل", "tament"] },
+  { nom: "Tomates cerise", categorie: "legumes-fruits", image: "../assets/images/souk-local/tomates-cerise.webp", icone: "i-carrot", alias: ["tomates", "maticha"] },
+  { nom: "Oranges Navel", categorie: "legumes-fruits", image: "../assets/images/souk-local/oranges-navel.webp", icone: "i-carrot", alias: ["oranges", "limoun", "agrumes"] },
+  { nom: "Menthe fraîche", categorie: "legumes-fruits", image: null, icone: "i-carrot", alias: ["menthe", "na3na3"] },
+  { nom: "Coriandre", categorie: "legumes-fruits", image: null, icone: "i-carrot", alias: ["coriandre", "9osbor"] },
+  { nom: "Persil", categorie: "legumes-fruits", image: null, icone: "i-carrot", alias: ["persil", "ma3dnous"] },
+  { nom: "Pommes de terre", categorie: "legumes-fruits", image: null, icone: "i-carrot", alias: ["pommes de terre", "batata"] },
+  { nom: "Oignons", categorie: "legumes-fruits", image: null, icone: "i-carrot", alias: ["oignons", "basla"] },
+  { nom: "Citrons", categorie: "legumes-fruits", image: null, icone: "i-carrot", alias: ["citrons", "hamed"] },
+  // Alimentation générale & épices
+  { nom: "Bouteille de gaz 12 kg", categorie: "alimentation-epices", prixFixe: "50 DH", image: "../assets/images/souk-local/bouteille-gaz.webp", icone: "i-gaz", alias: ["gaz", "bota", "bouta", "lbota", "butane"] },
+  { nom: "Miel de thym", categorie: "alimentation-epices", image: "../assets/images/souk-local/miel-thym.webp", icone: "i-spice", alias: ["miel", "3sel", "tament"] },
   { nom: "Huile d'argan", categorie: "alimentation-epices", image: "../assets/images/souk-local/huile-argan.webp", icone: "i-spice", alias: ["argan", "huile", "zit argan"] },
-  { nom: "Ras el Hanout", categorie: "alimentation-epices", image: "../assets/images/souk-local/ras-el-hanout.webp", icone: "i-spice", alias: ["ras el hanout", "epices", "3atriya", "العطرية"] },
-  { nom: "Huile de table", categorie: "alimentation-epices", image: null, icone: "i-spice", alias: ["huile", "zit", "الزيت"] },
-  { nom: "Huile d'olive", categorie: "alimentation-epices", image: null, icone: "i-spice", alias: ["huile olive", "zit zitoun", "زيت الزيتون"] },
-  { nom: "Farine", categorie: "alimentation-epices", image: null, icone: "i-spice", alias: ["farine", "d9i9", "الدقيق"] },
-  { nom: "Thé", categorie: "alimentation-epices", image: null, icone: "i-spice", alias: ["atay", "أتاي"] },
-  { nom: "Sucre", categorie: "alimentation-epices", image: null, icone: "i-spice", alias: ["sucre", "sokar", "السكر"] },
-  // Viandes & Volaille
-  { nom: "Poulet", categorie: "viandes-volaille", image: null, icone: "i-viande", alias: ["poulet", "djaj", "الدجاج", "tayazit"] },
-  { nom: "Bœuf", categorie: "viandes-volaille", image: null, icone: "i-viande", alias: ["boeuf", "lham bagri", "لحم البقر"] },
-  { nom: "Mouton / Agneau", categorie: "viandes-volaille", image: null, icone: "i-viande", alias: ["mouton", "agneau", "ghanam", "الغنم", "lham"] },
-  { nom: "Dindon", categorie: "viandes-volaille", image: null, icone: "i-viande", alias: ["dindon", "dinde", "bibi", "الديك الرومي"] },
+  { nom: "Ras el Hanout", categorie: "alimentation-epices", image: "../assets/images/souk-local/ras-el-hanout.webp", icone: "i-spice", alias: ["ras el hanout", "epices", "3atriya"] },
+  { nom: "Huile de table", categorie: "alimentation-epices", image: null, icone: "i-spice", alias: ["huile", "zit"] },
+  { nom: "Huile d'olive", categorie: "alimentation-epices", image: null, icone: "i-spice", alias: ["huile olive", "zit zitoun"] },
+  { nom: "Farine", categorie: "alimentation-epices", image: null, icone: "i-spice", alias: ["farine", "d9i9"] },
+  { nom: "Thé", categorie: "alimentation-epices", image: null, icone: "i-spice", alias: ["atay"] },
+  { nom: "Sucre", categorie: "alimentation-epices", image: null, icone: "i-spice", alias: ["sucre", "sokar"] },
+  // Viandes & volaille
+  { nom: "Poulet", categorie: "viandes-volaille", image: null, icone: "i-viande", alias: ["poulet", "djaj", "tayazit"] },
+  { nom: "Bœuf", categorie: "viandes-volaille", image: null, icone: "i-viande", alias: ["boeuf", "lham bagri"] },
+  { nom: "Mouton / Agneau", categorie: "viandes-volaille", image: null, icone: "i-viande", alias: ["mouton", "agneau", "ghanam", "lham"] },
+  { nom: "Dindon", categorie: "viandes-volaille", image: null, icone: "i-viande", alias: ["dindon", "dinde", "bibi"] },
   // Poisson
-  { nom: "Sardines", categorie: "poisson", image: null, icone: "i-poisson", alias: ["sardines", "sardine", "السردين"] },
-  { nom: "Dorade", categorie: "poisson", image: null, icone: "i-poisson", alias: ["dorade", "الدنيس"] },
-  { nom: "Maquereau", categorie: "poisson", image: null, icone: "i-poisson", alias: ["maquereau", "كابايلا"] },
-  { nom: "Poisson frais du jour", categorie: "poisson", image: null, icone: "i-poisson", alias: ["poisson", "hout", "الحوت"] },
+  { nom: "Sardines", categorie: "poisson", image: null, icone: "i-poisson", alias: ["sardines", "sardine"] },
+  { nom: "Dorade", categorie: "poisson", image: null, icone: "i-poisson", alias: ["dorade"] },
+  { nom: "Maquereau", categorie: "poisson", image: null, icone: "i-poisson", alias: ["maquereau"] },
+  { nom: "Poisson frais du jour", categorie: "poisson", image: null, icone: "i-poisson", alias: ["poisson", "hout"] },
   // Animaux (vivants)
-  { nom: "Poulets vivants", categorie: "animaux", image: null, icone: "i-animal", alias: ["poulets vivants", "djaj hay", "الدجاج الحي"] },
-  { nom: "Moutons", categorie: "animaux", image: null, icone: "i-animal", alias: ["moutons", "ghanam", "الغنم"] },
-  { nom: "Vaches", categorie: "animaux", image: null, icone: "i-animal", alias: ["vaches", "bagra", "البقر"] },
-  { nom: "Chèvres", categorie: "animaux", image: null, icone: "i-animal", alias: ["chevres", "ma3za", "المعز"] },
-  // Aliments Bétail & Céréales
-  { nom: "Orge (chaïr)", categorie: "aliments-betail", image: null, icone: "i-betail", alias: ["orge", "chair", "الشعير"] },
-  { nom: "Son de blé (nkhala)", categorie: "aliments-betail", image: null, icone: "i-betail", alias: ["nkhala", "النخالة"] },
-  { nom: "Sicalim (aliment composé)", categorie: "aliments-betail", image: null, icone: "i-betail", alias: ["sicalim", "السيكاليم", "aliment compose"] },
-  { nom: "Maïs", categorie: "aliments-betail", image: null, icone: "i-betail", alias: ["mais", "dra", "الذرة"] },
-  { nom: "Foin / Luzerne", categorie: "aliments-betail", image: null, icone: "i-betail", alias: ["foin", "luzerne", "fsa", "الفصة"] },
-  // Outils de Construction
-  { nom: "Ciment", categorie: "outils-construction", image: null, icone: "i-outils", alias: ["ciment", "sima", "السيما"] },
-  { nom: "Briques", categorie: "outils-construction", image: null, icone: "i-outils", alias: ["briques", "yajour", "الياجور"] },
-  { nom: "Fer à béton", categorie: "outils-construction", image: null, icone: "i-outils", alias: ["fer", "hadid", "الحديد"] },
-  { nom: "Peinture", categorie: "outils-construction", image: null, icone: "i-outils", alias: ["peinture", "sbagha", "الصباغة"] },
-  { nom: "Quincaillerie", categorie: "outils-construction", image: null, icone: "i-outils", alias: ["quincaillerie", "droguerie", "الدروكري"] },
+  { nom: "Poulets vivants", categorie: "animaux", image: null, icone: "i-animal", alias: ["poulets vivants", "djaj hay"] },
+  { nom: "Moutons", categorie: "animaux", image: null, icone: "i-animal", alias: ["moutons", "ghanam"] },
+  { nom: "Vaches", categorie: "animaux", image: null, icone: "i-animal", alias: ["vaches", "bagra"] },
+  { nom: "Chèvres", categorie: "animaux", image: null, icone: "i-animal", alias: ["chevres", "ma3za"] },
+  // Aliments bétail & céréales
+  { nom: "Orge (chaïr)", categorie: "aliments-betail", image: null, icone: "i-betail", alias: ["orge", "chair"] },
+  { nom: "Son de blé (nkhala)", categorie: "aliments-betail", image: null, icone: "i-betail", alias: ["nkhala"] },
+  { nom: "Sicalim (aliment composé)", categorie: "aliments-betail", image: null, icone: "i-betail", alias: ["sicalim", "aliment compose"] },
+  { nom: "Maïs", categorie: "aliments-betail", image: null, icone: "i-betail", alias: ["mais", "dra"] },
+  { nom: "Foin / Luzerne", categorie: "aliments-betail", image: null, icone: "i-betail", alias: ["foin", "luzerne", "fsa"] },
+  // Outils de construction
+  { nom: "Ciment", categorie: "outils-construction", image: null, icone: "i-outils", alias: ["ciment", "sima"] },
+  { nom: "Briques", categorie: "outils-construction", image: null, icone: "i-outils", alias: ["briques", "yajour"] },
+  { nom: "Fer à béton", categorie: "outils-construction", image: null, icone: "i-outils", alias: ["fer", "hadid"] },
+  { nom: "Peinture", categorie: "outils-construction", image: null, icone: "i-outils", alias: ["peinture", "sbagha"] },
+  { nom: "Quincaillerie", categorie: "outils-construction", image: null, icone: "i-outils", alias: ["quincaillerie", "droguerie"] },
   // Charbon
-  { nom: "Charbon de bois", categorie: "charbon", image: null, icone: "i-charbon", alias: ["charbon", "fakher", "lfakher", "الفاخر"] },
-  { nom: "Charbon en sac", categorie: "charbon", image: null, icone: "i-charbon", alias: ["charbon sac", "fakher", "الفاخر"] }
+  { nom: "Charbon de bois", categorie: "charbon", image: null, icone: "i-charbon", alias: ["charbon", "fakher", "lfakher"] },
+  { nom: "Charbon en sac", categorie: "charbon", image: null, icone: "i-charbon", alias: ["charbon sac", "fakher"] }
 ];
 
-// ===================== LOGIQUE (recherche, jours, tri) =====================
+// ===================== LOGIQUE (recherche, jours, distance, tri) =====================
 
 var JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
 
 // Met un texte en minuscules sans accents, pour comparer les recherches
-// ("BÉTAIL", "betail" et "Bétail" donnent le même résultat).
+// (« BÉTAIL », « betail » et « Bétail » donnent le même résultat).
 function normaliser(texte) {
   return String(texte || "")
     .toLowerCase()
@@ -284,16 +300,43 @@ function prochainJourOuvert(lieu, jour) {
   return "";
 }
 
-// Construit les résultats : une entrée par lieu, avec ses produits,
-// triée lieux ouverts aujourd'hui d'abord.
+// Distance en mètres entre deux points GPS (formule de Haversine).
+function distanceMetres(lat1, lng1, lat2, lng2) {
+  var rayonTerre = 6371000;
+  var rad = Math.PI / 180;
+  var dLat = (lat2 - lat1) * rad;
+  var dLng = (lng2 - lng1) * rad;
+  var a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return rayonTerre * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+// Distance lisible : « 850 m » ou « 1,2 km ».
+function formaterDistance(metres) {
+  if (metres < 1000) {
+    return Math.round(metres / 10) * 10 + " m";
+  }
+  return (metres / 1000).toFixed(1).replace(".", ",") + " km";
+}
+
+// Construit les résultats : une entrée par lieu, avec ses produits et sa distance.
+// Tri : lieux ouverts aujourd'hui d'abord ; si le GPS est activé (position),
+// les plus proches d'abord dans chaque groupe.
 // categoriesTrouvees : catégories entières à montrer ; produitsTrouves : produits précis.
-function construireResultats(categoriesTrouvees, produitsTrouves, jour) {
-  var parLieu = {}; // id du lieu -> { lieu, produits: [], ordre }
+function construireResultats(categoriesTrouvees, produitsTrouves, jour, position) {
+  var parLieu = {}; // id du lieu -> { lieu, produits: [], ordre, distance }
   var ordre = 0;
 
   function ajouter(lieuId, produits) {
     if (!parLieu[lieuId]) {
-      parLieu[lieuId] = { lieu: lieuParId(lieuId), produits: [], ordre: ordre++ };
+      var lieu = lieuParId(lieuId);
+      parLieu[lieuId] = {
+        lieu: lieu,
+        produits: [],
+        ordre: ordre++,
+        distance: position ? distanceMetres(position.lat, position.lng, lieu.lat, lieu.lng) : null
+      };
     }
     produits.forEach(function (produit) {
       if (parLieu[lieuId].produits.indexOf(produit) === -1) {
@@ -321,21 +364,36 @@ function construireResultats(categoriesTrouvees, produitsTrouves, jour) {
   var resultats = Object.keys(parLieu).map(function (id) {
     return parLieu[id];
   });
-  // Ouverts d'abord ; à égalité, l'ordre d'arrivée est gardé.
   resultats.sort(function (a, b) {
     var ouvertA = estOuvert(a.lieu, jour) ? 0 : 1;
     var ouvertB = estOuvert(b.lieu, jour) ? 0 : 1;
-    return ouvertA - ouvertB || a.ordre - b.ordre;
+    if (ouvertA !== ouvertB) {
+      return ouvertA - ouvertB;
+    }
+    if (position) {
+      return a.distance - b.distance;
+    }
+    return a.ordre - b.ordre;
   });
+  // Le lieu le plus proche (GPS activé) reçoit le badge « Le plus proche ».
+  if (position && resultats.length > 0) {
+    var plusProche = resultats[0];
+    resultats.forEach(function (resultat) {
+      if (resultat.distance < plusProche.distance) {
+        plusProche = resultat;
+      }
+    });
+    plusProche.plusProche = true;
+  }
   return resultats;
 }
 
 // ===================== AFFICHAGE =====================
 
-// État de la page : ce qui est affiché, et le jour utilisé pour ouvert/fermé.
+// État de la page : ce qui est affiché, le jour utilisé, la position GPS.
 var etat = { mode: null, categorieId: null, requete: "" }; // mode : null, "categorie" ou "recherche"
-var etatPrecedent = null; // pour le bouton « Annuler »
 var simulerDimanche = false; // aperçu : voir la page comme un dimanche
+var positionUtilisateur = null; // { lat, lng } quand le GPS est activé
 
 function jourAffiche() {
   return simulerDimanche ? 0 : new Date().getDay();
@@ -353,26 +411,45 @@ function iconeSvg(nom) {
   return '<svg aria-hidden="true"><use href="#' + nom + '"/></svg>';
 }
 
-// Les cartes des catégories (grille 4x2 sur ordinateur, 2x4 sur téléphone).
+// Si une photo ne charge pas, on la remplace par l'icône prévue.
+function brancherImagesSecours(conteneur) {
+  conteneur.querySelectorAll("img[data-icone]").forEach(function (img) {
+    img.addEventListener("error", function () {
+      var remplacement = document.createElement("span");
+      remplacement.className = img.getAttribute("data-classe-secours") || "souk-produit-icone";
+      remplacement.innerHTML = iconeSvg(img.getAttribute("data-icone"));
+      img.replaceWith(remplacement);
+    });
+  });
+}
+
+// Les cartes des catégories, en photos (grille 4x2, 2x4 sur téléphone).
 function afficherCategories() {
   var grille = document.querySelector("#grille-categories");
   grille.innerHTML = CATEGORIES.map(function (categorie) {
     var active = etat.mode === "categorie" && etat.categorieId === categorie.id;
+    var photo = categorie.image
+      ? '<img src="' + categorie.image + '" alt="' + echapper(categorie.nom) + '" loading="lazy" data-icone="' + categorie.icone + '" data-classe-secours="souk-categorie-photo-icone">'
+      : '<span class="souk-categorie-photo-icone">' + iconeSvg(categorie.icone) + "</span>";
     return (
       '<button type="button" class="souk-categorie' + (active ? " souk-categorie-active" : "") + '"' +
       ' data-categorie="' + categorie.id + '" aria-pressed="' + active + '">' +
-      '<span class="souk-categorie-icone">' + iconeSvg(categorie.icone) + "</span>" +
+      '<span class="souk-categorie-photo">' + photo + "</span>" +
+      '<span class="souk-categorie-texte">' +
       '<span class="souk-categorie-nom">' + echapper(categorie.nom) + "</span>" +
       '<span class="souk-categorie-sous">' + echapper(categorie.sous) + "</span>" +
-      "</button>"
+      "</span></button>"
     );
   }).join("");
+  brancherImagesSecours(grille);
 }
 
-// Une ligne produit dans un lieu : photo (paresseuse) ou icône, nom, prix.
+// Une ligne produit dans un lieu : sa photo (ou celle de sa catégorie), nom, prix.
 function ligneProduit(produit) {
-  var visuel = produit.image
-    ? '<img src="' + produit.image + '" alt="' + echapper(produit.nom) + '" loading="lazy" data-icone="' + produit.icone + '">'
+  var categorie = categorieParId(produit.categorie);
+  var image = produit.image || (categorie ? categorie.image : null);
+  var visuel = image
+    ? '<img src="' + image + '" alt="' + echapper(produit.nom) + '" loading="lazy" data-icone="' + produit.icone + '" data-classe-secours="souk-produit-icone">'
     : '<span class="souk-produit-icone">' + iconeSvg(produit.icone) + "</span>";
   var prix = produit.prixFixe
     ? '<span class="souk-prix-fixe">' + echapper(produit.prixFixe) + " (Prix fixe)</span>"
@@ -380,27 +457,32 @@ function ligneProduit(produit) {
   return '<li class="souk-produit">' + visuel + '<span class="souk-produit-nom">' + echapper(produit.nom) + "</span>" + prix + "</li>";
 }
 
-// La carte d'un lieu : photo, nom, badge ouvert/fermé, note, produits, bouton Maps.
-// Au-delà de 4 produits, le reste se déplie avec « Voir tout ».
+// La carte d'un lieu : photo, nom, badges ouvert/fermé et proximité, note,
+// produits, bouton Maps. Au-delà de 4 produits, le reste se déplie.
 function carteLieu(resultat, jour) {
   var lieu = resultat.lieu;
   var ouvert = estOuvert(lieu, jour);
-  var badge = ouvert
+  var badges = ouvert
     ? '<span class="souk-badge-ouvert">● Ouvert aujourd\'hui</span>'
     : '<span class="souk-badge-ferme">● Fermé — Ouvre ' + prochainJourOuvert(lieu, jour) + "</span>";
+  if (resultat.plusProche) {
+    badges += '<span class="souk-badge-proche">Le plus proche</span>';
+  }
   var visuel = lieu.image
-    ? '<img src="' + lieu.image + '" alt="' + echapper(lieu.nom) + '" loading="lazy" data-icone="' + lieu.icone + '">'
+    ? '<img src="' + lieu.image + '" alt="' + echapper(lieu.nom) + '" loading="lazy" data-icone="' + lieu.icone + '" data-classe-secours="souk-lieu-visuel-icone">'
     : '<span class="souk-lieu-visuel-icone">' + iconeSvg(lieu.icone) + "</span>";
+  var distance = resultat.distance !== null && resultat.distance !== undefined
+    ? ' · <span class="souk-lieu-distance">à ' + formaterDistance(resultat.distance) + "</span>"
+    : "";
   var premiers = resultat.produits.slice(0, 4);
   var suite = resultat.produits.slice(4);
   var html =
     '<article class="souk-lieu' + (ouvert ? "" : " souk-lieu-ferme") + '">' +
     '<div class="souk-lieu-visuel">' + visuel + "</div>" +
     '<div class="souk-lieu-corps">' +
-    '<div class="souk-lieu-entete"><h3 class="souk-lieu-nom">' + echapper(lieu.nom) +
-    (lieu.sousTitre ? ' <span dir="auto">' + echapper(lieu.sousTitre) + "</span>" : "") +
-    "</h3>" + badge + "</div>" +
-    '<p class="souk-lieu-adresse">' + iconeSvg("i-pin") + echapper(lieu.adresse) + "</p>" +
+    '<div class="souk-lieu-entete"><h3 class="souk-lieu-nom">' + echapper(lieu.nom) + "</h3>" +
+    '<span class="souk-lieu-badges">' + badges + "</span></div>" +
+    '<p class="souk-lieu-adresse">' + iconeSvg("i-pin") + echapper(lieu.adresse) + distance + "</p>" +
     '<p class="souk-lieu-horaires">' + iconeSvg("i-horloge") + echapper(lieu.horaires) + "</p>" +
     '<p class="souk-lieu-note">' + echapper(lieu.note) + "</p>" +
     '<ul class="souk-produits">' + premiers.map(ligneProduit).join("") + "</ul>";
@@ -415,18 +497,6 @@ function carteLieu(resultat, jour) {
     '" target="_blank" rel="noopener">Itinéraire Google Maps</a></div>' +
     "</div></article>";
   return html;
-}
-
-// Si une photo ne charge pas, on la remplace par l'icône du lieu/produit.
-function brancherImagesSecours(conteneur) {
-  conteneur.querySelectorAll("img[data-icone]").forEach(function (img) {
-    img.addEventListener("error", function () {
-      var remplacement = document.createElement("span");
-      remplacement.className = img.closest(".souk-lieu-visuel") ? "souk-lieu-visuel-icone" : "souk-produit-icone";
-      remplacement.innerHTML = iconeSvg(img.getAttribute("data-icone"));
-      img.replaceWith(remplacement);
-    });
-  });
 }
 
 // Affiche les résultats selon l'état (catégorie choisie ou recherche).
@@ -467,20 +537,20 @@ function afficherResultats() {
     ' <button type="button" id="retirer-filtre" aria-label="Retirer le filtre">×</button>';
   document.querySelector("#retirer-filtre").addEventListener("click", reinitialiser);
 
-  // Alerte spéciale : les animaux vivants, dimanche uniquement.
+  // Avis spécial : les animaux vivants sont vendus le dimanche à Souk El Had.
   var alerte = document.querySelector("#alerte-resultats");
   var concerneAnimaux =
     (etat.mode === "categorie" && etat.categorieId === "animaux") ||
     categoriesTrouvees.some(function (c) { return c.id === "animaux"; }) ||
     produitsTrouves.some(function (p) { return p.categorie === "animaux"; });
   if (concerneAnimaux && jour !== 0) {
-    alerte.textContent = "Disponible uniquement le dimanche à Souk El Had.";
+    alerte.textContent = "Les animaux vivants sont vendus le dimanche à Souk El Had.";
     alerte.hidden = false;
   } else {
     alerte.hidden = true;
   }
 
-  var resultats = construireResultats(categoriesTrouvees, produitsTrouves, jour);
+  var resultats = construireResultats(categoriesTrouvees, produitsTrouves, jour, positionUtilisateur);
   var liste = document.querySelector("#liste-lieux");
   liste.innerHTML = resultats.map(function (resultat) {
     return carteLieu(resultat, jour);
@@ -500,27 +570,10 @@ function defilerVersResultats() {
   });
 }
 
-// Pilule « Annuler » : visible quelques secondes après un retrait de filtre.
-var minuteurAnnuler = null;
-function montrerAnnuler() {
-  var pilule = document.querySelector("#pilule-annuler");
-  pilule.hidden = false;
-  clearTimeout(minuteurAnnuler);
-  minuteurAnnuler = setTimeout(function () {
-    pilule.hidden = true;
-    etatPrecedent = null;
-  }, 4500);
-}
-function cacherAnnuler() {
-  clearTimeout(minuteurAnnuler);
-  document.querySelector("#pilule-annuler").hidden = true;
-}
-
 // Choisir une catégorie.
 function choisirCategorie(id) {
   etat = { mode: "categorie", categorieId: id, requete: "" };
   document.querySelector("#recherche").value = "";
-  cacherAnnuler();
   afficherResultats();
   defilerVersResultats();
 }
@@ -533,22 +586,17 @@ function lancerRecherche(requete, defiler) {
     return;
   }
   etat = { mode: "recherche", categorieId: null, requete: q };
-  cacherAnnuler();
   afficherResultats();
   if (defiler) {
     defilerVersResultats();
   }
 }
 
-// Retour aux catégories (avec possibilité d'annuler).
+// Retour aux catégories (bouton « ← Toutes les catégories » ou × de la pilule).
 function reinitialiser() {
-  if (etat.mode) {
-    etatPrecedent = etat;
-    etat = { mode: null, categorieId: null, requete: "" };
-    document.querySelector("#recherche").value = "";
-    afficherResultats();
-    montrerAnnuler();
-  }
+  etat = { mode: null, categorieId: null, requete: "" };
+  document.querySelector("#recherche").value = "";
+  afficherResultats();
 }
 
 // ===================== ÉVÉNEMENTS =====================
@@ -596,20 +644,8 @@ document.querySelectorAll(".souk-populaire").forEach(function (pilule) {
   });
 });
 
-// Retour aux catégories + bouton Annuler.
+// Retour aux catégories.
 document.querySelector("#retour-categories").addEventListener("click", reinitialiser);
-document.querySelector("#bouton-annuler").addEventListener("click", function () {
-  if (etatPrecedent) {
-    etat = etatPrecedent;
-    etatPrecedent = null;
-    if (etat.mode === "recherche") {
-      champRecherche.value = etat.requete;
-    }
-    cacherAnnuler();
-    afficherResultats();
-    defilerVersResultats();
-  }
-});
 
 // Aperçu du dimanche : voir la page comme un dimanche (souk ouvert, poisson fermé).
 document.querySelector("#bascule-jour").addEventListener("click", function () {
@@ -617,6 +653,45 @@ document.querySelector("#bascule-jour").addEventListener("click", function () {
   this.setAttribute("aria-pressed", simulerDimanche);
   this.textContent = simulerDimanche ? "Revenir à aujourd'hui" : "Simuler dimanche";
   afficherResultats();
+});
+
+// GPS « Près de moi » : demande la position, puis trie par distance
+// (lieux ouverts d'abord) et marque le plus proche. Un second clic désactive.
+document.querySelector("#bouton-gps").addEventListener("click", function () {
+  var bouton = this;
+  var statut = document.querySelector("#gps-statut");
+  if (positionUtilisateur) {
+    positionUtilisateur = null;
+    bouton.setAttribute("aria-pressed", "false");
+    bouton.textContent = "Près de moi";
+    statut.hidden = true;
+    afficherResultats();
+    return;
+  }
+  if (!navigator.geolocation) {
+    statut.textContent = "La géolocalisation n'est pas disponible sur cet appareil.";
+    statut.hidden = false;
+    return;
+  }
+  bouton.textContent = "Localisation…";
+  navigator.geolocation.getCurrentPosition(
+    function (position) {
+      positionUtilisateur = { lat: position.coords.latitude, lng: position.coords.longitude };
+      bouton.setAttribute("aria-pressed", "true");
+      bouton.textContent = "Position activée";
+      statut.hidden = true;
+      afficherResultats();
+      if (etat.mode) {
+        defilerVersResultats();
+      }
+    },
+    function () {
+      bouton.textContent = "Près de moi";
+      statut.textContent = "Position non disponible — les lieux restent triés par ouverture.";
+      statut.hidden = false;
+    },
+    { timeout: 8000 }
+  );
 });
 
 // Boutons « Voir tout » dans les cartes des lieux (délégation).

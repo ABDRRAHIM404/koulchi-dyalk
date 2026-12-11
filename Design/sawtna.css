@@ -1,0 +1,601 @@
+
+/* =========================================
+   CSS ORIGINAL DE KOLCHI DYALK
+   Les chemins sont calculés depuis Design/
+========================================= */
+
+@import url("../css/components/header.css");
+@import url("../css/components/navbar.css");
+@import url("../css/components/footer.css");
+
+
+/* =========================================
+   MAIN SAWTNA
+========================================= */
+
+.sawtna-main {
+    --sample-brown: #382016;
+    --sample-green: #536d3e;
+    --sample-orange: #e98a16;
+    --sample-cream: #fff8e9;
+    --sample-border: #ead8b9;
+
+    background: #F8E8C9;
+    color: var(--sample-brown);
+    overflow: hidden;
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.sawtna-hero {
+    position: relative;
+    padding: 25px 2% 20px;
+
+    background:
+        linear-gradient(
+            rgba(255, 248, 233, 0.16),
+            rgba(255, 248, 233, 0.16)
+        ),
+        url("../assets/images/sawtna-ville.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-title {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    margin: 0 auto 22px;
+}
+
+.hero-title h1 {
+    margin: 0 0 8px;
+    color:#382016;
+    font-family: Georgia, serif;
+    font-size: clamp(42px, 6vw, 68px);
+    font-weight: 900;
+    line-height: 1.15;
+}
+
+.hero-title h1 span {
+    font-size: 0.92em;
+}
+
+.hero-title h2 {
+    display: table;
+    max-width: 90%;
+    margin: 0 auto 9px;
+    padding: 5px 24px;
+    border-radius: 40px;
+    background: rgba(226, 235, 203, 0.9);
+    color: #3e512b;
+    font-family: Georgia, serif;
+    font-size: clamp(15px, 2vw, 22px);
+    font-weight: 800;
+}
+
+.hero-title > p {
+    margin: 0;
+    color: var(--sample-brown);
+    font-family: Georgia, serif;
+    font-size: clamp(14px, 1.7vw, 19px);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.hero-decoration {
+    position: absolute;
+    top: 30px;
+    left: 5%;
+    z-index: 1;
+    transform: rotate(-8deg);
+}
+
+.hero-decoration p {
+    margin: 0;
+    color: var(--sample-brown);
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+
+/* =========================================
+   LES DEUX CARTES PRINCIPALES
+========================================= */
+
+.hero-cards {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    max-width: 1250px;
+    margin: 18px auto 0;
+}
+
+.hero-card {
+    min-height: 180px;
+    position: relative;
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr) 37%;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px;
+    overflow: hidden;
+    border: 2px solid var(--sample-border);
+    border-radius: 27px;
+    background: rgba(255, 248, 235, 0.96);
+    box-shadow: 0 6px 14px rgba(79, 54, 28, 0.13);
+}
+
+.hero-card-icon {
+    width: 76px;
+    height: 76px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #482711;
+    color: #fff8e9;
+    font-size: 45px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.hero-card-text {
+    min-width: 0;
+}
+
+.hero-card-text h3 {
+    margin: 0 0 6px;
+    color: var(--sample-brown);
+    font-family: Georgia, serif;
+    font-size: clamp(16px, 1.7vw, 23px);
+    font-weight: 900;
+    line-height: 1.2;
+}
+
+.hero-card-text p {
+    margin: 0 0 14px;
+    color: #39281d;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+.hero-card-button {
+    min-height: 39px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 18px;
+    border: 1px solid #b96b10;
+    border-radius: 50px;
+    background: var(--sample-orange);
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 3px 5px rgba(110, 66, 19, 0.18);
+    transition: background 0.2s ease;
+}
+
+.hero-card-button:hover {
+    background: #c96d08;
+}
+
+.hero-card-button span {
+    font-size: 18px;
+}
+
+.hero-card-image {
+    align-self: stretch;
+    min-width: 0;
+    min-height: 145px;
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+.hero-card-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 145px;
+    object-fit: cover;
+}
+
+
+/* =========================================
+   TITRE DES PRIORITÉS
+========================================= */
+
+.community-section {
+    padding: 8px 2% 20px;
+}
+
+.community-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 1250px;
+    margin: 0 auto 12px;
+}
+
+.community-title-left {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    flex: 0 0 auto;
+}
+
+.community-icon {
+    font-size: 32px;
+}
+
+.community-title h2 {
+    margin: 0;
+    color: var(--sample-brown);
+    font-family: Georgia, serif;
+    font-size: clamp(19px, 2.2vw, 27px);
+    font-weight: 900;
+}
+
+.community-line {
+    height: 1px;
+    flex: 1;
+    background: #8d745d;
+}
+
+.see-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #9a672a;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.see-all span {
+    font-size: 20px;
+}
+
+
+/* =========================================
+   PANNEAUX DES PRIORITÉS
+========================================= */
+
+.priorities-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+.priority-panel {
+    min-width: 0;
+    padding: 12px 15px;
+    border: 1px solid #eee2d0;
+    border-radius: 21px;
+    background: rgba(255, 253, 246, 0.9);
+    box-shadow: 0 5px 13px rgba(79, 54, 28, 0.07);
+}
+
+.priority-heading {
+    width: fit-content;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 10px;
+    padding: 4px 12px;
+    border-radius: 30px;
+    background: #e7ecd9;
+}
+
+.priority-heading > span {
+    font-size: 20px;
+}
+
+.priority-heading h3 {
+    margin: 0;
+    color: #3d432d;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: 900;
+}
+
+.priority-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 100px;
+    align-items: center;
+    gap: 10px;
+}
+
+.ranking-list {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+}
+
+.ranking-item {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: 25px minmax(90px, 1.3fr) minmax(55px, 1fr) 30px 17px;
+    align-items: center;
+    gap: 7px;
+}
+
+.rank-number {
+    width: 23px;
+    height: 23px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--sample-orange);
+    color: white;
+    font-size: 12px;
+    font-weight: 900;
+    box-shadow: 0 2px 3px rgba(100, 55, 10, 0.18);
+}
+
+.rank-name {
+    overflow: hidden;
+    color: #261d16;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.rank-progress {
+    height: 12px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #dce3cb;
+}
+
+.rank-progress span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--sample-green);
+}
+
+.rank-votes {
+    color: var(--sample-brown);
+    font-size: 13px;
+    text-align: right;
+}
+
+.rank-like {
+    font-size: 13px;
+}
+
+.priority-image {
+    height: 112px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.priority-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* =========================================
+   BANDEAU FINAL DU MAIN
+========================================= */
+
+.sawtna-values {
+    max-width: 1250px;
+    min-height: 90px;
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr 1px 1fr 1px 1.3fr;
+    align-items: center;
+    gap: 15px;
+    margin: 0 auto 20px;
+    padding: 15px 22px;
+    border: 1px solid #eee1cf;
+    border-radius: 24px;
+    background: rgba(255, 250, 240, 0.96);
+    box-shadow: 0 5px 15px rgba(79, 54, 28, 0.08);
+}
+
+.value-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.value-icon {
+    flex: 0 0 auto;
+    font-size: 32px;
+}
+
+.value-item h3 {
+    margin: 0 0 3px;
+    color: var(--sample-brown);
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.value-item p {
+    margin: 0;
+    color: #39281d;
+    font-family: Georgia, serif;
+    font-size: 12px;
+}
+
+.value-separator {
+    height: 44px;
+    background: #b9a58e;
+}
+
+.value-signature {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-style: italic;
+}
+
+.value-signature p {
+    margin: 0 0 3px;
+    font-size: 18px;
+}
+
+.value-signature strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 950px) {
+
+    .hero-decoration {
+        display: none;
+    }
+
+    .hero-cards {
+        gap: 12px;
+    }
+
+    .hero-card {
+        grid-template-columns: 60px minmax(0, 1fr);
+    }
+
+    .hero-card-icon {
+        width: 58px;
+        height: 58px;
+        font-size: 34px;
+    }
+
+    .hero-card-image {
+        display: none;
+    }
+
+    .sawtna-values {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .value-separator {
+        display: none;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .sawtna-hero {
+        padding: 35px 15px 20px;
+    }
+
+    .hero-title h1 {
+        font-size: 40px;
+    }
+
+    .hero-title h2 {
+        max-width: 100%;
+        padding: 7px 12px;
+    }
+
+    .hero-title > p br {
+        display: none;
+    }
+
+    .hero-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-card {
+        min-height: 155px;
+        grid-template-columns: 60px minmax(0, 1fr) 30%;
+    }
+
+    .hero-card-image {
+        display: block;
+    }
+
+    .hero-card-image img {
+        min-height: 125px;
+    }
+
+    .hero-card-text h3 {
+        font-size: 16px;
+    }
+
+    .hero-card-text p {
+        font-size: 12px;
+    }
+
+    .hero-card-button {
+        min-height: 34px;
+        padding: 0 10px;
+        font-size: 11px;
+    }
+
+    .community-title {
+        flex-wrap: wrap;
+    }
+
+    .community-line {
+        display: none;
+    }
+
+    .priorities-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .priority-content {
+        grid-template-columns: minmax(0, 1fr) 75px;
+    }
+
+    .ranking-item {
+        grid-template-columns: 23px minmax(75px, 1fr) 55px 25px 15px;
+        gap: 5px;
+    }
+
+    .rank-name {
+        font-size: 11px;
+    }
+
+    .rank-votes {
+        font-size: 11px;
+    }
+
+    .priority-image {
+        height: 95px;
+    }
+
+    .sawtna-values {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-inline: 15px;
+    }
+
+    .value-item {
+        justify-content: flex-start;
+    }
+
+    .value-signature {
+        padding-top: 10px;
+        border-top: 1px solid #d8c9b4;
+    }
+}

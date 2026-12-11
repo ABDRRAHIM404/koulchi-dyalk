@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kolchi Dyalk — Opportunités et événements</title>
+
+  <link rel="stylesheet" href="oper/oppo.css">
+  <link rel="stylesheet" href="../css/components/header.css">
+  <link rel="stylesheet" href="../css/components/navbar.css">
+  <link rel="stylesheet" href="../css/components/footer.css">
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<div id="site-header" data-file="../components/header.html"></div>
+
+<!-- ================= MAIN ================= -->
+
+<main class="op-main" id="accueil">
+
+  <!-- HERO -->
+  <section class="op-hero">
+    <div class="op-container op-hero-grid">
+
+      <div class="op-hero-content">
+        <span class="op-eyebrow">BELFAA • SOUSS-MASSA</span>
+        <h1>Les opportunités<br><span>commencent ici.</span></h1>
+
+        <p>
+          Emplois, stages, formations et événements :
+          découvrez les occasions d'apprendre, de participer
+          et de construire votre avenir près de chez vous.
+        </p>
+
+        <div class="op-actions">
+          <a href="#op-annonces" class="op-btn op-btn-orange">
+            Découvrir les opportunités →
+          </a>
+          <a href="#op-proposer" class="op-btn op-btn-outline">
+            Proposer une annonce
+          </a>
+        </div>
+      </div>
+
+      <div class="op-hero-card">
+        <div class="op-hero-icon">🌱</div>
+        <span class="op-card-label">VOTRE RÉGION, VOTRE AVENIR</span>
+        <h2>Faites grandir vos projets à Belfaa.</h2>
+        <p>
+          Un espace pour connecter les talents,
+          les initiatives et les acteurs locaux.
+        </p>
+        <div class="op-tags">
+          <span>Emploi</span>
+          <span>Formation</span>
+          <span>Stage</span>
+          <span>Événements</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- CATEGORIES -->
+  <section class="op-section" id="op-categories">
+    <div class="op-container">
+
+      <div class="op-section-heading">
+        <span class="op-eyebrow">EXPLOREZ LES POSSIBILITÉS</span>
+        <h2>Qu'est-ce qui vous intéresse ?</h2>
+        <p>Choisissez une catégorie pour découvrir les annonces disponibles.</p>
+      </div>
+
+      <div class="op-categories">
+
+        <a href="emploi.html" class="op-category">
+          <span>💼</span>
+          <h3>Emploi</h3>
+          <p>Offres et recrutements</p>
+        </a>
+
+        <a href="stage.html" class="op-category">
+          <span>🎓</span>
+          <h3>Stages</h3>
+          <p>Premières expériences</p>
+        </a>
+
+        <a href="formation.html" class="op-category">
+          <span>📚</span>
+          <h3>Formations</h3>
+          <p>Apprendre et progresser</p>
+        </a>
+
+        <a href="evenement.html" class="op-category">
+          <span>🎉</span>
+          <h3>Événements</h3>
+          <p>Rencontres et activités</p>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ANNONCES -->
+  <section class="op-section op-annonces-section" id="op-annonces">
+    <div class="op-container">
+
+      <div class="op-section-heading">
+        <span class="op-eyebrow">LES ANNONCES LOCALES</span>
+        <h2>Les opportunités à découvrir</h2>
+        <p>Retrouvez les offres et les événements de Belfaa et ses environs.</p>
+      </div>
+
+      <div class="op-search">
+        <span>🔍</span>
+        <input type="search" id="op-search"
+          placeholder="Rechercher une opportunité...">
+      </div>
+
+      <div class="op-filters">
+        <button class="op-filter active" data-filter="all">Tout</button>
+        <button class="op-filter" data-filter="emploi">Emploi</button>
+        <button class="op-filter" data-filter="stage">Stage</button>
+        <button class="op-filter" data-filter="formation">Formation</button>
+        <button class="op-filter" data-filter="evenement">Événement</button>
+      </div>
+
+      <div class="op-listings" id="op-listings">
+
+        <article class="op-listing" data-type="emploi">
+          <span class="op-badge emploi">Emploi</span>
+          <span class="op-date">Date à confirmer</span>
+          <h3>Assistant(e) administratif(ve)</h3>
+          <p class="op-organization">Entreprise locale</p>
+          <p>Une structure de la région recherche une personne organisée pour accompagner ses activités administratives.</p>
+          <div class="op-card-info">
+            <span>📍 Belfaa</span>
+            <span>💼 Recrutement</span>
+          </div>
+        </article>
+
+        <article class="op-listing" data-type="stage">
+          <span class="op-badge stage">Stage</span>
+          <span class="op-date">Date à confirmer</span>
+          <h3>Stage en développement web</h3>
+          <p class="op-organization">Initiative numérique locale</p>
+          <p>Développez vos compétences en HTML, CSS et JavaScript dans un environnement pratique.</p>
+          <div class="op-card-info">
+            <span>📍 Souss-Massa</span>
+            <span>🎓 Stage</span>
+          </div>
+        </article>
+
+        <article class="op-listing" data-type="formation">
+          <span class="op-badge formation">Formation</span>
+          <span class="op-date">Date à confirmer</span>
+          <h3>Atelier : créer son CV</h3>
+          <p class="op-organization">Espace d'accompagnement</p>
+          <p>Apprenez à préparer un CV professionnel et à mieux organiser votre recherche d'emploi.</p>
+          <div class="op-card-info">
+            <span>📍 Chtouka Aït Baha</span>
+            <span>📚 Atelier</span>
+          </div>
+        </article>
+
+        <article class="op-listing" data-type="evenement">
+          <span class="op-badge evenement">Événement</span>
+          <span class="op-date">Date à confirmer</span>
+          <h3>Rencontre des initiatives locales</h3>
+          <p class="op-organization">Acteurs associatifs</p>
+          <p>Une rencontre autour des projets citoyens, de l'entrepreneuriat et du développement local.</p>
+          <div class="op-card-info">
+            <span>📍 Belfaa</span>
+            <span>🎉 Rencontre</span>
+          </div>
+        </article>
+
+        <article class="op-listing" data-type="emploi">
+          <span class="op-badge emploi">Emploi</span>
+          <span class="op-date">Date à confirmer</span>
+          <h3>Conseiller(ère) de vente</h3>
+          <p class="op-organization">Commerce de proximité</p>
+          <p>Participez à l'accueil des clients et au développement d'une activité commerciale locale.</p>
+          <div class="op-card-info">
+            <span>📍 Région de Belfaa</span>
+            <span>💼 Recrutement</span>
+          </div>
+        </article>
+
+        <article class="op-listing" data-type="formation">
+          <span class="op-badge formation">Formation</span>
+          <span class="op-date">Date à confirmer</span>
+          <h3>Initiation aux outils numériques</h3>
+          <p class="op-organization">Programme de formation</p>
+          <p>Découvrez les outils numériques essentiels pour vos études et votre vie professionnelle.</p>
+          <div class="op-card-info">
+            <span>📍 Souss-Massa</span>
+            <span>📚 Formation</span>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="op-no-result" id="op-no-result" hidden>
+        Aucune annonce trouvée. Essayez une autre recherche.
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- PROPOSER UNE ANNONCE -->
+  <section class="op-section" id="op-proposer">
+    <div class="op-container">
+
+      <div class="op-publish">
+        <div>
+          <span class="op-eyebrow">PARTAGEZ AVEC LA COMMUNAUTÉ</span>
+          <h2>Vous avez une opportunité à partager ?</h2>
+          <p>
+            Entreprises, associations et organismes :
+            faites connaître vos offres et vos événements aux habitants.
+          </p>
+        </div>
+
+        <a href="mailto:contact@kolchidyalk.ma"
+           class="op-btn op-btn-orange">
+          Proposer une annonce →
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 8h4V4h-4a5 5 0 0 0-5 5v3H6v4h3v5h4v-5h4l1-4h-5V9a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M21 8a3 3 0 0 0-2-2c-1.7-.5-7-.5-7-.5s-5.3 0-7 .5a3 3 0 0 0-2 2A31 31 0 0 0 2.5 12 31 31 0 0 0 3 16a3 3 0 0 0 2 2c1.7.5 7 .5 7 .5s5.3 0 7-.5a3 3 0 0 0 2-2 31 31 0 0 0 .5-4 31 31 0 0 0-.5-4z"/><path d="m10 9 5 3-5 3z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+</svg>
+
+<footer class="site-footer" id="connexion">
+
+  <div class="footer-main">
+    <div class="container footer-grid">
+
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="#accueil">
+          <img src="../assets/logo/logo-200.webp" alt="">
+          <span class="brand-name">Kolchi Dyalk <span lang="ar" dir="rtl">كلشي ديالك</span></span>
+        </a>
+        <p class="footer-slogan">Belfaa, notre fierté.<br><em>Notre avenir ensemble.</em></p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Liens utiles</h3>
+        <a href="#accueil">À propos</a>
+        <a href="#op-categories">Nos services</a>
+        <a href="mailto:contact@kolchidyalk.ma">Contact</a>
+        <a href="confidentialite.html">Confidentialité</a>
+      </div>
+
+      <div class="footer-column social-column">
+        <h3>Suivez-nous</h3>
+        <div class="social-links">
+          <a href="#facebook" aria-label="Facebook"><svg><use href="#i-facebook"/></svg></a>
+          <a href="#youtube" aria-label="YouTube"><svg><use href="#i-youtube"/></svg></a>
+          <a href="#instagram" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a>
+          <a class="x-social" href="#x" aria-label="X">𝕏</a>
+        </div>
+      </div>
+
+      <div class="footer-column newsletter">
+        <h3>Restez informé</h3>
+        <p>Recevez les actualités de votre région.</p>
+
+        <form class="newsletter-form" action="#" method="get">
+          <label class="sr-only" for="newsletter-email">Votre adresse e-mail</label>
+          <input id="newsletter-email" type="email" placeholder="Votre email" autocomplete="email">
+          <button type="submit" aria-label="S’inscrire"><svg><use href="#i-arrow"/></svg></button>
+        </form>
+
+        <small>Formulaire de démonstration — inscription non activée.</small>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <p>© 2026 Kolchi Dyalk. Tous droits réservés.</p>
+
+      <div class="footer-languages">
+        <a href="#fr">Français</a>
+        <span>|</span>
+        <a href="#ar" lang="ar">العربية</a>
+        <span>|</span>
+        <a href="#shi">ⵜⴰⵛⵍⵃⵉⵜ</a>
+        <span>|</span>
+        <a href="#en">English</a>
+      </div>
+
+      <a class="back-top" href="#accueil" aria-label="Retour en haut">↑</a>
+    </div>
+  </div>
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="../js/components.js"></script>
+<script src="../js/script.js"></script>
+
+</body>
+</html>

@@ -1869,3 +1869,192 @@ svg {
     transition: none;
   }
 }
+
+/* ============================================================
+   Redesign accueil (2026-12-11) : motion et finitions
+   Standards : entrée hero orchestrée, révélations au scroll,
+   micro-interactions au survol, focus visible, mouvement réduit.
+   On anime uniquement transform et opacity.
+   ============================================================ */
+
+/* --- Base tactile et focus (tout le site) --- */
+a, button, input, select, textarea, summary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(242, 133, 0, 0.18);
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+h1, h2, h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+/* --- Entrée du hero : une séquence orchestrée au chargement --- */
+@keyframes hero-entree {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes hero-art-entree {
+  from { opacity: 0; transform: translateY(20px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.hero-copy > * {
+  animation: hero-entree 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-copy > *:nth-child(1) { animation-delay: 80ms; }
+.hero-copy > *:nth-child(2) { animation-delay: 180ms; }
+.hero-copy > *:nth-child(3) { animation-delay: 300ms; }
+.hero-copy > *:nth-child(4) { animation-delay: 420ms; }
+.hero-copy > *:nth-child(5) { animation-delay: 540ms; }
+.hero-copy > *:nth-child(6) { animation-delay: 660ms; }
+.hero-art {
+  animation: hero-art-entree 1000ms cubic-bezier(0.22, 1, 0.36, 1) 350ms both;
+}
+
+/* Étiquettes flottantes du hero : flottement doux et lent */
+@keyframes flottement {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.floating-label {
+  animation: flottement 5s ease-in-out infinite;
+}
+.label-region {
+  animation-delay: 2.5s;
+}
+
+/* Soleil et orbites : respiration très lente */
+@keyframes respiration {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+.art-sun {
+  animation: respiration 7s ease-in-out infinite;
+}
+
+/* --- Révélation au scroll (classe posée par js/main.js) --- */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delai, 0ms);
+  will-change: opacity, transform;
+}
+.reveal.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Cartes : soulèvement au survol, pression au clic --- */
+.service-card,
+.team-card,
+.value-card {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.service-card:hover,
+.team-card:hover,
+.value-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 44px rgba(90, 62, 43, 0.16);
+}
+.service-card:active {
+  transform: translateY(-1px) scale(0.99);
+}
+/* Le diagramme dans la carte réagit légèrement */
+.service-visual {
+  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.service-card:hover .service-visual {
+  transform: scale(1.025);
+}
+/* Lien "Découvrir" : la flèche avance */
+.card-link svg,
+.button-arrow {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.service-card:hover .card-link svg,
+.button:hover .button-arrow {
+  transform: translateX(4px);
+}
+
+/* --- Photo mission : zoom doux dans son cadre --- */
+.mission-photo {
+  overflow: hidden;
+}
+.mission-photo img {
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mission-photo:hover img {
+  transform: scale(1.03);
+}
+
+/* --- Boutons : pas au survol, pression au clic --- */
+.button {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease, box-shadow 200ms ease;
+}
+.button:hover {
+  transform: translateY(-2px);
+}
+.button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* --- Navigation : soulignement qui se dessine --- */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* --- Avatar équipe : léger zoom au survol de la carte --- */
+.team-avatar img {
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.team-card:hover .team-avatar img {
+  transform: scale(1.06);
+}
+
+/* --- Mouvement réduit : tout devient statique et visible --- */
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy > *,
+  .hero-art,
+  .floating-label,
+  .art-sun {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .service-card, .team-card, .value-card, .service-visual,
+  .mission-photo img, .button, .nav-link::after,
+  .card-link svg, .button-arrow, .team-avatar img {
+    transition: none;
+  }
+  .service-card:hover, .team-card:hover, .value-card:hover,
+  .button:hover, .mission-photo:hover img,
+  .service-card:hover .service-visual {
+    transform: none;
+  }
+}

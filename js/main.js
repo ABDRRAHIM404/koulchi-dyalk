@@ -146,3 +146,35 @@ teamPhotos.forEach(function (photo) {
     photo.addEventListener("error", function () { photo.remove(); });
   }
 });
+
+// Révélation au scroll : les sections et cartes apparaissent en douceur
+// quand elles entrent dans l'écran (désactivé si mouvement réduit)
+(function revelationAuScroll() {
+  var cibles = document.querySelectorAll(
+    ".section-heading, .service-card, .mission-header, .mission-photo, " +
+    ".value-card, .team-card, .contact-info, .contact-form, .contact-map"
+  );
+  if (!cibles.length) return;
+  var mouvementReduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (mouvementReduit || !("IntersectionObserver" in window)) return;
+
+  // Décalage en cascade dans chaque groupe de cartes
+  [".service-grid", ".mission-values", ".team-grid"].forEach(function (groupe) {
+    var parent = document.querySelector(groupe);
+    if (!parent) return;
+    Array.prototype.forEach.call(parent.children, function (enfant, index) {
+      enfant.style.setProperty("--reveal-delai", (index * 90) + "ms");
+    });
+  });
+
+  cibles.forEach(function (cible) { cible.classList.add("reveal"); });
+  var observateur = new IntersectionObserver(function (entrees) {
+    entrees.forEach(function (entree) {
+      if (entree.isIntersecting) {
+        entree.target.classList.add("reveal-visible");
+        observateur.unobserve(entree.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  cibles.forEach(function (cible) { observateur.observe(cible); });
+})();

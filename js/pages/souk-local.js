@@ -161,7 +161,7 @@ var CATEGORIES = [
     id: "outils-construction",
     nom: "Outils de construction",
     sous: "Ciment, briques, fer, quincaillerie",
-    image: null, // photo à ajouter : en attendant, l'icône s'affiche
+    image: "../assets/images/souk-local/categorie-outils.webp",
     icone: "i-outils",
     lieux: ["souk-el-had", "marche-quotidien"],
     alias: ["outils", "construction", "materiel", "droguerie", "quincaillerie", "ciment", "briques", "peinture", "fer"]

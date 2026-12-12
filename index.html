@@ -4,10 +4,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F8E8C9">
+  <meta name="theme-color" content="#F8EBCF">
   <meta name="description" content="Kolchi Dyalk — votre portail local pour découvrir les produits, services, opportunités et initiatives de Belfaa et de la région Souss-Massa.">
   <title>Kolchi Dyalk — Votre portail local</title>
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="pages/css/styles.css?v=mission-accent">
 </head>
 <body>
   <!-- Reusable inline icon set. No JavaScript or icon library required. -->
@@ -51,35 +51,26 @@
     <div class="container header-inner">
       <a class="brand" href="#accueil" aria-label="Kolchi Dyalk, accueil">
         <img src="assets/logo/logo-200.webp" alt="Emblème Kolchi Dyalk">
-        <span class="brand-name">Kolchi Dyalk <span lang="ar" dir="rtl">كولشي ديالك</span></span>
+        <span class="brand-name">Kolchi Dyalk</span>
       </a>
 
       <nav class="main-nav" aria-label="Navigation principale">
         <a class="nav-link" href="#accueil"><svg><use href="#i-home"/></svg>Accueil</a>
         <a class="nav-link" href="pages/souk-local.html"><svg><use href="#i-basket"/></svg>Souk Local</a>
-        <a class="nav-link" href="#hirfa"><svg><use href="#i-wrench"/></svg>Hirfa</a>
-        <a class="nav-link" href="#opportunites"><svg><use href="#i-calendar"/></svg>Opportunités</a>
-        <a class="nav-link" href="#transport"><svg><use href="#i-bus"/></svg>Transport</a>
-        <a class="nav-link" href="#services"><svg><use href="#i-message"/></svg>Sawtna</a>
+        <a class="nav-link" href="pages/hirfa.html"><svg><use href="#i-wrench"/></svg>Hirfa</a>
+        <a class="nav-link" href="pages/oppo.html"><svg><use href="#i-calendar"/></svg><span class="nav-deux-lignes">Opportunités<small>et événements</small></span></a>
+        <a class="nav-link" href="pages/transport.html"><svg><use href="#i-bus"/></svg>Transport</a>
+        <a class="nav-link" href="pages/sawtna.html"><svg><use href="#i-message"/></svg>Sawtna</a>
       <span class="nav-line" aria-hidden="true"></span>
       </nav>
 
       <div class="header-actions">
-        <a class="button button-small" href="#connexion"><span class="user-dot">●</span> Se connecter</a>
+        <a class="button button-small" href="pages/login.html"><span class="user-dot">●</span> Se connecter</a>
         <details class="more-menu">
           <summary aria-label="Plus de pages et réglages">⋯</summary>
           <div class="more-panel">
-            <p class="more-group-title">Pages</p>
-            <a href="pages/about.html">À propos</a>
-            <a href="pages/contact.html">Contact</a>
-            <a href="pages/publication.html">Publier</a>
             <p class="more-group-title">Compte et réglages</p>
-            <div class="more-languages">
-              <button type="button" data-lang="fr" class="more-lang-active">Français</button>
-              <button type="button" data-lang="ar" lang="ar" dir="rtl">العربية</button>
-              <button type="button" data-lang="shi">ⵜⴰⵛⵍⵃⵉⵜ</button>
-              <button type="button" data-lang="en">English</button>
-            </div>
+            <details class="langue-dropdown"><summary>Langue : <span class="langue-actuelle">Français</span></summary><div class="langue-options"><button type="button" data-lang="fr" class="more-lang-active">Français</button><button type="button" data-lang="ar" lang="ar" dir="rtl">العربية</button><button type="button" data-lang="shi">ⵜⴰⵛⵍⵃⵉⵜ</button><button type="button" data-lang="en">English</button></div></details>
             <a href="user/profile.html">Mon profil</a>
             <a href="user/profile.html#reglages">Paramètres</a>
             <p class="more-group-title">Aide</p>
@@ -92,20 +83,11 @@
       <details class="mobile-menu">
         <summary aria-label="Ouvrir le menu"><span></span><span></span><span></span></summary>
         <nav aria-label="Navigation mobile">
-          <a href="#accueil">Accueil</a><a href="pages/souk-local.html">Souk Local</a><a href="#hirfa">Hirfa</a>
-          <a href="#opportunites">Opportunités</a><a href="#transport">Transport</a><a href="#services">Sawtna</a>
-          <a href="#connexion">Se connecter</a>
-          <p class="more-group-title">Pages</p>
-          <a href="pages/about.html">À propos</a>
-          <a href="pages/contact.html">Contact</a>
-          <a href="pages/publication.html">Publier</a>
+          <a href="#accueil">Accueil</a>
+          
+          <a href="pages/login.html">Se connecter</a>
           <p class="more-group-title">Compte et réglages</p>
-          <div class="more-languages">
-            <button type="button" data-lang="fr" class="more-lang-active">Français</button>
-            <button type="button" data-lang="ar" lang="ar" dir="rtl">العربية</button>
-            <button type="button" data-lang="shi">ⵜⴰⵛⵍⵃⵉⵜ</button>
-            <button type="button" data-lang="en">English</button>
-          </div>
+          <details class="langue-dropdown"><summary>Langue : <span class="langue-actuelle">Français</span></summary><div class="langue-options"><button type="button" data-lang="fr" class="more-lang-active">Français</button><button type="button" data-lang="ar" lang="ar" dir="rtl">العربية</button><button type="button" data-lang="shi">ⵜⴰⵛⵍⵃⵉⵜ</button><button type="button" data-lang="en">English</button></div></details>
           <a href="user/profile.html">Mon profil</a>
           <a href="user/profile.html#reglages">Paramètres</a>
           <p class="more-group-title">Aide</p>
@@ -145,7 +127,7 @@
           <div class="art-hill hill-front"></div>
           <div class="art-palm palm-left"><i></i><b></b></div>
           <div class="art-palm palm-right"><i></i><b></b></div>
-          <div class="hero-logo-wrap"><img src="assets/logo.png" alt=""></div>
+          <div class="hero-logo-wrap"><img src="assets/logo/logo.png" alt=""></div>
           <div class="floating-label label-local"><span>✦</span> Proche de vous</div>
           <div class="floating-label label-region"><svg><use href="#i-pin"/></svg> Fiers de notre région</div>
         </div>
@@ -158,76 +140,41 @@
       <div class="container">
         <div class="section-heading services-heading">
           <div><p class="eyebrow">Tout commence ici</p><h2>Nos services</h2></div>
-          <p class="services-intro">Tout ce qu'il faut pour vivre et travailler à Belfaa, réuni en cinq services.</p>
+          <p class="services-intro">Tout ce qu'il faut pour vivre et travailler à Belfaa, réuni en cinq services. Survolez ou touchez un service pour le découvrir.</p>
         </div>
-        <div class="service-grid">
-          <a class="service-card" id="souk" href="pages/souk-local.html">
-            <span class="service-visual">
-              <span class="diagram-flow">
-                <span class="diagram-step"><span class="diagram-tile"><svg><use href="#i-search"/></svg></span><span class="diagram-label">Rechercher</span></span>
-                <span class="diagram-arrow" aria-hidden="true">→</span>
-                <span class="diagram-step"><span class="diagram-tile"><svg><use href="#i-carrot"/></svg></span><span class="diagram-label">Légumes</span></span>
-                <span class="diagram-arrow" aria-hidden="true">→</span>
-                <span class="diagram-step"><span class="diagram-tile"><svg><use href="#i-pin-line"/></svg></span><span class="diagram-label">Localisation</span></span>
-              </span>
-            </span>
-            <h3>Souk Local</h3>
-            <p>Trouvez facilement vos produits locaux et les lieux où les découvrir.</p>
-            <span class="card-link">Voir les produits <svg><use href="#i-arrow"/></svg></span>
-          </a>
-          <a class="service-card" id="hirfa" href="pages/hirfa/hirfa.html">
-            <span class="service-visual">
-              <span class="diagram-grid">
-                <span class="diagram-tile"><svg><use href="#i-pot"/></svg></span>
-                <span class="diagram-tile"><svg><use href="#i-bowl"/></svg></span>
-                <span class="diagram-tile"><svg><use href="#i-weave"/></svg></span>
-                <span class="diagram-tile"><svg><use href="#i-hammer"/></svg></span>
-              </span>
-            </span>
-            <h3>Hirfa</h3>
-            <p>Découvrez nos artisans, leurs savoir-faire et les services de proximité.</p>
-            <span class="card-link">Voir les artisans <svg><use href="#i-arrow"/></svg></span>
-          </a>
-          <a class="service-card" id="opportunites" href="pages/opportunites.html">
-            <span class="service-visual">
-              <span class="diagram-offers">
-                <span class="diagram-offer"><span class="diagram-tag">Emploi</span><span class="diagram-offer-text">Offre saisonnière à la coopérative agricole</span></span>
-                <span class="diagram-offer"><span class="diagram-tag">Stage</span><span class="diagram-offer-text">Stage encadrement jeunes au centre communautaire</span></span>
-                <span class="diagram-offer"><span class="diagram-tag">Formation</span><span class="diagram-offer-text">Atelier artisanat et marketing digital</span></span>
-              </span>
-            </span>
-            <h3>Opportunités &amp; événements</h3>
-            <p>Emplois, formations, stages, ateliers et rendez-vous locaux.</p>
-            <span class="card-link">Voir les offres <svg><use href="#i-arrow"/></svg></span>
-          </a>
-          <a class="service-card" id="transport" href="pages/transport.html">
-            <span class="service-visual">
-              <span class="diagram-route">
-                <span class="diagram-route-line" aria-hidden="true"></span>
-                <span class="diagram-stop"><span class="diagram-marker"><span class="diagram-bus"><svg><use href="#i-bus-line"/></svg></span></span><span class="diagram-label">Belfaa</span></span>
-                <span class="diagram-stop"><span class="diagram-marker"><span class="diagram-dot" aria-hidden="true"></span></span><span class="diagram-label">Sidi Bibi</span></span>
-                <span class="diagram-stop"><span class="diagram-marker"><span class="diagram-dot" aria-hidden="true"></span></span><span class="diagram-label">Inezgane</span></span>
-                <span class="diagram-stop"><span class="diagram-marker"><span class="diagram-dot" aria-hidden="true"></span></span><span class="diagram-label">Agadir</span></span>
-              </span>
-            </span>
-            <h3>Transport</h3>
-            <p>Repérez les moyens de transport, les destinations et les points de départ.</p>
-            <span class="card-link">Voir les trajets <svg><use href="#i-arrow"/></svg></span>
-          </a>
-          <a class="service-card" href="pages/sawtna.html">
-            <span class="service-visual">
-              <span class="diagram-flow">
-                <span class="diagram-step"><span class="diagram-tile diagram-tile-wide"><svg><use href="#i-clipboard"/></svg></span><span class="diagram-label">Signalé</span></span>
-                <span class="diagram-arrow" aria-hidden="true">→</span>
-                <span class="diagram-step"><span class="diagram-tile diagram-tile-wide"><svg><use href="#i-gear"/></svg></span><span class="diagram-label">En cours</span></span>
-                <span class="diagram-arrow" aria-hidden="true">→</span>
-                <span class="diagram-step"><span class="diagram-tile diagram-tile-wide"><svg><use href="#i-check"/></svg></span><span class="diagram-label">Résolu</span></span>
-              </span>
-            </span>
-            <h3>Sawtna</h3>
-            <p>Signalez un problème, partagez une idée et faites entendre votre voix.</p>
-            <span class="card-link">Participer <svg><use href="#i-arrow"/></svg></span>
-          </a>
+        <div class="services-vitrine">
+          <div class="services-liste" role="tablist" aria-label="Nos services">
+            <a class="service-ligne actif" href="pages/souk-local.html" data-photo="assets/images/services/service-souk-local.webp">
+              <span class="service-numero">01</span>
+              <span class="service-texte"><strong>Souk Local</strong><small>Trouvez vos produits locaux et les lieux où les découvrir.</small></span>
+              <span class="service-fleche" aria-hidden="true">→</span>
+            </a>
+            <a class="service-ligne" href="pages/hirfa.html" data-photo="assets/images/services/service-hirfa.webp">
+              <span class="service-numero">02</span>
+              <span class="service-texte"><strong>Hirfa</strong><small>Nos artisans, leurs savoir-faire et les services de proximité.</small></span>
+              <span class="service-fleche" aria-hidden="true">→</span>
+            </a>
+            <a class="service-ligne" href="pages/oppo.html" data-photo="assets/images/services/service-opportunites.webp">
+              <span class="service-numero">03</span>
+              <span class="service-texte"><strong>Opportunités &amp; événements</strong><small>Emplois, formations, stages, ateliers et rendez-vous locaux.</small></span>
+              <span class="service-fleche" aria-hidden="true">→</span>
+            </a>
+            <a class="service-ligne" href="pages/transport.html" data-photo="assets/images/services/service-transport.webp">
+              <span class="service-numero">04</span>
+              <span class="service-texte"><strong>Transport</strong><small>Les moyens de transport, destinations et points de départ.</small></span>
+              <span class="service-fleche" aria-hidden="true">→</span>
+            </a>
+            <a class="service-ligne" href="pages/sawtna.html" data-photo="assets/images/services/service-sawtna.webp">
+              <span class="service-numero">05</span>
+              <span class="service-texte"><strong>Sawtna</strong><small>Signalez un problème, partagez une idée, faites entendre votre voix.</small></span>
+              <span class="service-fleche" aria-hidden="true">→</span>
+            </a>
+          </div>
+          <div class="services-photo" aria-hidden="true">
+            <img id="services-photo-img" src="assets/images/services/service-souk-local.webp" alt="">
+            <span class="services-photo-voile"></span>
+            <span class="services-photo-nom" id="services-photo-nom">Souk Local</span>
+          </div>
         </div>
       </div>
     </section>
@@ -236,10 +183,10 @@
       <div class="container">
         <div class="mission-header">
           <p class="eyebrow">Notre mission</p>
-          <h2>Ensemble pour une région <em>plus connectée</em></h2>
+          <h2>Ensemble pour une région <em class="mot-rotatif" id="mot-rotatif">plus connectée</em></h2>
           <p>Belfaa se mobilise pour relier les habitants, les commerçants et les créateurs locaux. Ensemble, nous construisons un réseau solidaire, durable et accessible à toute la communauté.</p>
           <div class="mission-audience">
-            <span>Habitants</span><span>Commerçants</span><span>Artisans</span><span>Étudiants</span><span>Associations</span><span>Visiteurs</span> 
+            <span>Habitants</span><span>Commerçants</span><span>Artisans</span><span>Étudiants</span><span>Visiteurs</span> 
           </div>
         </div>
 
@@ -249,34 +196,10 @@
         </div>
 
         <div class="mission-values">
-          <div class="value-card"><span class="value-icon"><svg><use href="#i-handshake"/></svg></span><h3>Soutenir le local</h3><p>Priorité aux produits et savoir-faire de Belfaa.</p></div>
-          <div class="value-card"><span class="value-icon value-icon-green"><svg><use href="#i-users"/></svg></span><h3>Encourager la solidarité</h3><p>Créer des liens et s'entraider au quotidien.</p></div>
-          <div class="value-card"><span class="value-icon"><svg><use href="#i-chart"/></svg></span><h3>Favoriser le développement</h3><p>Accompagner les initiatives et l'entrepreneuriat local.</p></div>
-          <div class="value-card"><span class="value-icon value-icon-green"><svg><use href="#i-pin"/></svg></span><h3>Valoriser notre région</h3><p>Célébrer notre patrimoine et nos traditions.</p></div>
-        </div>
-      </div>
-    </section>    <section class="how-it-works section-pad" id="comment-ca-marche">
-      <div class="container">
-        <div class="section-heading">
-          <span class="heading-line"></span>
-          <div><p class="eyebrow">Simple et gratuit</p><h2>Comment ça marche</h2></div>
-          <span class="heading-line"></span>
-        </div>
-        <div class="how-steps">
-          <div class="step-card">
-            <div class="step-visual"><span class="step-icon"><svg><use href="#i-search"/></svg></span><span class="step-number">1</span></div>
-            <div class="step-text"><h3>Explorez les services</h3><p>Parcourez le souk, les artisans, les offres et les transports de Belfaa.</p></div>
-          </div>
-          <span class="step-arrow" aria-hidden="true">→</span>
-          <div class="step-card">
-            <div class="step-visual"><span class="step-icon"><svg><use href="#i-target"/></svg></span><span class="step-number">2</span></div>
-            <div class="step-text"><h3>Trouvez ce qu'il vous faut</h3><p>Produits locaux, artisans, emplois ou trajets : tout est réuni au même endroit.</p></div>
-          </div>
-          <span class="step-arrow" aria-hidden="true">→</span>
-          <div class="step-card">
-            <div class="step-visual"><span class="step-icon"><svg><use href="#i-megaphone"/></svg></span><span class="step-number">3</span></div>
-            <div class="step-text"><h3>Participez</h3><p>Signalez un problème, partagez une idée ou contactez un artisan près de chez vous.</p></div>
-          </div>
+          <div class="value-card"><h3>Soutenir le local</h3><p>Priorité aux produits et savoir-faire de Belfaa.</p></div>
+          <div class="value-card"><h3>Encourager la solidarité</h3><p>Créer des liens et s'entraider au quotidien.</p></div>
+          <div class="value-card"><h3>Favoriser le développement</h3><p>Accompagner les initiatives et l'entrepreneuriat local.</p></div>
+          <div class="value-card"><h3>Valoriser notre région</h3><p>Célébrer notre patrimoine et nos traditions.</p></div>
         </div>
       </div>
     </section>
@@ -365,13 +288,12 @@
         <div class="footer-brand">
           <a class="brand brand-footer" href="#accueil">
             <img src="assets/logo/logo-200.webp" alt="">
-            <span class="brand-name">Kolchi Dyalk <span lang="ar" dir="rtl">كولشي ديالك</span></span>
+            <span class="brand-name">Kolchi Dyalk</span>
           </a>
           <p class="footer-slogan">Belfaa, notre fierté.<br><em>Notre avenir ensemble.</em></p>
         </div>
         <div class="footer-column">
-          <h3>Liens utiles</h3>
-          <a href="#accueil">À propos</a><a href="#services">Nos services</a><a href="#contact">Contact</a><a href="#mentions">Mentions légales</a>
+          <h3>Liens utiles</h3><a href="pages/aide.html">Aide</a><a href="pages/confidentialite.html">Confidentialité</a>
         </div>
         <div class="footer-column social-column">
           <h3>Suivez-nous</h3>
@@ -403,7 +325,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=typing2"></script>
   <script src="js/components.js"></script>
 </body>
 </html>

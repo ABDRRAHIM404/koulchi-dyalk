@@ -291,7 +291,7 @@
   }
 
   /* ───────────── Données ───────────── */
-  var BG_BELFAA = 'images/bg-belfaa.jpg';
+  var BG_BELFAA = '../assets/images/mission-belfaa.jpg';
   function px(id) {
     return 'https://images.pexels.com/photos/' + id + '/pexels-photo-' + id + '.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=480&h=340';
   }
@@ -302,8 +302,8 @@
   function destImg(name) { return DEST_IMG[name] || px('10282949'); }
 
   var MEANS = [
-    { id: 'grand-taxi', name: 'typeGrandTaxi', img: 'images/vehicles/grand-taxi.jpg', lines: 8, from: 8 },
-    { id: 'bus', name: 'typeBus', img: 'images/vehicles/bus.jpg', lines: 6, from: 4 }
+    { id: 'grand-taxi', name: 'typeGrandTaxi', img: '../assets/images/mission-belfaa.jpg', lines: 8, from: 8 },
+    { id: 'bus', name: 'typeBus', img: '../assets/images/mission-belfaa.jpg', lines: 6, from: 4 }
   ];
 
   var PROVIDERS = [
@@ -442,12 +442,32 @@
   }
 
   function renderMarquee() {
+    if (!$('#marquee')) return; // bandeau retiré
     var items = [t('marquee1'), t('marquee2'), t('marquee3')];
     var one = items.map(function (x) { return '<span>' + esc(x) + '</span><span class="dia">◆</span>'; }).join('');
     $('#marquee').innerHTML = one + one;
   }
 
+  // Header partagé : marquer « Transport » comme page active quand il est chargé
+  function markSharedNavActive() {
+    var links = document.querySelectorAll('#site-header .nav-link');
+    links.forEach(function (a) {
+      if ((a.getAttribute('href') || '').indexOf('transport.html') !== -1) {
+        a.classList.add('active');
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+    return links.length > 0;
+  }
+  if (!markSharedNavActive()) {
+    var navObserver = new MutationObserver(function () {
+      if (markSharedNavActive()) navObserver.disconnect();
+    });
+    navObserver.observe(document.body, { childList: true, subtree: true });
+  }
+
   function renderNav() {
+    if (!$('#mainNav')) return; // header partagé : pas de nav locale
     var items = [
       { id: 'accueil', key: 'navAccueil' }, { id: 'souk', key: 'navSouk' }, { id: 'hirfa', key: 'navHirfa' },
       { id: 'opportunites', key: 'navOpp' }, { id: 'transport', key: 'navTransport' }, { id: 'sawtna', key: 'navSawtna' }
@@ -458,6 +478,7 @@
   }
 
   function renderLangUI() {
+    if (!$('#langShort')) return; // header partagé : pas de sélecteur de langue local
     $('#langShort').textContent = cur().short;
     $('#langMenu').innerHTML = LANGS.map(function (l) {
       var on = l.id === lang;
@@ -469,6 +490,7 @@
   }
 
   function renderMoreMenu() {
+    if (!$('#moreMenu')) return; // header partagé : menu Plus du composant
     var langs = LANGS.map(function (l) {
       return '<button type="button" data-lang="' + l.id + '" class="' + (l.id === lang ? 'on' : '') + '"><span class="dot"></span><span>' + esc(l.label) + '</span></button>';
     }).join('');
@@ -476,7 +498,7 @@
       ? '<button type="button" class="more-item" data-more="profile">' + esc(t('menuProfile')) + '</button>'
       : '<button type="button" class="more-item" data-more="login">' + esc(t('login')) + '</button>';
     $('#moreMenu').innerHTML =
-      '<div class="more-head"><img src="images/logo.png" alt="" /><div><div class="name">Kolchi <b>Dyalk</b></div><div class="ar" dir="rtl">كولشي ديالك</div></div></div>' +
+      '<div class="more-head"><img src="../assets/logo/logo.png" alt="" /><div><div class="name">Kolchi <b>Dyalk</b></div><div class="ar" dir="rtl">كولشي ديالك</div></div></div>' +
       '<div class="more-label">' + esc(t('menuPages')) + '</div>' +
       '<button type="button" class="more-item" data-more="about">' + esc(t('menuAbout')) + '</button>' +
       '<button type="button" class="more-item" data-more="contact">' + esc(t('menuContact')) + '</button>' +
@@ -492,6 +514,7 @@
   }
 
   function renderLoginBtn() {
+    if (!$('#loginLabel')) return; // header partagé : bouton Se connecter du composant
     var label = $('#loginLabel');
     label.textContent = state.user ? state.user.name : t('login');
   }
@@ -580,7 +603,7 @@
   /* ───────────── Rendu : transporteurs ───────────── */
   function renderProviders() {
     $('#provGrid').innerHTML = PROVIDERS.map(function (p) {
-      var img = p.kind === 'bus' ? 'images/vehicles/bus.jpg' : 'images/vehicles/grand-taxi.jpg';
+      var img = p.kind === 'bus' ? '../assets/images/mission-belfaa.jpg' : '../assets/images/mission-belfaa.jpg';
       var kind = p.kind === 'bus' ? t('typeBus') : t('typeGrandTaxi');
       return '<article class="prov">' +
         '<div class="prov-top"><img class="prov-img" src="' + img + '" alt="" loading="lazy" />' +
@@ -726,7 +749,7 @@
 
   function renderLogin() {
     var lg = state.login;
-    var art = '<div class="login-art"><img src="images/hero-transport.jpg" alt="" /><div><h3>' + esc(t('welcome')) + ' <span dir="rtl">كولشي ديالك</span></h3><p>' + esc(t('loginSub')) + '</p></div></div>';
+    var art = '<div class="login-art"><img src="../assets/images/mission-belfaa.jpg" alt="" /><div><h3>' + esc(t('welcome')) + ' <span dir="rtl">كولشي ديالك</span></h3><p>' + esc(t('loginSub')) + '</p></div></div>';
     var body = '';
     if (lg.step === 'phone') {
       body = '<span class="eyebrow">' + esc(t('loginSecure')) + '</span>' +
@@ -819,6 +842,7 @@
   function setMenu(which, open) {
     var map = { lang: ['#langMenu', '#langBtn'], more: ['#moreMenu', '#moreBtn'] };
     if (!map[which]) return;
+    if (!$(map[which][0]) || !$(map[which][1])) return;
     $(map[which][0]).hidden = !open;
     $(map[which][1]).setAttribute('aria-expanded', String(open));
   }
@@ -861,7 +885,14 @@
   /* ───────────── Actions ───────────── */
   function handleNav(id) {
     if (id === 'transport') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
-    notify(t('navSectionSoon'), 'info');
+    var pages = {
+      accueil: '../index.html',
+      souk: 'souk-local.html',
+      hirfa: 'hirfa.html',
+      opportunites: 'oppo.html',
+      sawtna: 'sawtna.html'
+    };
+    if (pages[id]) window.location.href = pages[id];
   }
 
   function toggleFav(id) {
@@ -883,8 +914,9 @@
 
   function moreAction(key) {
     closeMenus();
-    if (key === 'about') return notify(t('aboutMsg'), 'info');
-    if (key === 'contact' || key === 'help') return notify(t('helpContactMsg'), 'info');
+    if (key === 'about') { window.location.href = '../index.html#accueil'; return; }
+    if (key === 'contact') { window.location.href = '../index.html#contact'; return; }
+    if (key === 'help') return notify(t('helpContactMsg'), 'info');
     if (key === 'settings') return notify(t('settingsMsg'), 'info');
     if (key === 'publish') return notify(t('navSectionSoon'), 'info');
     if (key === 'privacy') return notify(t('aboutMsg'), 'info');
@@ -1003,7 +1035,7 @@
     });
 
     // Formulaire newsletter
-    $('#newsForm').addEventListener('submit', function (e) {
+    if ($('#newsForm')) $('#newsForm').addEventListener('submit', function (e) {
       e.preventDefault();
       var v = $('#newsEmail').value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { notify(t('newsletterInvalid'), 'info'); return; }

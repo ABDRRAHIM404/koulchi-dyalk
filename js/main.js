@@ -146,3 +146,115 @@ teamPhotos.forEach(function (photo) {
     photo.addEventListener("error", function () { photo.remove(); });
   }
 });
+
+// Révélation au scroll : les sections et cartes apparaissent en douceur
+// quand elles entrent dans l'écran (désactivé si mouvement réduit)
+(function revelationAuScroll() {
+  var cibles = document.querySelectorAll(
+    ".section-heading, .service-card, .mission-header, .mission-photo, " +
+    ".value-card, .team-card, .contact-info, .contact-form, .contact-map"
+  );
+  if (!cibles.length) return;
+  var mouvementReduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (mouvementReduit || !("IntersectionObserver" in window)) return;
+
+  // Décalage en cascade dans chaque groupe de cartes
+  [".service-grid", ".mission-values", ".team-grid"].forEach(function (groupe) {
+    var parent = document.querySelector(groupe);
+    if (!parent) return;
+    Array.prototype.forEach.call(parent.children, function (enfant, index) {
+      enfant.style.setProperty("--reveal-delai", (index * 90) + "ms");
+    });
+  });
+
+  cibles.forEach(function (cible) { cible.classList.add("reveal"); });
+  var observateur = new IntersectionObserver(function (entrees) {
+    entrees.forEach(function (entree) {
+      if (entree.isIntersecting) {
+        entree.target.classList.add("reveal-visible");
+        observateur.unobserve(entree.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  cibles.forEach(function (cible) { observateur.observe(cible); });
+})();
+
+// Services vitrine : la photo change au survol, au focus et au toucher,
+// et défile toute seule toutes les 3,5 secondes si on ne touche à rien
+(function vitrineServices() {
+  var lignes = document.querySelectorAll(".service-ligne");
+  var image = document.querySelector("#services-photo-img");
+  var nom = document.querySelector("#services-photo-nom");
+  if (!lignes.length || !image) return;
+  var mouvementReduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var indexActif = 0;
+  var minuteur = null;
+
+  function activer(index) {
+    indexActif = index;
+    lignes.forEach(function (ligne, i) { ligne.classList.toggle("actif", i === index); });
+    var ligne = lignes[index];
+    var nouvellePhoto = ligne.dataset.photo;
+    nom.textContent = ligne.querySelector("strong").textContent;
+    if (image.getAttribute("src") === nouvellePhoto) return;
+    if (mouvementReduit) { image.src = nouvellePhoto; return; }
+    image.classList.add("changement");
+    setTimeout(function () {
+      image.src = nouvellePhoto;
+      image.onload = function () { image.classList.remove("changement"); };
+      setTimeout(function () { image.classList.remove("changement"); }, 350);
+    }, 220);
+  }
+
+  function relancerDefilement() {
+    clearInterval(minuteur);
+    if (mouvementReduit) return;
+    minuteur = setInterval(function () {
+      activer((indexActif + 1) % lignes.length);
+    }, 3500);
+  }
+
+  lignes.forEach(function (ligne, index) {
+    ligne.addEventListener("mouseenter", function () { activer(index); relancerDefilement(); });
+    ligne.addEventListener("focus", function () { activer(index); relancerDefilement(); });
+    ligne.addEventListener("touchstart", function () { activer(index); relancerDefilement(); }, { passive: true });
+  });
+  relancerDefilement();
+})();
+
+// Titre mission : effet machine à écrire — le mot se tape lettre
+// par lettre comme au clavier, pause, s'efface, mot suivant (4 mots)
+(function motRotatif() {
+  var element = document.getElementById("mot-rotatif");
+  if (!element) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var mots = ["plus connectée", "plus proche", "plus unie", "plus visible"];
+  var index = 0;
+
+  function taper(mot, position, fini) {
+    element.textContent = mot.slice(0, position);
+    if (position < mot.length) {
+      setTimeout(function () { taper(mot, position + 1, fini); }, 85);
+    } else {
+      setTimeout(fini, 1800);
+    }
+  }
+  function effacer(mot, position, fini) {
+    element.textContent = mot.slice(0, position);
+    if (position > 0) {
+      setTimeout(function () { effacer(mot, position - 1, fini); }, 40);
+    } else {
+      fini();
+    }
+  }
+  function cycle() {
+    var mot = mots[index];
+    taper(mot, 0, function () {
+      effacer(mot, mot.length, function () {
+        index = (index + 1) % mots.length;
+        cycle();
+      });
+    });
+  }
+  cycle();
+})();

@@ -281,3 +281,14 @@ svg {
 .nav-deux-lignes { display: inline-flex; flex-direction: column; line-height: 1.05; text-align: left; }
 .nav-deux-lignes small { font-size: 10.5px; font-weight: 600; color: #5F7F49; letter-spacing: 0.02em; }
 .nav-deux-lignes small { color: inherit; }
+
+.site-header { background: rgba(248,235,207,0.78) !important; backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); }
+@keyframes menuDepuisBouton { from { opacity:0; transform: scale(0.85) translateY(-8px);} to { opacity:1; transform: scale(1) translateY(0);} }
+.more-menu[open] .more-panel, .mobile-menu[open] nav { transform-origin: top right; animation: menuDepuisBouton 280ms cubic-bezier(0.22,1,0.36,1); }
+.more-panel, .mobile-menu nav { background: rgba(255,253,248,0.92); backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3); }
+.langue-dropdown summary { list-style:none; cursor:pointer; padding:10px 14px; border-radius:12px; font-weight:700; font-size:14px; display:flex; justify-content:space-between; align-items:center; min-height:44px; box-sizing:border-box; }
+.langue-dropdown summary::-webkit-details-marker { display:none; }
+.langue-dropdown summary::after { content:"▾"; color:#C66A00; }
+.langue-options { display:flex; flex-direction:column; gap:4px; padding:6px 0 6px 14px; }
+.langue-options button { text-align:left; background:none; border:none; cursor:pointer; padding:9px 12px; border-radius:10px; font:inherit; font-size:14px; font-weight:600; min-height:40px; }
+.langue-options button.more-lang-active { color:#C66A00; font-weight:800; }

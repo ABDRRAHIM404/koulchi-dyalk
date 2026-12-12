@@ -2886,3 +2886,70 @@ p {
 
 /* Nav deux lignes : même couleur */
 .nav-deux-lignes small { color: inherit; }
+
+/* --- Header flou (blur) --- */
+.site-header {
+  background: rgba(248, 235, 207, 0.78) !important;
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+}
+
+/* --- Menu Plus : ouverture depuis le bouton, retour en douceur --- */
+@keyframes menuDepuisBouton {
+  from { opacity: 0; transform: scale(0.85) translateY(-8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.more-menu[open] .more-panel,
+.mobile-menu[open] nav {
+  transform-origin: top right;
+  animation: menuDepuisBouton 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.more-panel, .mobile-menu nav {
+  background: rgba(255, 253, 248, 0.92);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+}
+
+/* --- Langue en dropdown --- */
+.langue-dropdown { position: relative; }
+.langue-dropdown summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--brown-deep);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.langue-dropdown summary::-webkit-details-marker { display: none; }
+.langue-dropdown summary::after { content: "▾"; color: var(--accent-dark); }
+.langue-dropdown summary:hover { background: var(--accent-soft); }
+.langue-options {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 0 6px 14px;
+}
+.langue-options button {
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-brown);
+  min-height: 40px;
+}
+.langue-options button:hover { background: var(--accent-soft); }
+.langue-options button.more-lang-active { color: var(--accent-dark); font-weight: 800; }
+@media (prefers-reduced-motion: reduce) {
+  .more-menu[open] .more-panel, .mobile-menu[open] nav { animation: none; }
+}

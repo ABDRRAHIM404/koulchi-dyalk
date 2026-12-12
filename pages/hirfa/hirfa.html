@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hirfa — Kolchi Dyalk</title>
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../../css/components/header.css">
+    <link rel="stylesheet" href="../../css/components/navbar.css">
+    <link rel="stylesheet" href="../../css/components/footer.css">
+    <link rel="stylesheet" href="../../css/pages/hirfa/hirfa.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="site-header" data-file="../../components/header.html"></div>
+
+<main class="hirfa-main" id="accueil">
+  <!-- العنوان والبحث -->
+  <section class="hero-section">
+    <div class="container">
+      <span class="pill-tag">ARTISANS & MÉTIERS LOCAUX • BELFAA</span>
+      <h1>Trouvez un Maâlem de confiance près de chez vous</h1>
+      <p>Menuiserie, peinture, plomberie, électricité, maçonnerie... Contactez directement les artisans de Belfaa et Chtouka Aït Baha.</p>
+
+      <div class="search-card">
+        <input type="text" id="searchInput" placeholder="Rechercher un métier ou un nom (ex: Plombier, Najar, Peinture...)" />
+        <select id="zoneFilter">
+          <option value="all">📍 Tous les quartiers / Douars</option>
+          <option value="Belfaa Centre">Belfaa Centre</option>
+          <option value="Ait Bouih">Ait Bouih</option>
+          <option value="Kouhaiz">Kouhaiz</option>
+          <option value="Oukhrib">Oukhrib</option>
+          <option value="El Koudiate">El Koudiate</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- أزرار تصفية الحرف -->
+  <section class="container categories-wrapper">
+    <div class="categories" id="categoryButtons">
+      <button class="cat-btn active" data-category="all">Tous les métiers</button>
+      <button class="cat-btn" data-category="Menuiserie">🪚 Menuiserie (النجارة)</button>
+      <button class="cat-btn" data-category="Peinture">🎨 Peinture (الصباغة)</button>
+      <button class="cat-btn" data-category="Plomberie">🚰 Plomberie (البلومبي)</button>
+      <button class="cat-btn" data-category="Électricité">⚡ Électricité (الكهرباء)</button>
+      <button class="cat-btn" data-category="Maçonnerie">🧱 Maçonnerie & Zellige</button>
+      <button class="cat-btn" data-category="Aluminium & Fer">🪟 Aluminium & Soudure</button>
+    </div>
+  </section>
+
+  <!-- لائحة الحرفيين -->
+  <section class="container main-content">
+    <div class="section-top">
+      <h2>Artisans disponibles à Belfaa</h2>
+      <div class="top-right-actions">
+        <span id="resultsCount" class="count-badge"></span>
+        <button id="openRegisterModal" class="btn-add-artisan">+ Ajouter mon métier</button>
+      </div>
+    </div>
+
+    <div id="artisansGrid" class="artisans-grid">
+      <!-- البطاقات كيتزادو أوتوماتيكياً من JS -->
+    </div>
+  </section>
+
+  <!-- نافذة إضافة حرفي جديد -->
+  <div id="registerModal" class="modal">
+    <div class="modal-card">
+      <button class="close-modal" id="closeModal">&times;</button>
+      <span class="pill-tag">ESPACE ARTISAN</span>
+      <h2>Inscrire votre activité sur Hirfa</h2>
+      <p class="modal-sub">Faites connaître votre savoir-faire aux habitants de Belfaa.</p>
+
+      <form id="artisanForm">
+        <div class="form-group">
+          <label>Nom complet / Maâlem</label>
+          <input type="text" id="newName" required placeholder="Ex: Maâlem Hassan" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Métier (الحرفة)</label>
+            <select id="newCategory" required>
+              <option value="Menuiserie">Menuiserie (النجارة)</option>
+              <option value="Peinture">Peinture (الصباغة)</option>
+              <option value="Plomberie">Plomberie (البلومبي)</option>
+              <option value="Électricité">Électricité (الكهرباء)</option>
+              <option value="Maçonnerie">Maçonnerie & Zellige</option>
+              <option value="Aluminium & Fer">Aluminium & Soudure</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Quartier / Douar</label>
+            <select id="newZone" required>
+              <option value="Belfaa Centre">Belfaa Centre</option>
+              <option value="Ait Bouih">Ait Bouih</option>
+              <option value="Kouhaiz">Kouhaiz</option>
+              <option value="Oukhrib">Oukhrib</option>
+              <option value="El Koudiate">El Koudiate</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Années d'expérience</label>
+            <input type="number" id="newExp" min="1" max="50" required placeholder="Ex: 10" />
+          </div>
+
+          <div class="form-group">
+            <label>Téléphone / WhatsApp</label>
+            <input type="tel" id="newPhone" required placeholder="06 00 00 00 00" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Description de vos services</label>
+          <textarea id="newDesc" rows="3" required placeholder="Décrivez vos spécialités (dépannage, installation, rénovation...)"></textarea>
+        </div>
+
+        <button type="submit" class="btn-add-artisan full-btn">Publier mon profil</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer" data-file="../../components/footer.html"></div>
+
+<script src="../../js/components.js"></script>
+<script src="../../js/hirfa.js"></script>
+</body>
+</html>

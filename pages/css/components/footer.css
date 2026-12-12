@@ -3,7 +3,7 @@
    pour que les autres pages l'utilisent. Remplace l'ancien footer
    (3 colonnes, faux téléphone et faux e-mail).
    Contient : palette + base, logo .brand, et les règles du footer.
-   Palette : accent Tangerine #F28500, sauge #87A96B, fond #F8EBCF,
+   Palette : accent Tangerine #F28500, sauge #87A96B, fond #F8E8C9,
    texte brun titres #382303, corps #5A3E2B. */
 :root {
   --green: #87a96b; /* vert sauge, utilise plus sur le site */
@@ -11,7 +11,7 @@
   --accent: #f28500; /* Tangerine, accent principal */
   --accent-dark: #c66a00; /* Tangerine fonce, survol des boutons */
   --accent-soft: #ffebd6; /* Tangerine tres clair, fonds de survol */
-  --background-beige: #f8ebcf; /* fond creme chaud */
+  --background-beige: #f8e8c9; /* fond creme chaud */
 
   --green-deep: #5f7f49;
   --green-dark: #35543b;

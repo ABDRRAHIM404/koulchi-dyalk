@@ -5,138 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kolchi Dyalk — Nouvelle page</title>
   <!-- Styles de base (polices, couleurs, conteneur) + header, navbar, footer -->
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/components/header.css">
-  <link rel="stylesheet" href="css/components/navbar.css">
-  <link rel="stylesheet" href="css/components/footer.css">
+  <!-- <link rel="stylesheet" href="kteb hna sours dyalk "> -->
+  <link rel="stylesheet" href="../../css/components/header.css">
+  <link rel="stylesheet" href="../../css/components/navbar.css">
+  <link rel="stylesheet" href="../../css/components/footer.css">
   <!-- CSS de cette page (à créer dans css/pages/) -->
-  <!-- <link rel="stylesheet" href="css/pages/ma-page.css"> -->
+  <!-- <link rel="stylesheet" href="../css/pages/ma-page.css"> -->
 </head>
 <body>
   <!-- Le header se charge tout seul depuis components/header.html (voir js/components.js et README) -->
-  <!-- Header identique sur toutes les pages (source : components/header.html, garder synchronisé) -->
-<div id="site-header">
-<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/></symbol>
-    <symbol id="i-basket" viewBox="0 0 24 24"><path d="m3 10 2 10h14l2-10z"/><path d="M7 10 12 3l5 7M8 13v4M12 13v4M16 13v4"/></symbol>
-    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L14 13l-3-3z"/></symbol>
-    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/></symbol>
-    <symbol id="i-bus" viewBox="0 0 24 24"><path d="M5 17V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v12"/><path d="M5 8h14M5 14h14M7 17v3M17 17v3M8 20h8"/><circle cx="8" cy="17" r="1"/><circle cx="16" cy="17" r="1"/></symbol>
-    <symbol id="i-message" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.5 8.5 0 0 1-3.5-.8L4 20l1.2-4A7.2 7.2 0 0 1 4 12c0-4.1 3.6-7.5 8-7.5s8 3.1 8 7Z"/></symbol>
-</svg>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="../index.html" aria-label="Kolchi Dyalk, accueil">
-        <img src="../assets/logo/logo-200.webp" alt="Emblème Kolchi Dyalk">
-        <span class="brand-name">Kolchi Dyalk</span>
-      </a>
-
-      <!-- Navbar : voir components/navbar.html -->
-      <nav class="main-nav" aria-label="Navigation principale">
-        <a class="nav-link" href="../index.html"><svg><use href="#i-home"/></svg>Accueil</a>
-        <a class="nav-link" href="../pages/souk-local.html"><svg><use href="#i-basket"/></svg>Souk Local</a>
-        <a class="nav-link" href="../pages/hirfa.html"><svg><use href="#i-wrench"/></svg>Hirfa</a>
-        <a class="nav-link" href="../pages/oppo.html"><svg><use href="#i-calendar"/></svg><span class="nav-deux-lignes">Opportunités<small>et événements</small></span></a>
-        <a class="nav-link" href="../pages/transport.html"><svg><use href="#i-bus"/></svg>Transport</a>
-        <a class="nav-link" href="../pages/sawtna.html"><svg><use href="#i-message"/></svg>Sawtna</a>
-      <span class="nav-line" aria-hidden="true"></span>
-      </nav>
-
-      <div class="header-actions">
-        <a class="button button-small" href="../pages/login.html"><span class="user-dot">●</span> Se connecter</a>
-        <details class="more-menu">
-          <summary aria-label="Plus de pages et réglages">⋯</summary>
-          <div class="more-panel">
-            <p class="more-group-title">Compte et réglages</p>
-            <details class="langue-dropdown"><summary>Langue : <span class="langue-actuelle">Français</span></summary><div class="langue-options"><button type="button" data-lang="fr" class="more-lang-active">Français</button><button type="button" data-lang="ar" lang="ar" dir="rtl">العربية</button><button type="button" data-lang="shi">ⵜⴰⵛⵍⵃⵉⵜ</button><button type="button" data-lang="en">English</button></div></details>
-            <a href="../user/profile.html">Mon profil</a>
-            <a href="../user/profile.html#reglages">Paramètres</a>
-            <p class="more-group-title">Aide</p>
-            <a href="../pages/aide.html">Aide</a>
-            <a href="../pages/confidentialite.html">Confidentialité</a>
-          </div>
-        </details>
-      </div>
-
-      <details class="mobile-menu">
-        <summary aria-label="Ouvrir le menu"><span></span><span></span><span></span></summary>
-        <nav aria-label="Navigation mobile">
-          <a href="../index.html">Accueil</a>
-          
-          <a href="../pages/login.html">Se connecter</a>
-      <p class="more-group-title">Compte et réglages</p>
-      <details class="langue-dropdown"><summary>Langue : <span class="langue-actuelle">Français</span></summary><div class="langue-options"><button type="button" data-lang="fr" class="more-lang-active">Français</button><button type="button" data-lang="ar" lang="ar" dir="rtl">العربية</button><button type="button" data-lang="shi">ⵜⴰⵛⵍⵃⵉⵜ</button><button type="button" data-lang="en">English</button></div></details>
-      <a href="../user/profile.html">Mon profil</a>
-      <a href="../user/profile.html#reglages">Paramètres</a>
-      <p class="more-group-title">Aide</p>
-      <a href="../pages/aide.html">Aide</a>
-      <a href="../pages/confidentialite.html">Confidentialité</a>
-        </nav>
-      </details>
-    </div>
-  </header>
-</div>
+  <div id="site-header" data-file="../../components/header.html"></div>
   
 
  <!-- hna fin katkhdmo lmain -->
 
   <!-- Le footer se charge tout seul depuis components/footer.html -->
-  <!-- Footer identique sur toutes les pages (source : components/footer.html, garder synchronisé) -->
-<div id="site-footer">
-<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 8h4V4h-4a5 5 0 0 0-5 5v3H6v4h3v5h4v-5h4l1-4h-5V9a1 1 0 0 1 1-1z"/></symbol>
-    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
-    <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M21 8a3 3 0 0 0-2-2c-1.7-.5-7-.5-7-.5s-5.3 0-7 .5a3 3 0 0 0-2 2A31 31 0 0 0 2.5 12 31 31 0 0 0 3 16a3 3 0 0 0 2 2c1.7.5 7 .5 7 .5s5.3 0 7-.5a3 3 0 0 0 2-2 31 31 0 0 0-.5-4 31 31 0 0 0-.5-4z"/><path d="m10 9 5 3-5 3z"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
-  </svg>
-
-  <!-- Liens du footer vers la page d'accueil : ce footer est partagé par les pages modules, les ancres #... n'existent que sur l'accueil -->
-  <footer class="site-footer" id="connexion">
-    <div class="footer-main">
-      <div class="container footer-grid">
-        <div class="footer-brand">
-          <a class="brand brand-footer" href="../index.html#accueil">
-            <img src="../assets/logo/logo-200.webp" alt="">
-            <span class="brand-name">Kolchi Dyalk</span>
-          </a>
-          <p class="footer-slogan">Belfaa, notre fierté.<br><em>Notre avenir ensemble.</em></p>
-        </div>
-        <div class="footer-column">
-          <h3>Liens utiles</h3><a href="../pages/aide.html">Aide</a><a href="../pages/confidentialite.html">Confidentialité</a>
-        </div>
-        <div class="footer-column social-column">
-          <h3>Suivez-nous</h3>
-          <div class="social-links">
-            <a href="#facebook" aria-label="Facebook"><svg><use href="#i-facebook"/></svg></a>
-            <a href="#youtube" aria-label="YouTube"><svg><use href="#i-youtube"/></svg></a>
-            <a href="#instagram" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a>
-            <a class="x-social" href="#x" aria-label="X">𝕏</a>
-          </div>
-        </div>
-        <div class="footer-column newsletter">
-          <h3>Restez informé</h3>
-          <p>Recevez les actualités de votre région.</p>
-          <form class="newsletter-form" action="#" method="get">
-            <label class="sr-only" for="newsletter-email">Votre adresse e-mail</label>
-            <input id="newsletter-email" type="email" placeholder="Votre email" autocomplete="email">
-            <button type="submit" aria-label="S’inscrire"><svg><use href="#i-arrow"/></svg></button>
-          </form>
-          <small>Formulaire de démonstration — inscription non activée.</small>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div class="container footer-bottom-inner">
-        <p>© 2026 Kolchi Dyalk. Tous droits réservés.</p>
-        <div class="footer-languages"><a href="#fr">Français</a><span>|</span><a href="#ar" lang="ar">العربية</a><span>|</span><a href="#shi">ⵜⴰⵛⵍⵃⵉⵜ</a><span>|</span><a href="#en">English</a></div>
-        <a class="back-top" href="#" aria-label="Retour en haut">↑</a>
-      </div>
-    </div>
-  </footer>
-</div>
+  <div id="site-footer" data-file="../../components/footer.html"></div>
 
   <!-- Le script qui charge le header et le footer, et fait glisser la ligne du menu -->
-  <script src="../js/components.js"></script>
+  <script src="../../js/components.js"></script>
 </body>
 </html>

@@ -3006,3 +3006,6 @@ p {
 .mission-header p { color: var(--text-brown); }
 .mission-values .value-card h3 { color: var(--brown-deep); }
 .mission-values .value-card p { color: var(--text-brown); }
+
+/* Eyebrow mission : exactement la couleur des autres sections */
+.mission-header .eyebrow { color: var(--accent); }

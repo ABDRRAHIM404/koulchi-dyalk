@@ -107,6 +107,13 @@ function setupMoreLanguages() {
     return;
   }
   var savedLang = localStorage.getItem("kolchi-lang") || "fr";
+  var nomsLangues = { fr: "Français", ar: "العربية", shi: "ⵜⴰⵛⵍⵃⵉⵜ", en: "English" };
+  function majEtiquetteLangue(lang) {
+    document.querySelectorAll(".langue-actuelle").forEach(function (el) {
+      el.textContent = nomsLangues[lang] || "Français";
+    });
+  }
+  majEtiquetteLangue(savedLang);
   langButtons.forEach(function (button) {
     if (button.dataset.lang === savedLang) {
       button.classList.add("more-lang-active");
@@ -119,6 +126,9 @@ function setupMoreLanguages() {
       });
       button.classList.add("more-lang-active");
       localStorage.setItem("kolchi-lang", button.dataset.lang);
+      majEtiquetteLangue(button.dataset.lang);
+      var dropdown = button.closest(".langue-dropdown");
+      if (dropdown) dropdown.removeAttribute("open");
     });
   });
 }

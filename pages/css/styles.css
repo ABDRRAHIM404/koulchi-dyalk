@@ -2999,3 +2999,10 @@ p {
   border-color: rgba(242, 133, 0, 0.55);
   box-shadow: 0 10px 24px rgba(90, 62, 43, 0.10);
 }
+
+/* --- Notre mission : texte marron, eyebrow comme les autres sections --- */
+.mission-header .eyebrow { color: var(--accent-dark); }
+.mission-header h2 { color: var(--brown-deep); }
+.mission-header p { color: var(--text-brown); }
+.mission-values .value-card h3 { color: var(--brown-deep); }
+.mission-values .value-card p { color: var(--text-brown); }

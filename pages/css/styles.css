@@ -2953,3 +2953,15 @@ p {
 @media (prefers-reduced-motion: reduce) {
   .more-menu[open] .more-panel, .mobile-menu[open] nav { animation: none; }
 }
+
+/* --- Correction dropdown langue --- */
+.langue-dropdown summary {
+  background: none !important;
+  width: auto !important;
+  height: auto !important;
+  border-radius: 12px !important;
+  justify-content: flex-start;
+  gap: 6px;
+  white-space: nowrap;
+}
+.langue-dropdown summary::after { margin-left: auto; }

@@ -244,3 +244,5 @@ svg {
 .langue-options { display:flex; flex-direction:column; gap:4px; padding:6px 0 6px 14px; }
 .langue-options button { text-align:left; background:none; border:none; cursor:pointer; padding:9px 12px; border-radius:10px; font:inherit; font-size:14px; font-weight:600; min-height:40px; }
 .langue-options button.more-lang-active { color:#C66A00; font-weight:800; }
+.langue-dropdown summary { background:none !important; width:auto !important; height:auto !important; border-radius:12px !important; justify-content:flex-start; gap:6px; white-space:nowrap; }
+.langue-dropdown summary::after { margin-left:auto; }

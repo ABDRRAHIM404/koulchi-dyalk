@@ -381,3 +381,16 @@
     transition: none;
   }
 }
+
+/* --- Correction : le message d'erreur ne casse plus la carte --- */
+.connexion-formulaire {
+  justify-content: flex-start;
+  overflow-y: auto;
+  padding: 32px 48px;
+  box-sizing: border-box;
+}
+.connexion-carte { height: 660px; }
+@media (max-height: 820px) and (min-width: 769px) {
+  .connexion-carte { height: 600px; }
+  .connexion-main { padding: 28px 0 40px; }
+}

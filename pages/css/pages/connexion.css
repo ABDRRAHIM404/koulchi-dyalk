@@ -394,3 +394,10 @@
   .connexion-carte { height: 600px; }
   .connexion-main { padding: 28px 0 40px; }
 }
+
+/* --- Boutons Google + Apple cote a cote --- */
+.connexion-sociaux {
+  display: flex;
+  gap: 12px;
+}
+.connexion-sociaux .connexion-social { flex: 1; }

@@ -164,3 +164,19 @@ setupMobileMenu();
 setupMoreMenu();
 setupMoreLanguages();
 setupActiveNav();
+
+// Fermer les menus en cliquant en dehors (ou avec Échap)
+document.addEventListener("click", function (evenement) {
+  document.querySelectorAll(".more-menu[open], .mobile-menu[open], .langue-dropdown[open]").forEach(function (menu) {
+    if (!menu.contains(evenement.target)) {
+      menu.removeAttribute("open");
+    }
+  });
+});
+document.addEventListener("keydown", function (evenement) {
+  if (evenement.key === "Escape") {
+    document.querySelectorAll(".more-menu[open], .mobile-menu[open], .langue-dropdown[open]").forEach(function (menu) {
+      menu.removeAttribute("open");
+    });
+  }
+});

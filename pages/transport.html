@@ -5,87 +5,66 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Kolchi Dyalk — Transport à Belfaa : lignes, tarifs, points d'arrêt, transporteurs." />
   <title>Kolchi Dyalk — Transport à Belfaa</title>
-  <link rel="icon" type="image/png" href="../assets/logo/logo.png" />
+  <link rel="icon" type="image/png" href="images/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
-  <link rel="stylesheet" href="css/components/header.css" />
-  <link rel="stylesheet" href="css/components/navbar.css" />
-  <link rel="stylesheet" href="css/components/footer.css" />
-  <link rel="stylesheet" href="css/pages/transport.css" />
+  <link rel="stylesheet" href="module.css" />
 </head>
 <body>
 
-  <!-- En-tête partagé (components/header.html) -->
-  <!-- Header identique sur toutes les pages (source : components/header.html, garder synchronisé) -->
-<div id="site-header">
-<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/></symbol>
-    <symbol id="i-basket" viewBox="0 0 24 24"><path d="m3 10 2 10h14l2-10z"/><path d="M7 10 12 3l5 7M8 13v4M12 13v4M16 13v4"/></symbol>
-    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L14 13l-3-3z"/></symbol>
-    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/></symbol>
-    <symbol id="i-bus" viewBox="0 0 24 24"><path d="M5 17V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v12"/><path d="M5 8h14M5 14h14M7 17v3M17 17v3M8 20h8"/><circle cx="8" cy="17" r="1"/><circle cx="16" cy="17" r="1"/></symbol>
-    <symbol id="i-message" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.5 8.5 0 0 1-3.5-.8L4 20l1.2-4A7.2 7.2 0 0 1 4 12c0-4.1 3.6-7.5 8-7.5s8 3.1 8 7Z"/></symbol>
-</svg>
+  <!-- ══════════ Bandeau défilant ══════════ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee"></div>
+  </div>
 
+  <!-- ══════════ En-tête ══════════ -->
   <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="../index.html" aria-label="Kolchi Dyalk, accueil">
-        <img src="../assets/logo/logo-200.webp" alt="Emblème Kolchi Dyalk">
-        <span class="brand-name">Kolchi Dyalk</span>
+    <div class="header-bar">
+      <a class="brand" href="#top" id="brandLink">
+        <img class="brand-logo" src="images/logo.png" alt="Kolchi Dyalk" />
+        <span class="brand-text">
+          <span class="brand-name">Kolchi <b>Dyalk</b></span>
+          <span class="brand-ar" dir="rtl">كولشي ديالك</span>
+        </span>
       </a>
 
-      <!-- Navbar : voir components/navbar.html -->
-      <nav class="main-nav" aria-label="Navigation principale">
-        <a class="nav-link" href="../index.html"><svg><use href="#i-home"/></svg>Accueil</a>
-        <a class="nav-link" href="../pages/souk-local.html"><svg><use href="#i-basket"/></svg>Souk Local</a>
-        <a class="nav-link" href="../pages/hirfa.html"><svg><use href="#i-wrench"/></svg>Hirfa</a>
-        <a class="nav-link" href="../pages/oppo.html"><svg><use href="#i-calendar"/></svg><span class="nav-deux-lignes">Opportunités<small>et événements</small></span></a>
-        <a class="nav-link" href="../pages/transport.html"><svg><use href="#i-bus"/></svg>Transport</a>
-        <a class="nav-link" href="../pages/sawtna.html"><svg><use href="#i-message"/></svg>Sawtna</a>
-      <span class="nav-line" aria-hidden="true"></span>
-      </nav>
+      <nav class="main-nav" id="mainNav" aria-label="Navigation principale"></nav>
 
       <div class="header-actions">
-        <a class="button button-small" href="../pages/login.html"><span class="user-dot">●</span> Se connecter</a>
-        <details class="more-menu">
-          <summary aria-label="Plus de pages et réglages">⋯</summary>
-          <div class="more-panel">
-            <p class="more-group-title">Compte et réglages</p>
-            <details class="langue-dropdown"><summary>Langue : <span class="langue-actuelle">Français</span></summary><div class="langue-options"><button type="button" data-lang="fr" class="more-lang-active">Français</button><button type="button" data-lang="ar" lang="ar" dir="rtl">العربية</button><button type="button" data-lang="shi">ⵜⴰⵛⵍⵃⵉⵜ</button><button type="button" data-lang="en">English</button></div></details>
-            <a href="../user/profile.html">Mon profil</a>
-            <a href="../user/profile.html#reglages">Paramètres</a>
-            <p class="more-group-title">Aide</p>
-            <a href="../pages/aide.html">Aide</a>
-            <a href="../pages/confidentialite.html">Confidentialité</a>
-          </div>
-        </details>
-      </div>
+        <!-- Langue -->
+        <div class="dd" id="langDd">
+          <button class="btn-lang" id="langBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Langue">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
+            <span id="langShort">FR</span>
+            <span class="chev">▾</span>
+          </button>
+          <div class="menu lang-menu" id="langMenu" role="menu" hidden></div>
+        </div>
 
-      <details class="mobile-menu">
-        <summary aria-label="Ouvrir le menu"><span></span><span></span><span></span></summary>
-        <nav aria-label="Navigation mobile">
-          <a href="../index.html">Accueil</a>
-          
-          <a href="../pages/login.html">Se connecter</a>
-      <p class="more-group-title">Compte et réglages</p>
-      <details class="langue-dropdown"><summary>Langue : <span class="langue-actuelle">Français</span></summary><div class="langue-options"><button type="button" data-lang="fr" class="more-lang-active">Français</button><button type="button" data-lang="ar" lang="ar" dir="rtl">العربية</button><button type="button" data-lang="shi">ⵜⴰⵛⵍⵃⵉⵜ</button><button type="button" data-lang="en">English</button></div></details>
-      <a href="../user/profile.html">Mon profil</a>
-      <a href="../user/profile.html#reglages">Paramètres</a>
-      <p class="more-group-title">Aide</p>
-      <a href="../pages/aide.html">Aide</a>
-      <a href="../pages/confidentialite.html">Confidentialité</a>
-        </nav>
-      </details>
+        <!-- Connexion -->
+        <button class="btn-login" id="loginBtn" type="button">
+          <span class="ping"><span></span><i></i></span>
+          <span id="loginLabel" data-i18n="login">Se connecter</span>
+        </button>
+
+        <!-- Plus -->
+        <div class="dd" id="moreDd">
+          <button class="btn-more" id="moreBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Plus">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+          </button>
+          <div class="menu more-menu" id="moreMenu" role="menu" hidden></div>
+        </div>
+      </div>
     </div>
   </header>
-</div>
 
   <main id="top">
 
     <!-- ══════════ HERO ══════════ -->
     <section class="hero" id="transport">
+      <img class="hero-bg" src="images/bg-belfaa.jpg" alt="" aria-hidden="true" />
+      <div class="hero-shade"></div>
       <div class="container hero-inner">
         <nav class="crumbs" aria-label="breadcrumb">
           <span dir="ltr">Kolchi Dyalk</span><span class="sep">›</span><span data-i18n="breadcrumbTransport">Transport</span>
@@ -237,60 +216,51 @@
   </main>
 
   <!-- ══════════ Pied de page ══════════ -->
-  <!-- Pied de page partagé (components/footer.html) -->
-  <!-- Footer identique sur toutes les pages (source : components/footer.html, garder synchronisé) -->
-<div id="site-footer">
-<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 8h4V4h-4a5 5 0 0 0-5 5v3H6v4h3v5h4v-5h4l1-4h-5V9a1 1 0 0 1 1-1z"/></symbol>
-    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
-    <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M21 8a3 3 0 0 0-2-2c-1.7-.5-7-.5-7-.5s-5.3 0-7 .5a3 3 0 0 0-2 2A31 31 0 0 0 2.5 12 31 31 0 0 0 3 16a3 3 0 0 0 2 2c1.7.5 7 .5 7 .5s5.3 0 7-.5a3 3 0 0 0 2-2 31 31 0 0 0-.5-4 31 31 0 0 0-.5-4z"/><path d="m10 9 5 3-5 3z"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
-  </svg>
-
-  <!-- Liens du footer vers la page d'accueil : ce footer est partagé par les pages modules, les ancres #... n'existent que sur l'accueil -->
-  <footer class="site-footer" id="connexion">
-    <div class="footer-main">
-      <div class="container footer-grid">
-        <div class="footer-brand">
-          <a class="brand brand-footer" href="../index.html#accueil">
-            <img src="../assets/logo/logo-200.webp" alt="">
-            <span class="brand-name">Kolchi Dyalk</span>
-          </a>
-          <p class="footer-slogan">Belfaa, notre fierté.<br><em>Notre avenir ensemble.</em></p>
+  <footer class="site-footer">
+    <div class="container foot-grid">
+      <div class="foot-brand">
+        <span class="foot-logo"><img src="images/logo.png" alt="Kolchi Dyalk" /></span>
+        <div>
+          <span class="foot-name">Kolchi Dyalk</span>
+          <span class="foot-ar" dir="rtl">كولشي ديالك</span>
         </div>
-        <div class="footer-column">
-          <h3>Liens utiles</h3><a href="../pages/aide.html">Aide</a><a href="../pages/confidentialite.html">Confidentialité</a>
-        </div>
-        <div class="footer-column social-column">
-          <h3>Suivez-nous</h3>
-          <div class="social-links">
-            <a href="#facebook" aria-label="Facebook"><svg><use href="#i-facebook"/></svg></a>
-            <a href="#youtube" aria-label="YouTube"><svg><use href="#i-youtube"/></svg></a>
-            <a href="#instagram" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a>
-            <a class="x-social" href="#x" aria-label="X">𝕏</a>
-          </div>
-        </div>
-        <div class="footer-column newsletter">
-          <h3>Restez informé</h3>
-          <p>Recevez les actualités de votre région.</p>
-          <form class="newsletter-form" action="#" method="get">
-            <label class="sr-only" for="newsletter-email">Votre adresse e-mail</label>
-            <input id="newsletter-email" type="email" placeholder="Votre email" autocomplete="email">
-            <button type="submit" aria-label="S’inscrire"><svg><use href="#i-arrow"/></svg></button>
-          </form>
-          <small>Formulaire de démonstration — inscription non activée.</small>
+        <p class="foot-tag" data-i18n="brandTagline">Belfaa, notre fierté.\nNotre avenir ensemble.</p>
+      </div>
+      <nav class="foot-col" aria-label="Liens utiles">
+        <p class="foot-h" data-i18n="footerLinks">Liens utiles</p>
+        <button class="foot-link" type="button" data-soon="linkAbout" data-i18n="linkAbout">À propos</button>
+        <button class="foot-link" type="button" data-soon="linkServices" data-i18n="linkServices">Nos services</button>
+        <button class="foot-link" type="button" data-soon="linkContact" data-i18n="linkContact">Contact</button>
+        <button class="foot-link" type="button" data-soon="linkLegal" data-i18n="linkLegal">Mentions légales</button>
+      </nav>
+      <div class="foot-col">
+        <p class="foot-h" data-i18n="footerFollow">Suivez-nous</p>
+        <div class="socials">
+          <button type="button" data-social="Facebook" aria-label="Facebook">f</button>
+          <button type="button" data-social="YouTube" aria-label="YouTube">▶</button>
+          <button type="button" data-social="Instagram" aria-label="Instagram">◎</button>
+          <button type="button" data-social="X" aria-label="X">✕</button>
         </div>
       </div>
+      <div class="foot-col">
+        <p class="foot-h" data-i18n="footerNewsletter">Restez informé</p>
+        <p class="foot-p" data-i18n="footerNewsletterSub">Recevez les actualités de votre région.</p>
+        <form class="news-form" id="newsForm" novalidate>
+          <label class="sr-only" for="newsEmail">Email</label>
+          <input id="newsEmail" type="email" dir="ltr" data-i18n-ph="footerEmailPlaceholder" placeholder="Votre email" />
+          <button type="submit" aria-label="S'inscrire">→</button>
+        </form>
+        <p class="foot-small" data-i18n="footerDemo">Formulaire de démonstration — inscription non activée.</p>
+      </div>
     </div>
-    <div class="footer-bottom">
-      <div class="container footer-bottom-inner">
-        <p>© 2026 Kolchi Dyalk. Tous droits réservés.</p>
-        <div class="footer-languages"><a href="#fr">Français</a><span>|</span><a href="#ar" lang="ar">العربية</a><span>|</span><a href="#shi">ⵜⴰⵛⵍⵃⵉⵜ</a><span>|</span><a href="#en">English</a></div>
-        <a class="back-top" href="#" aria-label="Retour en haut">↑</a>
+    <div class="foot-bottom">
+      <div class="container foot-bottom-in">
+        <p data-i18n="footerRights">© 2026 Kolchi Dyalk. Tous droits réservés.</p>
+        <div class="foot-langs" id="footLangs"></div>
+        <button class="to-top" id="toTop" type="button" aria-label="Retour en haut">↑</button>
       </div>
     </div>
   </footer>
-</div>
 
   <!-- ══════════ Fenêtre : lignes, destinations & tarifs ══════════ -->
   <div class="modal" id="linesModal" role="dialog" aria-modal="true" aria-labelledby="linesTitle" hidden>
@@ -362,7 +332,6 @@
   <!-- ══════════ Notification ══════════ -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="../js/components.js"></script>
-  <script src="../js/transport.js"></script>
+  <script src="module.js"></script>
 </body>
 </html>

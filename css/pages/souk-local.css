@@ -1,5 +1,5 @@
 /* css/pages/souk-local.css : styles de la page Souk Local (TA-25) */
-/* Couleurs du projet : fond beige #F8EBCF, cartes crème, orange tangerine, */
+/* Couleurs du projet : fond beige #F8E8C9, cartes crème, orange tangerine, */
 /* vert sauge/profond pour « Ouvert » et les boutons Maps, orange doux pour « Fermé ». */
 /* La page répond à « Où trouver ce produit aujourd'hui ? » : catégories en photos d'abord, */
 /* puis les lieux triés ouverts d'abord (et par distance si le GPS est activé). */
@@ -714,42 +714,6 @@ main {
   .souk-lieu-toggle svg,
   .souk-lieu-corps,
   .souk-recherche .button {
-    transition: none;
-  }
-}
-
-/* Cibles tactiles confortables (Fitts) : 44px minimum */
-.souk-populaire,
-.souk-bascule,
-.souk-retour,
-#bouton-gps,
-.souk-voir-lieu,
-.souk-lieu-toggle,
-.souk-recherche .button {
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* Bouton « Voir tous les produits » (plafond Miller) */
-.souk-voir-tout {
-  margin-top: 10px;
-  min-height: 44px;
-  padding: 8px 16px;
-  border: 1px solid var(--souk-ligne);
-  border-radius: 999px;
-  background: var(--souk-ivoire);
-  color: var(--souk-emeraude-fonce);
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.souk-voir-tout:active {
-  transform: scale(0.97);
-}
-@media (prefers-reduced-motion: reduce) {
-  .souk-voir-tout {
     transition: none;
   }
 }

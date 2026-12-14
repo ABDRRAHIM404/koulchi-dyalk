@@ -321,7 +321,7 @@ svg {
   --heading: #382303;
   --body: #5A3E2B;
 
-  background: var(--cream);
+  background: var(--background-beige);
   color: var(--body);
   font-family: inherit;
 }
@@ -337,7 +337,7 @@ svg {
 
 .op-hero {
   padding: 75px 0;
-  background: var(--cream);
+  background: var(--background-beige);
 }
 
 .op-hero-grid {

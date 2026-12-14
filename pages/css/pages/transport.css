@@ -383,3 +383,7 @@ button { cursor: pointer; }
   #linesModal .card { box-shadow: none; }
   .lines-tbl .detail-cell .detail-label { display: block; }
 }
+
+/* Titre hero transport : marron (le blanc vient du hero accueil dans styles.css) */
+.hero .hero-title { color: var(--cocoa-900); text-shadow: none; }
+.hero .hero-title .hl { color: var(--brand-600); }

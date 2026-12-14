@@ -3009,3 +3009,6 @@ p {
 
 /* Eyebrow mission : exactement la couleur des autres sections */
 .mission-header .eyebrow { color: var(--accent); }
+
+/* Avatars équipe : tête visible dans le cercle */
+.team-avatar img { object-position: center 18%; }

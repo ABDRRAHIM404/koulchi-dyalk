@@ -491,3 +491,9 @@ button { cursor: pointer; }
   #linesModal .card { box-shadow: none; }
   .lines-tbl .detail-cell .detail-label { display: block; }
 }
+
+/* Hero transport : fond beige projet, titre marron lisible */
+.hero { background: #F8EBCF; color: var(--cocoa-900); }
+.hero .hero-title { color: var(--cocoa-900); text-shadow: none; }
+.hero .hero-title .hl { color: var(--brand-600); }
+.hero .hero-desc { color: rgb(43 32 20 / .85); }

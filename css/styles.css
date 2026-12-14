@@ -1868,3 +1868,6 @@ svg {
     transition: none;
   }
 }
+
+/* Avatars équipe : tête visible dans le cercle */
+.team-avatar img { object-position: center 18%; }

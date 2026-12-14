@@ -3025,7 +3025,7 @@ p {
   /* Hauteur auto : la barre du navigateur ne redimensionne plus les sections */
   .services, .mission, .team, .contact { min-height: 0; display: block; }
   /* Vitrine services : description toujours visible, hauteur stable */
-  .service-ligne small { max-height: none; opacity: 1; }
+  .service-ligne .service-texte small { max-height: none; opacity: 1; }
   /* Cartes équipe : flottement réduit sur téléphone */
   .team-grid .team-card { animation: none; }
 }

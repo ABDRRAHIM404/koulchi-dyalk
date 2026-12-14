@@ -3012,3 +3012,10 @@ p {
 
 /* Avatars équipe : tête visible dans le cercle */
 .team-avatar img { object-position: center 18%; }
+
+/* --- Mission valeurs téléphone : padding cartes (bug texte collé au bord) --- */
+@media (max-width: 900px) {
+  .mission-values { grid-template-columns: 1fr; gap: 16px; padding-left: 20px; padding-right: 20px; box-sizing: border-box; }
+  .mission-values .value-card,
+  .mission-values .value-card + .value-card { padding: 22px 20px; border-left: 1px solid rgba(242, 133, 0, 0.28); }
+}

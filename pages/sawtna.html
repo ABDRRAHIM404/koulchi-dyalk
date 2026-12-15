@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="css/components/header.css">
     <link rel="stylesheet" href="css/components/navbar.css">
     <link rel="stylesheet" href="css/components/footer.css">
-    <link rel="stylesheet" href="css/pages/sawtna.css?v=2">
+    <link rel="stylesheet" href="css/pages/sawtna.css?v=3">
 </head>
 
 <body id="accueil">
@@ -118,46 +118,63 @@
             </div>
 
 
-            <!-- Fil Sawtna : publier + onglets + publications -->
-            <div class="sawtna-fil">
-
-              <!-- Boite de publication (petite, s'ouvre au clic) -->
-              <div class="composer" id="composer">
-                <div class="composer-haut">
-                  <span class="composer-avatar" aria-hidden="true">KD</span>
-                  <button type="button" class="composer-input" id="composer-ouvrir">Signaler un problème ou proposer une idée…</button>
-                </div>
-                <form class="composer-form" id="composer-form" hidden>
-                  <div class="composer-types" role="radiogroup" aria-label="Type de publication">
-                    <button type="button" class="composer-type actif" data-type="probleme">⚠ Problème</button>
-                    <button type="button" class="composer-type" data-type="idee">💡 Idée</button>
-                  </div>
-                  <input type="text" id="composer-titre" placeholder="Titre (ex : Déchets près du souk)" maxlength="90">
-                  <textarea id="composer-description" rows="3" placeholder="Décrivez le problème ou l'idée…"></textarea>
-                  <div class="composer-ligne">
-                    <input type="text" id="composer-lieu" placeholder="📍 Localisation (quartier, rue…)">
-                    <label class="composer-photo">📷 Photo<input type="file" id="composer-photo-input" accept="image/*" hidden></label>
-                  </div>
-                  <img id="composer-apercu" alt="" hidden>
-                  <p class="composer-erreur" id="composer-erreur" hidden></p>
-                  <div class="composer-actions">
-                    <button type="button" class="composer-annuler" id="composer-annuler">Annuler</button>
-                    <button type="submit" class="composer-publier">Publier</button>
-                  </div>
-                </form>
-              </div>
-
-              <!-- Deux boutons separes : Problemes / Idees -->
-              <div class="fil-onglets" role="tablist" aria-label="Publications Sawtna">
-                <button type="button" class="fil-onglet actif" data-fil="probleme" role="tab">⚠ Problèmes</button>
-                <button type="button" class="fil-onglet" data-fil="idee" role="tab">💡 Idées</button>
-              </div>
-
-              <!-- Publications -->
-              <div class="fil-posts" id="fil-posts"></div>
-              <p class="fil-vide" id="fil-vide" hidden>Aucune publication pour le moment. Soyez le premier à publier !</p>
+            <!-- Deux cartes principales -->
+            <div class="hero-cards">
+                <article class="hero-card">
+                    <div class="hero-card-icon problem-icon">⚠</div>
+                    <div class="hero-card-text">
+                        <h3>Problèmes du quartier</h3>
+                        <p>Signalez un problème et votez pour les priorités de votre quartier.</p>
+                        <a href="sawtna-fil.html?fil=probleme" class="hero-card-button">Voir les problèmes <span>➜</span></a>
+                    </div>
+                    <div class="hero-card-image"><img src="../assets/images/sawtna/prblm.png" alt="Rue en mauvais état à Belfaa"></div>
+                </article>
+                <article class="hero-card">
+                    <div class="hero-card-icon idea-icon">💡</div>
+                    <div class="hero-card-text">
+                        <h3>Idées de développement</h3>
+                        <p>Proposez vos idées et soutenez les projets qui comptent.</p>
+                        <a href="sawtna-fil.html?fil=idee" class="hero-card-button">Voir les idées <span>➜</span></a>
+                    </div>
+                    <div class="hero-card-image"><img src="../assets/images/sawtna/espacerobotique.png" alt="Espace robotique pour les jeunes"></div>
+                </article>
             </div>
+        </section>
 
+        <!-- PRIORITÉS DE LA COMMUNAUTÉ -->
+        <section class="community-section" id="problemes">
+            <div class="community-title">
+                <div class="community-title-left">
+                    <span class="community-icon">👥</span>
+                    <h2>Les priorités de la communauté</h2>
+                </div>
+                <div class="community-line"></div>
+                <a href="sawtna-fil.html" class="see-all">Voir tout <span>➜</span></a>
+            </div>
+            <div class="priorities-grid">
+                <article class="priority-panel">
+                    <div class="priority-heading"><span>⚠️</span><h3>Problèmes les plus signalés</h3></div>
+                    <div class="priority-content">
+                        <div class="ranking-list">
+                            <div class="ranking-item"><span class="rank-number">1</span><span class="rank-name">Accumulation des déchets</span><div class="rank-progress"><span style="width: 75%"></span></div><strong class="rank-votes">180</strong><span class="rank-like">👍</span></div>
+                            <div class="ranking-item"><span class="rank-number">2</span><span class="rank-name">Mauvais état des routes</span><div class="rank-progress"><span style="width: 48%"></span></div><strong class="rank-votes">120</strong><span class="rank-like">👍</span></div>
+                            <div class="ranking-item"><span class="rank-number">3</span><span class="rank-name">Manque d'éclairage</span><div class="rank-progress"><span style="width: 33%"></span></div><strong class="rank-votes">95</strong><span class="rank-like">👍</span></div>
+                        </div>
+                        <div class="priority-image"><img src="../assets/images/sawtna/déchets.png" alt="Déchets accumulés"></div>
+                    </div>
+                </article>
+                <article class="priority-panel" id="idees">
+                    <div class="priority-heading"><span>💡</span><h3>Idées les plus soutenues</h3></div>
+                    <div class="priority-content">
+                        <div class="ranking-list">
+                            <div class="ranking-item"><span class="rank-number">1</span><span class="rank-name">Créer un espace vert</span><div class="rank-progress"><span style="width: 75%"></span></div><strong class="rank-votes">160</strong><span class="rank-like">👍</span></div>
+                            <div class="ranking-item"><span class="rank-number">2</span><span class="rank-name">Améliorer le transport local</span><div class="rank-progress"><span style="width: 48%"></span></div><strong class="rank-votes">130</strong><span class="rank-like">👍</span></div>
+                            <div class="ranking-item"><span class="rank-number">3</span><span class="rank-name">Construire une bibliothèque</span><div class="rank-progress"><span style="width: 33%"></span></div><strong class="rank-votes">90</strong><span class="rank-like">👍</span></div>
+                        </div>
+                        <div class="priority-image"><img src="../assets/images/sawtna/espacevert.png" alt="Espace vert"></div>
+                    </div>
+                </article>
+            </div>
         </section>
 
         <!-- =====================================
@@ -265,6 +282,5 @@
 </div>
 
     <script src="../js/components.js"></script>
-    <script src="../js/sawtna.js?v=2"></script>
 </body>
 </html>

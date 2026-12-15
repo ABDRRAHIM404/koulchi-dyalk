@@ -3,7 +3,7 @@
   "use strict";
 
   var CLE = "kolchi-sawtna-posts";
-  var filActif = "probleme";
+  var filActif = new URLSearchParams(location.search).get("fil") === "idee" ? "idee" : "probleme";
   var typeChoisi = "probleme";
   var photoData = "";
 
@@ -161,5 +161,8 @@
     afficher();
   });
 
+  document.querySelectorAll(".fil-onglet").forEach(function (o) {
+    o.classList.toggle("actif", o.dataset.fil === filActif);
+  });
   afficher();
 })();

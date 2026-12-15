@@ -115,9 +115,20 @@
     if (!fichier) return;
     var lecteur = new FileReader();
     lecteur.onload = function () {
-      photoData = lecteur.result;
-      apercu.src = photoData;
-      apercu.hidden = false;
+      /* Photo reduite avant sauvegarde (stockage navigateur limite) */
+      var img = new Image();
+      img.onload = function () {
+        var max = 900;
+        var ratio = Math.min(1, max / Math.max(img.width, img.height));
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * ratio);
+        canvas.height = Math.round(img.height * ratio);
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        photoData = canvas.toDataURL("image/jpeg", 0.82);
+        apercu.src = photoData;
+        apercu.hidden = false;
+      };
+      img.src = lecteur.result;
     };
     lecteur.readAsDataURL(fichier);
   });

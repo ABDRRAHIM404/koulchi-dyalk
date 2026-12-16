@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="css/components/header.css" />
   <link rel="stylesheet" href="css/components/navbar.css" />
   <link rel="stylesheet" href="css/components/footer.css" />
-  <link rel="stylesheet" href="css/pages/transport.css" />
+  <link rel="stylesheet" href="transport.css" />
 </head>
 <body>
 
@@ -66,13 +66,8 @@
       <details class="mobile-menu">
         <summary aria-label="Ouvrir le menu"><span></span><span></span><span></span></summary>
         <nav aria-label="Navigation mobile">
-          <a href="../index.html">Accueil</a>
-          <a href="../pages/souk-local.html">Souk Local</a>
-          <a href="../pages/hirfa.html">Hirfa</a>
-          <a href="../pages/oppo.html">Opportunités et événements</a>
-          <a href="../pages/transport.html">Transport</a>
-          <a href="../pages/sawtna.html">Sawtna</a>
-          
+          <a href="../index.html">Accueil</a><a href="../pages/souk-local.html">Souk Local</a><a href="../pages/hirfa.html">Hirfa</a>
+          <a href="../pages/oppo.html">Opportunités</a><a href="../pages/transport.html">Transport</a><a href="../pages/sawtna.html">Sawtna</a>
           <a href="../pages/login.html">Se connecter</a>
       <p class="more-group-title">Compte et réglages</p>
       <details class="langue-dropdown"><summary>Langue : <span class="langue-actuelle">Français</span></summary><div class="langue-options"><button type="button" data-lang="fr" class="more-lang-active">Français</button><button type="button" data-lang="ar" lang="ar" dir="rtl">العربية</button><button type="button" data-lang="shi">ⵜⴰⵛⵍⵃⵉⵜ</button><button type="button" data-lang="en">English</button></div></details>
@@ -106,7 +101,7 @@
           <br /><span data-i18n="heroTitle3">au même endroit.</span>
         </h1>
 
-        <p class="hero-desc" data-i18n="heroDesc">Taxis et bus : lignes aller-retour, tarifs, points de départ, emplacements des stations et contacts des transporteurs.</p>
+        <p class="hero-desc" data-i18n="heroDesc">Taxis et bus : lignes aller-retour, tarifs, points de départ, emplacements des stations.</p>
 
         <div class="hero-ctas">
           <button class="btn-cta" id="heroLines" type="button"><span data-i18n="heroCtaLines">Voir toutes les lignes et tarifs</span> <span class="arr">→</span></button>
@@ -121,6 +116,11 @@
         </dl>
 
         <p class="notice" data-i18n="heroNotice">Horaires approximatifs et indicatifs (pas d'horaires officiels exacts) — voir le tableau ci-dessous.</p>
+      </div>
+
+      <!-- Photo de bus couvre tout le carré, à côté du texte -->
+      <div class="hero-visual">
+        <img src="agadir.jpg" alt="Bus de transport à Agadir" />
       </div>
     </section>
 
@@ -216,7 +216,7 @@
               <p class="map-name" id="mapName"></p>
               <span class="map-coords" id="mapCoords" dir="ltr"></span>
             </div>
-            <iframe id="mapFrame" class="map-frame" title="Carte" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <iframe id="mapFrame" class="map-frame" title="Carte satellite Google Maps" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
             <div class="map-actions">
               <button class="btn-small" id="copyBtn" type="button" data-i18n="copyCoords">Copier les coordonnées</button>
               <a class="btn-small dark" id="mapsLink" href="#" target="_blank" rel="noreferrer" data-i18n="openMaps">Google Maps</a>
@@ -226,19 +226,6 @@
       </div>
     </section>
 
-    <!-- ══════════ 04 — Transporteurs ══════════ -->
-    <section class="section" id="transporteurs">
-      <div class="container">
-        <div class="sec-head">
-          <span class="sec-index" data-i18n="sectionProvIndex">04</span>
-          <span class="sec-eyebrow" data-i18n="sectionProvEyebrow">Transporteurs</span>
-          <span class="sec-line"></span>
-          <h2 class="sec-title" data-i18n="sectionProvTitle">Contacts des transporteurs</h2>
-        </div>
-        <div class="prov-grid" id="provGrid"></div>
-        <p class="prov-note" data-i18n="providerDemoNote">* Numéros de contact temporaires (démo).</p>
-      </div>
-    </section>
   </main>
 
   <!-- ══════════ Pied de page ══════════ -->
@@ -264,7 +251,8 @@
           <p class="footer-slogan">Belfaa, notre fierté.<br><em>Notre avenir ensemble.</em></p>
         </div>
         <div class="footer-column">
-          <h3>Liens utiles</h3><a href="../pages/aide.html">Aide</a><a href="../pages/confidentialite.html">Confidentialité</a>
+          <h3>Liens utiles</h3>
+          <a href="../index.html#accueil">À propos</a><a href="../pages/publication.html">Publier</a><a href="../pages/aide.html">Aide</a><a href="../pages/confidentialite.html">Confidentialité</a><a href="../index.html#contact">Contact</a>
         </div>
         <div class="footer-column social-column">
           <h3>Suivez-nous</h3>
@@ -341,14 +329,12 @@
                   <th class="hide-sm" data-i18n="colDistance">Distance</th>
                   <th class="hide-md" data-i18n="colDuration">Durée</th>
                   <th data-i18n="colFare">Tarif</th>
-                  <th data-i18n="colProvider">Transporteur</th>
-                  <th data-i18n="colContact">Contact + ★</th>
                 </tr>
               </thead>
               <tbody id="linesBody"></tbody>
             </table>
           </div>
-          <p class="card-foot-note" data-i18n="fareFootnote">* Bus 33X Express : 8 DH • Bus 33 : 6 DH • Tarifs indicatifs.</p>
+          <p class="card-foot-note" data-i18n="fareFootnote">* Bus 40 / 41 / 42 — tarifs indicatifs.</p>
         </div>
         <p class="notice-box" data-i18n="modalNotice">Les horaires sont approximatifs et indicatifs (≈).</p>
       </div>
@@ -367,7 +353,6 @@
   <!-- ══════════ Notification ══════════ -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="../js/components.js"></script>
-  <script src="../js/transport.js"></script>
+  <script src="transport.js"></script>
 </body>
 </html>

@@ -41,7 +41,7 @@
       settingsMsg: "Les paramètres seront disponibles dans les prochaines versions.",
       breadcrumbTransport: "Transport", heroBadge: "Module Transport — Commune de Belfaa",
       heroTitle1: "Tout le ", heroTitleHighlight: "transport", heroTitle2: ",", heroTitle3: "au même endroit.",
-      heroDesc: "Taxis et bus : lignes aller-retour (axe Belfaa ⇄ Inezgane complet), tarifs, points de départ et horaires approximatifs, emplacements précis des stations et contacts des transporteurs.",
+      heroDesc: "Taxis et bus : lignes aller-retour (axe Belfaa ⇄ Inezgane complet), tarifs, points de départ et horaires approximatifs, emplacements précis des stations.",
       heroCtaLines: "Voir toutes les lignes et tarifs", heroCtaMap: "Carte & stations",
       statMeans: "moyens de transport", statLines: "lignes (A/R)", statStations: "stations précises", statProviders: "transporteurs",
       heroNotice: "Horaires approximatifs et indicatifs (pas d'horaires officiels exacts) — voir le tableau ci-dessous.",
@@ -55,7 +55,6 @@
       netTaxi: "Taxi", netBus: "Bus", netNoLink: "—", netFoot: "* Tarifs indicatifs selon la distance. Vérifiez auprès du transporteur.",
       sectionMapIndex: "03", sectionMapEyebrow: "Carte & Stations", sectionMapTitle: "Emplacements des stations sur la carte",
       copyCoords: "Copier les coordonnées", copied: "Copié !", openMaps: "Google Maps",
-      sectionProvIndex: "04", sectionProvEyebrow: "Transporteurs", sectionProvTitle: "Contacts des transporteurs",
       addProvider: "Vous êtes transporteur ? Ajoutez votre ligne — gratuit",
       providerDemoNote: "* Numéros de contact temporaires (démo) — à remplacer par les numéros officiels avant le lancement.",
       verified: "Vérifié", call: "Appeler", whatsapp: "WhatsApp",
@@ -66,10 +65,10 @@
       clear: "Effacer", clearFilters: "Effacer les filtres", all: "Tous", dirAll: "Tous", dirOut: "Belfaa → Inezgane", dirBack: "Inezgane → Belfaa",
       filterByDir: "Filtrer par direction", filterByType: "Filtrer par type", resultsFound: "trouvé(s)",
       noResults: "Aucun résultat pour", noResultsHint: "Essayez en arabe ou en français — ex. Inezgane ou إنزكان",
-      colVehicle: "Véhicule", colLine: "Ligne", colRoute: "Trajet", colStops: "Arrêts", colDistance: "Distance", colDuration: "Durée", colFare: "Tarif", colProvider: "Transporteur", colContact: "Contact + ★",
+      colVehicle: "Véhicule", colLine: "Ligne", colRoute: "Trajet", colStops: "Arrêts", colDistance: "Distance", colDuration: "Durée", colFare: "Tarif",
       stopsOnRoute: "Arrêts sur la ligne", departurePlaceLabel: "Point de départ :", firstDepLabel: "Premier départ :", lastDepLabel: "Dernier départ :", freqLabel: "Fréquence :", approxTimes: "(horaires approximatifs ≈)",
       favAdded: "Ligne ajoutée aux favoris", favRemoved: "Ligne retirée des favoris",
-      fareFootnote: "* Bus 33X Express (via Sidi Bibi) : 8 DH • Bus 33 : 6 DH • Tarifs indicatifs susceptibles de changer.",
+      fareFootnote: "* Bus 40 / 41 / 42 — tarifs indicatifs susceptibles de changer.",
       modalNotice: "Les horaires de départ et de fin de service sont approximatifs et indicatifs (≈). Confirmez auprès du transporteur ou à la station.",
       footerLinks: "Liens utiles", footerFollow: "Suivez-nous", footerNewsletter: "Restez informé", footerNewsletterSub: "Recevez les actualités de votre région.",
       footerEmailPlaceholder: "Votre email", footerEmailThanks: "Merci ! Votre email a bien été reçu.", footerDemo: "Formulaire de démonstration — inscription non activée.",
@@ -105,7 +104,7 @@
       settingsMsg: "Settings will be available in upcoming versions.",
       breadcrumbTransport: "Transport", heroBadge: "Transport Module — Commune of Belfaa",
       heroTitle1: "All ", heroTitleHighlight: "transport", heroTitle2: ",", heroTitle3: "in one place.",
-      heroDesc: "Taxis and buses: round-trip routes (full Belfaa ⇄ Inezgane axis), fares, departure points and approximate schedules, precise station locations and carrier contacts.",
+      heroDesc: "Taxis and buses: round-trip routes (full Belfaa ⇄ Inezgane axis), fares, departure points and approximate schedules, precise station locations.",
       heroCtaLines: "View all routes & fares", heroCtaMap: "Map & stations",
       statMeans: "transport means", statLines: "routes (round-trip)", statStations: "precise stations", statProviders: "carriers",
       heroNotice: "Approximate and indicative schedules (no exact official timetables) — see the table below.",
@@ -119,7 +118,6 @@
       netTaxi: "Taxi", netBus: "Bus", netNoLink: "—", netFoot: "* Indicative fares based on distance. Check with the carrier.",
       sectionMapIndex: "03", sectionMapEyebrow: "Map & Stations", sectionMapTitle: "Station locations on the map",
       copyCoords: "Copy coordinates", copied: "Copied!", openMaps: "Google Maps",
-      sectionProvIndex: "04", sectionProvEyebrow: "Carriers", sectionProvTitle: "Carrier contacts",
       addProvider: "Are you a carrier? Add your route — free",
       providerDemoNote: "* Temporary contact numbers (demo) — to be replaced with official numbers before launch.",
       verified: "Verified", call: "Call", whatsapp: "WhatsApp",
@@ -130,10 +128,10 @@
       clear: "Clear", clearFilters: "Clear filters", all: "All", dirAll: "All", dirOut: "Belfaa → Inezgane", dirBack: "Inezgane → Belfaa",
       filterByDir: "Filter by direction", filterByType: "Filter by vehicle type", resultsFound: "found",
       noResults: "No results for", noResultsHint: "Try in Arabic or French — e.g. Inezgane or إنزكان",
-      colVehicle: "Vehicle", colLine: "Line", colRoute: "Route", colStops: "Stops", colDistance: "Distance", colDuration: "Duration", colFare: "Fare", colProvider: "Carrier", colContact: "Contact + ★",
+      colVehicle: "Vehicle", colLine: "Line", colRoute: "Route", colStops: "Stops", colDistance: "Distance", colDuration: "Duration", colFare: "Fare",
       stopsOnRoute: "Stops on route", departurePlaceLabel: "Departure point:", firstDepLabel: "First departure:", lastDepLabel: "Last departure:", freqLabel: "Frequency:", approxTimes: "(approximate times ≈)",
       favAdded: "Route added to favorites", favRemoved: "Route removed from favorites",
-      fareFootnote: "* Bus 33X Express (via Sidi Bibi): 8 DH • Bus 33: 6 DH • Indicative fares subject to change.",
+      fareFootnote: "* Bus 40 / 41 / 42 — indicative fares subject to change.",
       modalNotice: "Departure and end-of-service times are approximate (≈). Confirm with the carrier or at the station.",
       footerLinks: "Useful links", footerFollow: "Follow us", footerNewsletter: "Stay informed", footerNewsletterSub: "Receive news from your region.",
       footerEmailPlaceholder: "Your email", footerEmailThanks: "Thank you! Your email has been received.", footerDemo: "Demo form — subscription not active.",
@@ -169,7 +167,7 @@
       settingsMsg: "ستتوفر الإعدادات في الإصدارات القادمة.",
       breadcrumbTransport: "النقل", heroBadge: "وحدة النقل — جماعة بلفاع",
       heroTitle1: "كل وسائل ", heroTitleHighlight: "النقل", heroTitle2: "،", heroTitle3: "في مكان واحد.",
-      heroDesc: "سيارات الأجرة والحافلات: الخطوط في الاتجاهين (محور بلفاع ⇄ إنزكان كاملاً)، الأثمنة، أماكن الانطلاق والأوقات التقريبية، المواقع الدقيقة للمحطات ووسائل الاتصال بالناقلين.",
+      heroDesc: "سيارات الأجرة والحافلات: الخطوط في الاتجاهين (محور بلفاع ⇄ إنزكان كاملاً)، الأثمنة، أماكن الانطلاق والأوقات التقريبية، المواقع الدقيقة للمحطات.",
       heroCtaLines: "عرض جميع الخطوط والأثمنة", heroCtaMap: "الخريطة والمحطات",
       statMeans: "وسائل نقل", statLines: "خطوط (ذهاب وإياب)", statStations: "محطات دقيقة", statProviders: "ناقلون",
       heroNotice: "أوقات تقريبية واسترشادية (لا توجد مواعيد رسمية دقيقة) — راجع الجدول أدناه.",
@@ -183,7 +181,6 @@
       netTaxi: "طاكسي", netBus: "حافلة", netNoLink: "—", netFoot: "* أثمنة استرشادية حسب المسافة. تأكد من الناقل.",
       sectionMapIndex: "03", sectionMapEyebrow: "الخريطة والمحطات", sectionMapTitle: "مواقع المحطات على الخريطة",
       copyCoords: "نسخ الإحداثيات", copied: "تم النسخ!", openMaps: "خرائط Google",
-      sectionProvIndex: "04", sectionProvEyebrow: "الناقلون", sectionProvTitle: "وسائل الاتصال بالناقلين",
       addProvider: "هل أنت ناقل؟ أضف خطك — مجاناً",
       providerDemoNote: "* أرقام الاتصال مؤقتة (للعرض) — سيتم استبدالها بالأرقام الرسمية قبل الإطلاق.",
       verified: "موثّق", call: "اتصال", whatsapp: "واتساب",
@@ -194,10 +191,10 @@
       clear: "مسح", clearFilters: "مسح الفلاتر", all: "الكل", dirAll: "الكل", dirOut: "بلفاع ← إنزكان", dirBack: "إنزكان ← بلفاع",
       filterByDir: "تصفية حسب الاتجاه", filterByType: "تصفية حسب وسيلة النقل", resultsFound: "نتيجة",
       noResults: "لا توجد نتائج لـ", noResultsHint: "جرّب الكتابة بالعربية أو الفرنسية — مثال: Inezgane أو إنزكان",
-      colVehicle: "الوسيلة", colLine: "الخط", colRoute: "المسار", colStops: "المحطات", colDistance: "المسافة", colDuration: "المدة", colFare: "الثمن", colProvider: "الناقل", colContact: "تواصل + ★",
+      colVehicle: "الوسيلة", colLine: "الخط", colRoute: "المسار", colStops: "المحطات", colDistance: "المسافة", colDuration: "المدة", colFare: "الثمن",
       stopsOnRoute: "محطات الخط", departurePlaceLabel: "مكان الانطلاق:", firstDepLabel: "أول انطلاق:", lastDepLabel: "آخر انطلاق:", freqLabel: "التردد:", approxTimes: "(أوقات تقريبية ≈)",
       favAdded: "تمت إضافة الخط إلى المفضلة", favRemoved: "تمت إزالة الخط من المفضلة",
-      fareFootnote: "* الحافلة 33X السريع (عبر سيدي بيبي): 8 دراهم • الحافلة 33: 6 دراهم • الأثمنة استرشادية وقابلة للتغيير.",
+      fareFootnote: "* الحافلات 40 / 41 / 42 — الأثمنة استرشادية وقابلة للتغيير.",
       modalNotice: "أوقات بداية ونهاية الخدمة تقريبية واسترشادية (≈). تأكد من الناقل أو المحطة قبل السفر.",
       footerLinks: "روابط مفيدة", footerFollow: "تابعونا", footerNewsletter: "ابقَ على اطلاع", footerNewsletterSub: "تلقَّ أخبار منطقتك.",
       footerEmailPlaceholder: "بريدك الإلكتروني", footerEmailThanks: "شكراً! تم استلام بريدك الإلكتروني.", footerDemo: "نموذج تجريبي — الاشتراك غير مفعّل.",
@@ -233,7 +230,7 @@
       settingsMsg: "الإعدادات غادي تكون من بعد.",
       breadcrumbTransport: "النقل", heroBadge: "وحدة النقل — جماعة بلفاع",
       heroTitle1: "كلشي ديال ", heroTitleHighlight: "النقل", heroTitle2: "،", heroTitle3: "فبلايصتو.",
-      heroDesc: "طاكسي وكار: الخطوط ذهاب وإياب (محور بلفاع ⇄ إنزكان كامل)، الأثمنة، بلايص الانطلاق وأوقات تقريبية، البلايص ديال المحطات بالضبط وكونتاكت الناقلين.",
+      heroDesc: "طاكسي وكار: الخطوط ذهاب وإياب (محور بلفاع ⇄ إنزكان كامل)، الأثمنة، بلايص الانطلاق وأوقات تقريبية، البلايص ديال المحطات بالضبط.",
       heroCtaLines: "شوف الخطوط والأثمنة كاملين", heroCtaMap: "الخريطة والمحطات",
       statMeans: "وسائل نقل", statLines: "خطوط (ذهاب وإياب)", statStations: "محطات بالضبط", statProviders: "نواقلين",
       heroNotice: "الأوقات تقريبية واسترشادية (ماشي مواعيد رسمية بالضبط) — شوف الجدول التحت.",
@@ -247,7 +244,6 @@
       netTaxi: "طاكسي", netBus: "طوبيس", netNoLink: "—", netFoot: "* الأثمنة استرشادية حسب المسافة. تأكد مع الناقل.",
       sectionMapIndex: "03", sectionMapEyebrow: "الخريطة والمحطات", sectionMapTitle: "بلايص المحطات فالخريطة",
       copyCoords: "نسخ الإحداثيات", copied: "تنسخات!", openMaps: "خرائط Google",
-      sectionProvIndex: "04", sectionProvEyebrow: "الناقلين", sectionProvTitle: "كونتاكت ديال الناقلين",
       addProvider: "راك ناقل؟ زيد خطك — فابور",
       providerDemoNote: "* أرقام الكونتاكت مؤقتة (للعرض) — غادي تعوّض بالأرقام الرسمية قبل الإطلاق.",
       verified: "موثّق", call: "عيّط", whatsapp: "واتساب",
@@ -258,10 +254,10 @@
       clear: "مسح", clearFilters: "مسح الفلاتر", all: "الكل", dirAll: "الكل", dirOut: "بلفاع ← إنزكان", dirBack: "إنزكان ← بلفاع",
       filterByDir: "فرز حسب الاتجاه", filterByType: "فرز حسب الوسيلة", resultsFound: "لقينا",
       noResults: "ما كاين حتى نتيجة لـ", noResultsHint: "جرب بالعربية ولا بالفرانساوي — مثال: Inezgane ولا إنزكان",
-      colVehicle: "الوسيلة", colLine: "الخط", colRoute: "المسار", colStops: "المحطات", colDistance: "المسافة", colDuration: "المدة", colFare: "الثمن", colProvider: "الناقل", colContact: "تواصل + ★",
+      colVehicle: "الوسيلة", colLine: "الخط", colRoute: "المسار", colStops: "المحطات", colDistance: "المسافة", colDuration: "المدة", colFare: "الثمن",
       stopsOnRoute: "المحطات فالخط", departurePlaceLabel: "بلاصة الانطلاق:", firstDepLabel: "أول انطلاق:", lastDepLabel: "آخر انطلاق:", freqLabel: "التردد:", approxTimes: "(أوقات تقريبية ≈)",
       favAdded: "تزاد الخط للمفضلة", favRemoved: "تحيّد الخط من المفضلة",
-      fareFootnote: "* الكار 33X إكسبريس (سيدي بيبي مباشرة بلا الغردانة): 8 DH • الكار 33: 6 DH • الأثمنة استرشادية وقد تتبدل.",
+      fareFootnote: "* الكار 40 / 41 / 42 — الأثمنة استرشادية وقد تتبدل.",
       modalNotice: "أوقات البداية والنهاية ديال الخدمة تقريبية واسترشادية (≈) — ماشي مواعيد رسمية بالضبط. تأكد من الناقل ولا المحطة قبل ما تمشي.",
       footerLinks: "روابط مهمة", footerFollow: "تابعنا", footerNewsletter: "بقا على جديد", footerNewsletterSub: "توصل بأخبار المنطقة ديالك.",
       footerEmailPlaceholder: "الإيميل ديالك", footerEmailThanks: "مرسي! وصلنا الإيميل ديالك.", footerDemo: "فورم تجريبي — الاشتراك ماشي مفعّل.",
@@ -302,8 +298,8 @@
   function destImg(name) { return DEST_IMG[name] || px('10282949'); }
 
   var MEANS = [
-    { id: 'grand-taxi', name: 'typeGrandTaxi', img: '../assets/images/mission-belfaa.jpg', lines: 8, from: 8 },
-    { id: 'bus', name: 'typeBus', img: '../assets/images/mission-belfaa.jpg', lines: 6, from: 4 }
+    { id: 'grand-taxi', name: 'typeGrandTaxi', img: '../assets/images/taxi-agadir.jpg', lines: 4, from: 8 },
+    { id: 'bus', name: 'typeBus', img: '../assets/images/bus-agadir.jpg', lines: 2, from: 4 }
   ];
 
   var PROVIDERS = [
@@ -317,31 +313,23 @@
   }
 
   var STATIONS = [
-    { id: 's1', name: 'Gare Routière Belfaa — Départ', detail: 'Route Principale, devant la Mosquée Centrale', lat: 30.0582, lng: -9.5618, served: ['grand-taxi', 'bus'] },
-    { id: 's2', name: 'Arrêt Central Sidi Bibi', detail: 'Boulevard principal, en face de la pharmacie', lat: 30.2378, lng: -9.5288, served: ['grand-taxi', 'bus'] },
-    { id: 's3', name: 'Gare Routière Inezgane', detail: 'Quartier Charaf, côté guichet CTM', lat: 30.3675, lng: -9.5372, served: ['grand-taxi', 'bus'] },
-    { id: 's4', name: 'Arrêt Ait Melloul', detail: 'Avenue Hassan II, arrêt grand taxi', lat: 30.3379, lng: -9.5007, served: ['grand-taxi', 'bus'] },
-    { id: 's5', name: 'Gare Routière Agadir', detail: 'Cité Al Massira, entrée principale', lat: 30.4278, lng: -9.5981, served: ['grand-taxi', 'bus'] },
-    { id: 's6', name: 'Station Grand Taxi Biougra', detail: 'Marché hebdomadaire, porte est', lat: 30.264, lng: -9.357, served: ['grand-taxi'] },
-    { id: 's7', name: 'Gare Routière Tiznit', detail: 'Entrée nord de la ville, côté avenue', lat: 29.6974, lng: -9.7322, served: ['grand-taxi'] }
+    { id: 's1', name: 'Gare Routière Belfaa — Départ', detail: 'Route Principale, devant la Mosquée Centrale', lat: 30.056194, lng: -9.562587, served: ['grand-taxi', 'bus'] },
+    { id: 's2', name: 'Arrêt Central Sidi Bibi', detail: 'Boulevard principal, en face de la pharmacie', lat: 30.2365421, lng: -9.5274561, served: ['grand-taxi', 'bus'] },
+    { id: 's3', name: 'Gare Routière Inezgane', detail: 'Quartier Charaf, côté guichet CTM', lat: 30.359533, lng: -9.5272051, served: ['grand-taxi', 'bus'] },
+    { id: 's4', name: 'Arrêt Ait Melloul', detail: 'Avenue Hassan II, arrêt grand taxi', lat: 30.3378244, lng: -9.5045605, served: ['grand-taxi', 'bus'] },
+    { id: 's5', name: 'Gare Routière Agadir', detail: 'Cité Al Massira, entrée principale', lat: 30.4157677, lng: -9.5650205, served: ['grand-taxi', 'bus'] },
+    { id: 's6', name: 'Station Grand Taxi Biougra', detail: 'Marché hebdomadaire, porte est', lat: 30.2226069, lng: -9.3681494, served: ['grand-taxi'] },
+    { id: 's7', name: 'Gare Routière Tiznit', detail: 'Entrée nord de la ville, côté avenue', lat: 29.6911692, lng: -9.720016, served: ['grand-taxi'] }
   ];
 
   /* Lignes / trajets (les mêmes données que la version React) */
   var ROUTES = [
-    { id: 'a1', type: 'grand-taxi', to: 'Inezgane', toAr: 'إنزكان', km: 38, dur: '≈ 50 min', fare: 15, stops: ['Belfaa — Gare Routière', 'Sidi Bibi — Arrêt Central', 'El Guerdane', 'Inezgane — Gare Routière'], prov: 'coop-taxis', dp: 'Belfaa — Gare Routière', dpAr: 'بلفاع — المحطة الطرقية', first: '≈ 06:00', last: '≈ 20:00', freq: 'كل 10–20 د (ملي كتعمر)' },
-    { id: 'a2', type: 'grand-taxi', from: 'Inezgane', fromAr: 'إنزكان', to: 'Belfaa', toAr: 'بلفاع', km: 38, dur: '≈ 50 min', fare: 15, stops: ['Inezgane — Gare Routière', 'El Guerdane', 'Sidi Bibi — Arrêt Central', 'Belfaa — Gare Routière'], prov: 'coop-taxis', dp: 'Inezgane — Gare Routière', dpAr: 'إنزكان — المحطة الطرقية', first: '≈ 06:00', last: '≈ 20:30', freq: 'كل 10–20 د (ملي كتعمر)' },
-    { id: 'a3', type: 'bus', code: '33', to: 'Inezgane', toAr: 'إنزكان', km: 38, dur: '≈ 1h', fare: 6, stops: ['Belfaa — Gare Routière', 'Douar Lahna', 'Sidi Bibi — Arrêt Central', 'El Guerdane', 'Inezgane — Gare Routière'], prov: 'autocar-souss', dp: 'Belfaa — Gare Routière', dpAr: 'بلفاع — المحطة الطرقية', first: '≈ 06:30', last: '≈ 19:30', freq: 'كل 30–45 د (تقريبي)' },
-    { id: 'a4', type: 'bus', code: '33', from: 'Inezgane', fromAr: 'إنزكان', to: 'Belfaa', toAr: 'بلفاع', km: 38, dur: '≈ 1h', fare: 6, stops: ['Inezgane — Gare Routière', 'El Guerdane', 'Sidi Bibi — Arrêt Central', 'Douar Lahna', 'Belfaa — Gare Routière'], prov: 'autocar-souss', dp: 'Inezgane — Gare Routière', dpAr: 'إنزكان — المحطة الطرقية', first: '≈ 06:30', last: '≈ 19:30', freq: 'كل 30–45 د (تقريبي)' },
-    { id: 'b3', type: 'bus', code: '33X', to: 'Inezgane', toAr: 'إنزكان', km: 38, dur: '≈ 40 min', fare: 8, stops: ['Belfaa — Gare Routière', 'Sidi Bibi — Arrêt Central', 'Inezgane — Gare Routière'], prov: 'autocar-souss', dp: 'Belfaa — Gare Routière', dpAr: 'بلفاع — المحطة الطرقية', first: '≈ 07:00', last: '≈ 19:00', freq: 'كل 45–60 د (تقريبي)' },
-    { id: 'b4', type: 'bus', code: '33X', from: 'Inezgane', fromAr: 'إنزكان', to: 'Belfaa', toAr: 'بلفاع', km: 38, dur: '≈ 40 min', fare: 8, stops: ['Inezgane — Gare Routière', 'Sidi Bibi — Arrêt Central', 'Belfaa — Gare Routière'], prov: 'autocar-souss', dp: 'Inezgane — Gare Routière', dpAr: 'إنزكان — المحطة الطرقية', first: '≈ 07:00', last: '≈ 19:00', freq: 'كل 45–60 د (تقريبي)' },
     { id: 'r1', type: 'grand-taxi', to: 'Sidi Bibi', toAr: 'سيدي بيبي', km: 12, dur: '≈ 25 min', fare: 8, stops: ['Belfaa — Gare Routière', 'Douar Lahna', 'Sidi Bibi — Arrêt Central'], prov: 'coop-taxis', dp: 'Belfaa — Gare Routière', dpAr: 'بلفاع — المحطة الطرقية', first: '≈ 06:00', last: '≈ 20:30', freq: 'كل 10–15 د (ملي كتعمر)' },
     { id: 'r3', type: 'grand-taxi', to: 'Agadir', toAr: 'أكادير', km: 45, dur: '≈ 1h10', fare: 20, stops: ['Belfaa — Gare Routière', 'Sidi Bibi', 'Inezgane', 'Ait Melloul', 'Agadir — Gare Routière'], prov: 'coop-taxis', dp: 'Belfaa — Gare Routière', dpAr: 'بلفاع — المحطة الطرقية', first: '≈ 06:00', last: '≈ 19:30', freq: 'كل 15–25 د (ملي كتعمر)' },
-    { id: 'r4', type: 'grand-taxi', to: 'Biougra', toAr: 'بيوكرى', km: 26, dur: '≈ 40 min', fare: 15, stops: ['Belfaa — Gare Routière', 'Douar Tabia', 'Biougra — Station'], prov: 'coop-taxis', dp: 'Belfaa — Gare Routière', dpAr: 'بلفاع — المحطة الطرقية', first: '≈ 06:00', last: '≈ 20:00', freq: 'كل 15–25 د (ملي كتعمر)' },
     { id: 'r5', type: 'grand-taxi', to: 'Ait Melloul', toAr: 'أيت ملول', km: 41, dur: '≈ 1h', fare: 20, stops: ['Belfaa — Gare Routière', 'Sidi Bibi', 'Inezgane', 'Ait Melloul — Arrêt Central'], prov: 'coop-taxis', dp: 'Belfaa — Gare Routière', dpAr: 'بلفاع — المحطة الطرقية', first: '≈ 06:00', last: '≈ 19:30', freq: 'كل 15–25 د (ملي كتعمر)' },
-    { id: 'r6', type: 'grand-taxi', to: 'Oulad Teima', toAr: 'أولاد تايمة', km: 34, dur: '≈ 55 min', fare: 20, stops: ['Belfaa — Gare Routière', 'Aït Amira', 'Oulad Teima — Arrêt'], prov: 'coop-taxis', dp: 'Belfaa — Gare Routière', dpAr: 'بلفاع — المحطة الطرقية', first: '≈ 06:30', last: '≈ 19:00', freq: 'كل 20–30 د (ملي كتعمر)' },
     { id: 'r7', type: 'grand-taxi', to: 'Tiznit', toAr: 'تزنيت', km: 82, dur: '≈ 1h45', fare: 50, stops: ['Belfaa — Gare Routière', 'Sidi Bibi', 'Biougra', 'Tiznit — Gare Routière'], prov: 'tiznit-express', dp: 'Belfaa — Gare Routière', dpAr: 'بلفاع — المحطة الطرقية', first: '≈ 06:00', last: '≈ 18:00', freq: 'كل 30–60 د (ملي كتعمر)' },
-    { id: 'r9', type: 'bus', code: '118', to: 'Sidi Bibi', toAr: 'سيدي بيبي', km: 12, dur: '≈ 35 min', fare: 4, stops: ['Belfaa — Gare Routière', 'Douar Lahna', 'Sidi Bibi — Arrêt Central'], prov: 'autocar-souss', dp: 'Belfaa — Gare Routière', dpAr: 'بلفاع — المحطة الطرقية', first: '≈ 06:30', last: '≈ 19:00', freq: 'كل 30–40 د (تقريبي)' },
-    { id: 'r11', type: 'bus', code: '33', to: 'Agadir', toAr: 'أكادير', km: 45, dur: '≈ 1h30', fare: 12, stops: ['Belfaa — Gare Routière', 'Sidi Bibi', 'Inezgane', 'Ait Melloul', 'Agadir — Gare Routière'], prov: 'autocar-souss', dp: 'Belfaa — Gare Routière', dpAr: 'بلفاع — المحطة الطرقية', first: '≈ 06:30', last: '≈ 19:30', freq: 'كل 30–45 د (تقريبي)' }
+    { id: 'r9', type: 'bus', code: '42', to: 'Sidi Bibi', toAr: 'سيدي بيبي', km: 12, dur: '≈ 35 min', fare: 4, stops: ['Belfaa — Gare Routière', 'Douar Lahna', 'Sidi Bibi — Arrêt Central'], prov: 'autocar-souss', dp: 'Belfaa — Gare Routière', dpAr: 'بلفاع — المحطة الطرقية', first: '≈ 06:30', last: '≈ 19:00', freq: 'كل 30–40 د (تقريبي)' },
+    { id: 'r11', type: 'bus', code: '40', to: 'Agadir', toAr: 'أكادير', km: 45, dur: '≈ 1h30', fare: 12, stops: ['Belfaa — Gare Routière', 'Sidi Bibi', 'Inezgane', 'Ait Melloul', 'Agadir — Gare Routière'], prov: 'autocar-souss', dp: 'Belfaa — Gare Routière', dpAr: 'بلفاع — المحطة الطرقية', first: '≈ 06:30', last: '≈ 19:30', freq: 'كل 30–45 د (تقريبي)' }
   ];
 
   /* Réseau : points d'arrêt + lignes + tarifs entre points */
@@ -362,9 +350,9 @@
     { id: 'taxi-inchaden', mode: 'taxi', stops: ['belfaa', 'inchaden'], fare: 5 },
     { id: 'taxi-tin', mode: 'taxi', stops: ['belfaa', 'tin-mansour'], fare: 5 },
     { id: 'bus-42', mode: 'bus', number: '42', stops: ['inezgane', 'ait-melloul', 'lqliaa', 'sidi-bibi', 'ait-amira', 'belfaa'], fare: 8 },
-    { id: 'bus-33', mode: 'bus', number: '33', stops: ['belfaa', 'sidi-bibi', 'inezgane'], fare: 6 },
-    { id: 'bus-33x', mode: 'bus', number: '33X', stops: ['belfaa', 'sidi-bibi', 'inezgane'], fare: 8 },
-    { id: 'bus-98', mode: 'bus', number: '98', stops: ['agadir', 'ait-melloul', 'inezgane'], fare: 12 },
+    { id: 'bus-40', mode: 'bus', number: '40', stops: ['belfaa', 'sidi-bibi', 'inezgane'], fare: 6 },
+    { id: 'bus-41', mode: 'bus', number: '41', stops: ['belfaa', 'sidi-bibi', 'inezgane'], fare: 8 },
+    { id: 'bus-42-agadir', mode: 'bus', number: '42', stops: ['agadir', 'ait-melloul', 'inezgane'], fare: 12 },
     { id: 'minibus-inchaden', mode: 'bus', stops: ['belfaa', 'inchaden'], fare: 4 },
     { id: 'minibus-tin', mode: 'bus', stops: ['belfaa', 'tin-mansour'], fare: 4 }
   ];
@@ -592,29 +580,12 @@
 
   function renderMap() {
     var s = currentStation();
-    var q = s.lat + ',' + s.lng;
-    $('#mapFrame').setAttribute('src', 'https://www.google.com/maps?q=' + q + '&z=14&hl=fr&output=embed');
+    var q = encodeURIComponent(s.lat + ',' + s.lng);
+    $('#mapFrame').setAttribute('src', 'https://maps.google.com/maps?q=' + q + '&t=k&z=16&hl=fr&output=embed');
     $('#mapName').textContent = s.name;
     $('#mapCoords').textContent = s.lat.toFixed(4) + ', ' + s.lng.toFixed(4);
-    $('#mapsLink').setAttribute('href', 'https://www.google.com/maps?q=' + q);
+    $('#mapsLink').setAttribute('href', 'https://www.google.com/maps?q=' + q + '&t=k');
     $('#copyBtn').textContent = state.copied ? t('copied') : t('copyCoords');
-  }
-
-  /* ───────────── Rendu : transporteurs ───────────── */
-  function renderProviders() {
-    $('#provGrid').innerHTML = PROVIDERS.map(function (p) {
-      var img = p.kind === 'bus' ? '../assets/images/mission-belfaa.jpg' : '../assets/images/mission-belfaa.jpg';
-      var kind = p.kind === 'bus' ? t('typeBus') : t('typeGrandTaxi');
-      return '<article class="prov">' +
-        '<div class="prov-top"><img class="prov-img" src="' + img + '" alt="" loading="lazy" />' +
-        '<div><div class="prov-name">' + esc(p.name) + (p.verified ? ' <span class="verified" title="' + esc(t('verified')) + '">✓</span>' : '') + '</div>' +
-        '<div class="prov-rating"><b>★</b> ' + p.rating + ' (' + p.reviews + ') · ' + esc(kind) + '</div></div></div>' +
-        '<p class="prov-area">' + esc(p.area) + '</p>' +
-        '<div class="prov-actions">' +
-          '<a class="prov-call" href="tel:' + p.phone + '">' + esc(t('call')) + ' · ' + esc(p.display) + '</a>' +
-          '<a class="prov-wa" href="https://wa.me/' + p.wa + '" target="_blank" rel="noreferrer" aria-label="' + esc(t('whatsapp')) + '">W</a>' +
-        '</div></article>';
-    }).join('');
   }
 
   /* ───────────── Fenêtre : lignes, destinations & tarifs ───────────── */
@@ -681,18 +652,15 @@
     var list = filteredRoutes();
     $('#resultCount').textContent = list.length === 0 ? '—' : list.length + ' ' + t('resultsFound');
     if (!list.length) {
-      $('#linesBody').innerHTML = '<tr><td colspan="9" class="empty-cell"><div class="big">🔍</div>' +
+      $('#linesBody').innerHTML = '<tr><td colspan="7" class="empty-cell"><div class="big">🔍</div>' +
         '<p>' + esc(t('noResults')) + ' « ' + esc(L.q) + ' »</p><small>' + esc(t('noResultsHint')) + '</small>' +
         '<button type="button" class="btn-reset" data-reset="1">' + esc(t('clearFilters')) + '</button></td></tr>';
       return;
     }
     var rows = '';
     list.forEach(function (r) {
-      var prov = providerById(r.prov) || PROVIDERS[0];
       var isOpen = L.open === r.id;
-      var fav = state.fav.indexOf(r.id) !== -1;
       var typeCls = r.type === 'bus' ? 'bus' : 'taxi';
-      var wa = 'https://wa.me/' + prov.wa + '?text=' + encodeURIComponent('Kolchi Dyalk — ' + routeFrom(r) + ' → ' + r.to);
       rows += '<tr class="line-row' + (isOpen ? ' open' : '') + '" data-line="' + r.id + '">' +
         '<td><span class="type-chip ' + typeCls + '">' + esc(typeLabel(r.type)) + '</span></td>' +
         '<td>' + (r.code ? '<span class="code">' + esc(r.code) + '</span>' : '<span style="opacity:.3">—</span>') + '</td>' +
@@ -702,14 +670,8 @@
         '<td class="hide-sm"><button type="button" class="chips" style="border:0;background:none;padding:0;font-weight:900" data-stops="' + r.id + '" aria-expanded="' + isOpen + '">' + r.stops.length + ' ' + (isOpen ? '▴' : '▾') + '</button></td>' +
         '<td class="hide-sm">' + r.km + ' km</td>' +
         '<td class="hide-md">' + esc(r.dur) + '</td>' +
-        '<td><span class="fare"><b>' + r.fare + '</b><span>DH</span></span></td>' +
-        '<td><div class="prov-mini"><b>' + esc(prov.name) + '</b><span>★ ' + prov.rating + ' (' + prov.reviews + ')</span></div></td>' +
-        '<td><div class="contact-btns">' +
-          '<a class="cbtn" href="tel:' + prov.phone + '" aria-label="' + esc(t('call')) + '">☎</a>' +
-          '<a class="cbtn wa" href="' + wa + '" target="_blank" rel="noreferrer" aria-label="' + esc(t('whatsapp')) + '">W</a>' +
-          '<button type="button" class="cbtn fav' + (fav ? ' on' : '') + '" data-fav="' + r.id + '" aria-pressed="' + fav + '" aria-label="★">★</button>' +
-        '</div></td></tr>';
-      if (isOpen) rows += '<tr class="detail-row"><td colspan="9" class="detail-cell">' + detailHTML(r) + '</td></tr>';
+        '<td><span class="fare"><b>' + r.fare + '</b><span>DH</span></span></td></tr>';
+      if (isOpen) rows += '<tr class="detail-row"><td colspan="7" class="detail-cell">' + detailHTML(r) + '</td></tr>';
     });
     $('#linesBody').innerHTML = rows;
   }
@@ -876,7 +838,6 @@
     renderMatrix();
     renderStations();
     renderMap();
-    renderProviders();
     renderLineControls();
     renderLines();
     if (!$('#loginModal').hidden) renderLogin();

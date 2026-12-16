@@ -387,3 +387,25 @@ button { cursor: pointer; }
 /* Titre hero transport : marron (le blanc vient du hero accueil dans styles.css) */
 .hero .hero-title { color: var(--cocoa-900); text-shadow: none; }
 .hero .hero-title .hl { color: var(--brand-600); }
+
+/* ══════════ Photo complète dans un carré, texte à côté ══════════ */
+.hero .hero-inner { z-index: 1; padding-right: min(40%, 470px); }
+.hero-visual {
+  position: absolute; z-index: 0; top: 50%;
+  right: max(24px, calc((100% - 1180px) / 2 + 24px));
+  transform: translateY(-50%);
+  width: min(36%, 440px); aspect-ratio: 1 / 1;
+  overflow: hidden; border-radius: 28px;
+  background: #F8EBCF; border: 1px solid rgb(43 32 20 / .10);
+  box-shadow: var(--shadow-soft);
+}
+.hero-visual img {
+  position: relative; z-index: 1; width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+}
+[dir="rtl"] .hero-visual { right: auto; left: max(24px, calc((100% - 1180px) / 2 + 24px)); }
+[dir="rtl"] .hero .hero-inner { padding-right: 0; padding-left: min(40%, 470px); }
+@media (max-width: 900px) {
+  .hero-visual { display: none; }
+  .hero .hero-inner { padding-right: 0; padding-left: 0; }
+}

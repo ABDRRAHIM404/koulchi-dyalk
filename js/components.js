@@ -107,7 +107,7 @@ function setupMoreLanguages() {
     return;
   }
   var savedLang = localStorage.getItem("kolchi-lang") || "fr";
-  var nomsLangues = { fr: "Français", ar: "العربية", shi: "ⵜⴰⵛⵍⵃⵉⵜ", en: "English" };
+  var nomsLangues = { fr: "Français", ar: "العربية", shi: "ⵜⴰⵛⵍⵃⵉⵜ", en: "English", darija: "Darija" };
   function majEtiquetteLangue(lang) {
     document.querySelectorAll(".langue-actuelle").forEach(function (el) {
       el.textContent = nomsLangues[lang] || "Français";

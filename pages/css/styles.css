@@ -3047,3 +3047,4 @@ p {
 /* Arabe RTL : menu Plus du bon côté */
 [dir="rtl"] .more-panel { right: auto; left: 0; }
 [dir="rtl"] .langue-options { right: auto; left: 0; }
+[dir="rtl"] .site-header, [dir="rtl"] header { direction: ltr; }

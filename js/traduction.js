@@ -2,7 +2,7 @@
 (function () {
   var dico = {
     ar: {
-      "Accueil":"الرئيسية","Opportunités":"الفرص","Se connecter":"تسجيل الدخول","Compte et réglages":"الحساب والإعدادات","Langue :":"اللغة :","Mon profil":"ملفي الشخصي","Paramètres":"الإعدادات","Aide":"المساعدة","Confidentialité":"الخصوصية",
+      "Accueil":"الرئيسية","Souk Local":"السوق المحلي","Hirfa":"حرفة","Transport":"النقل","Sawtna":"صوتنا","Kolchi Dyalk":"كلشي ديالك","Kolchi":"كلشي","Dyalk":"ديالك","Opportunités":"الفرص","Se connecter":"تسجيل الدخول","Compte et réglages":"الحساب والإعدادات","Langue :":"اللغة :","Mon profil":"ملفي الشخصي","Paramètres":"الإعدادات","Aide":"المساعدة","Confidentialité":"الخصوصية",
       "Belfaa & région Souss-Massa":"بلفاع وجهة سوس ماسة","Votre portail":"بوابتك","local":"المحلية",", tout en un\u00a0!":"، كل شيء في مكان واحد!",
       "Découvrez, accédez et participez à la vie locale : produits, services, opportunités, événements et bien plus encore.":"اكتشف وشارك في الحياة المحلية: منتجات، خدمات، فرص، فعاليات وأكثر.",
       "Explorer la plateforme":"استكشف المنصة","En savoir plus":"اعرف المزيد","Une région, des talents, mille possibilités.":"جهة واحدة، مواهب، وألف إمكانية.","Proche de vous":"قريب منك","Fiers de notre région":"فخورون بجهتنا",

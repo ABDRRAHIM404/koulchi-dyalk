@@ -1,6 +1,36 @@
 // Traduction Darija / English (textes principaux)
 (function () {
   var dico = {
+    ar: {
+      "Accueil":"الرئيسية","Opportunités":"الفرص","Se connecter":"تسجيل الدخول","Compte et réglages":"الحساب والإعدادات","Langue :":"اللغة :","Mon profil":"ملفي الشخصي","Paramètres":"الإعدادات","Aide":"المساعدة","Confidentialité":"الخصوصية",
+      "Belfaa & région Souss-Massa":"بلفاع وجهة سوس ماسة","Votre portail":"بوابتك","local":"المحلية",", tout en un\u00a0!":"، كل شيء في مكان واحد!",
+      "Découvrez, accédez et participez à la vie locale : produits, services, opportunités, événements et bien plus encore.":"اكتشف وشارك في الحياة المحلية: منتجات، خدمات، فرص، فعاليات وأكثر.",
+      "Explorer la plateforme":"استكشف المنصة","En savoir plus":"اعرف المزيد","Une région, des talents, mille possibilités.":"جهة واحدة، مواهب، وألف إمكانية.","Proche de vous":"قريب منك","Fiers de notre région":"فخورون بجهتنا",
+      "01 · Le problème":"01 · المشكلة","À Belfaa, l'information est":"في بلفاع، المعلومة","éparpillée":"مشتتة",
+      "Où trouver un produit ?":"أين أجد منتجاً؟","On ne sait pas quel marché ou quelle boutique a ce qu'on cherche, ni quand c'est ouvert.":"لا نعرف أي سوق أو متجر لديه ما نبحث عنه، ولا متى يفتح.",
+      "Qui peut m'aider ?":"من يستطيع مساعدتي؟","Artisans et services se trouvent par bouche-à-oreille. Sans contact, on cherche longtemps.":"الحرفيون والخدمات يُعثر عليهم بالكلام فقط. بدون تواصل، البحث يطول.",
+      "Comment se déplacer ?":"كيف أتنقل؟","Transports, trajets et options locales ne sont regroupés nulle part.":"النقل والمسارات والخيارات المحلية غير مجمعة في أي مكان.",
+      "Quelles opportunités ?":"ما هي الفرص؟","Emplois, stages, formations et événements passent inaperçus pour beaucoup d'habitants.":"الوظائف والتداريب والتكوينات والفعاليات تمر دون أن يراها كثير من السكان.",
+      "02 · La solution":"02 · الحل","Une seule plateforme,":"منصة واحدة،","tout Belfaa":"بلفاع كلها","au même endroit.":"في مكان واحد.",
+      "Kolchi Dyalk regroupe le souk, les métiers, les opportunités, le transport et la voix des habitants. Simple, local, gratuit à consulter.":"كلشي ديالك يجمع السوق والحرف والفرص والنقل وصوت السكان. بسيط، محلي، ومجاني.",
+      "Tout commence ici":"كل شيء يبدأ هنا","Nos services":"خدماتنا","Tout ce qu'il faut pour vivre et travailler à Belfaa, réuni en cinq services. Survolez ou touchez un service pour le découvrir.":"كل ما تحتاجه للعيش والعمل في بلفاع، في خمس خدمات. المس خدمة لاكتشافها.",
+      "Trouvez vos produits locaux et les lieux où les découvrir.":"اعثر على منتجاتك المحلية وأين تجدها.","Nos artisans, leurs savoir-faire et les services de proximité.":"حرفيونا وخبرتهم والخدمات القريبة.",
+      "Opportunités & événements":"الفرص والفعاليات","Emplois, formations, stages, ateliers et rendez-vous locaux.":"وظائف، تكوينات، تداريب، ورشات ومواعيد محلية.",
+      "Les moyens de transport, destinations et points de départ.":"وسائل النقل والوجهات ونقاط الانطلاق.","Signalez un problème, partagez une idée, faites entendre votre voix.":"أبلغ عن مشكلة، شارك فكرة، واجعل صوتك مسموعاً.",
+      "Notre mission":"مهمتنا","Ensemble pour une région":"معاً من أجل جهة","plus connectée":"أكثر تواصلاً","plus proche":"أقرب","plus unie":"أكثر وحدة","plus visible":"أكثر ظهوراً",
+      "Belfaa se mobilise pour relier les habitants, les commerçants et les créateurs locaux. Ensemble, nous construisons un réseau solidaire, durable et accessible à toute la communauté.":"بلفاع تتجمع لربط السكان والتجار والمبدعين المحليين. معاً نبني شبكة متضامنة ومستدامة ومفتوحة للجميع.",
+      "Habitants":"السكان","Commerçants":"التجار","Artisans":"الحرفيون","Étudiants":"الطلبة","Visiteurs":"الزوار",
+      "Soutenir le local":"دعم المحلي","Priorité aux produits et savoir-faire de Belfaa.":"الأولوية لمنتجات وخبرة بلفاع.","Encourager la solidarité":"تشجيع التضامن","Créer des liens et s'entraider au quotidien.":"خلق الروابط والتعاون كل يوم.",
+      "Favoriser le développement":"دعم التنمية","Accompagner les initiatives et l'entrepreneuriat local.":"مرافقة المبادرات والمقاولة المحلية.","Un citoyen qui participe":"مواطن يشارك","Du citoyen qui consomme au citoyen qui participe au développement de sa région.":"من مواطن يستهلك إلى مواطن يشارك في تنمية منطقته.",
+      "Qui sommes-nous":"من نحن","L'équipe derrière Kolchi Dyalk":"الفريق وراء كلشي ديالك","Chef de projet et page d'accueil":"قائد المشروع والصفحة الرئيسية","En cours :":"يعمل على :","Page Souk Local":"صفحة السوق المحلي",
+      "Identité visuelle et maquettes":"الهوية البصرية والنماذج","Page Sawtna":"صفحة صوتنا","Logo et identité visuelle":"الشعار والهوية البصرية","Page Opportunités et événements":"صفحة الفرص","Footer et composants partagés":"التذييل والمكونات","Page Hirfa":"صفحة حرفة","Header et navigation":"الترويسة والتنقل","Page Transport":"صفحة النقل",
+      "Parlons-en":"لنتحدث","Contactez-nous":"اتصل بنا","Une question, une idée, un commerce ou un artisan à ajouter ? Écrivez-nous, on vous répond.":"سؤال، فكرة، متجر أو حرفي لإضافته؟ اكتب لنا وسنرد عليك.",
+      "Adresse":"العنوان","Téléphone":"الهاتف","Voir Belfaa sur Google Maps ↗":"شاهد بلفاع على خرائط جوجل ↗","Votre nom":"اسمك","Votre email":"بريدك الإلكتروني","Votre message":"رسالتك","Envoyer":"إرسال",
+      "Belfaa, notre fierté.":"بلفاع، فخرنا.","Notre avenir ensemble.":"مستقبلنا معاً.","Liens utiles":"روابط مفيدة","Suivez-nous":"تابعنا","Restez informé":"ابق على اطلاع","Recevez les actualités de votre région.":"توصل بأخبار جهتك.","Votre adresse e-mail":"بريدك الإلكتروني",
+      "S'inscrire":"التسجيل","Formulaire de démonstration — inscription non activée.":"نموذج تجريبي — التسجيل غير مفعّل بعد.","© 2026 Kolchi Dyalk. Tous droits réservés.":"© 2026 كلشي ديالك. جميع الحقوق محفوظة.",
+      "À propos":"حول","Publier":"نشر","Contact":"اتصال","Voir les problèmes":"شاهد المشاكل","Voir les idées":"شاهد الأفكار","Voir tout":"شاهد الكل","← Retour à Sawtna":"← العودة إلى صوتنا",
+      "Problèmes du quartier":"مشاكل الحي","Idées de développement":"أفكار التنمية","Les priorités de la communauté":"أولويات المجتمع","Problèmes les plus signalés":"المشاكل الأكثر إبلاغاً","Idées les plus soutenues":"الأفكار الأكثر دعماً"
+    },
     en: {
       "Accueil":"Home","Opportunités":"Opportunities","Se connecter":"Log in","Compte et réglages":"Account & settings","Langue :":"Language:","Mon profil":"My profile","Paramètres":"Settings","Aide":"Help","Confidentialité":"Privacy",
       "Belfaa & région Souss-Massa":"Belfaa & Souss-Massa region","Votre portail":"Your local","local":"portal",", tout en un\u00a0!":", all in one!",
@@ -76,6 +106,7 @@
       else n.nodeValue = orig;
     });
     document.documentElement.lang = lang === "darija" ? "ar-MA" : lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-lang]");

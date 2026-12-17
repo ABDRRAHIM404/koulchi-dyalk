@@ -228,7 +228,13 @@ teamPhotos.forEach(function (photo) {
   var element = document.getElementById("mot-rotatif");
   if (!element) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var mots = ["plus connectée", "plus proche", "plus unie", "plus visible"];
+  var motsParLangue = {
+    fr: ["plus connectée", "plus proche", "plus unie", "plus visible"],
+    en: ["more connected", "closer", "more united", "more visible"],
+    darija: ["mttasla kter", "9riba kter", "mt7da kter", "bayna kter"],
+    ar: ["أكثر تواصلاً", "أقرب", "أكثر وحدة", "أكثر ظهوراً"]
+  };
+  function motsActuels() { return motsParLangue[localStorage.getItem("kolchi-lang") || "fr"] || motsParLangue.fr; }
   var index = 0;
 
   function taper(mot, position, fini) {
@@ -248,7 +254,8 @@ teamPhotos.forEach(function (photo) {
     }
   }
   function cycle() {
-    var mot = mots[index];
+    var mots = motsActuels();
+    var mot = mots[index % mots.length];
     taper(mot, 0, function () {
       effacer(mot, mot.length, function () {
         index = (index + 1) % mots.length;

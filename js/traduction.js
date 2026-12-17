@@ -3,7 +3,7 @@
   var dico = {
     en: {
       "Accueil":"Home","Opportunités":"Opportunities","Se connecter":"Log in","Compte et réglages":"Account & settings","Langue :":"Language:","Mon profil":"My profile","Paramètres":"Settings","Aide":"Help","Confidentialité":"Privacy",
-      "Belfaa & région Souss-Massa":"Belfaa & Souss-Massa region","Votre portail":"Your local","local":"portal",", tout en un !":", all in one!",
+      "Belfaa & région Souss-Massa":"Belfaa & Souss-Massa region","Votre portail":"Your local","local":"portal",", tout en un\u00a0!":", all in one!",
       "Découvrez, accédez et participez à la vie locale : produits, services, opportunités, événements et bien plus encore.":"Discover, access and take part in local life: products, services, opportunities, events and much more.",
       "Explorer la plateforme":"Explore the platform","En savoir plus":"Learn more","Une région, des talents, mille possibilités.":"One region, many talents, a thousand possibilities.","Proche de vous":"Close to you","Fiers de notre région":"Proud of our region",
       "01 · Le problème":"01 · The problem","À Belfaa, l'information est":"In Belfaa, information is","éparpillée":"scattered",
@@ -28,12 +28,12 @@
       "Adresse":"Address","Téléphone":"Phone","Voir Belfaa sur Google Maps ↗":"See Belfaa on Google Maps ↗","Votre nom":"Your name","Votre email":"Your email","Votre message":"Your message","Envoyer":"Send",
       "Belfaa, notre fierté.":"Belfaa, our pride.","Notre avenir ensemble.":"Our future together.","Liens utiles":"Useful links","Suivez-nous":"Follow us","Restez informé":"Stay informed","Recevez les actualités de votre région.":"Get news from your region.","Votre adresse e-mail":"Your email address",
       "Formulaire de démonstration — inscription non activée.":"Demo form — sign-up not active yet.","© 2026 Kolchi Dyalk. Tous droits réservés.":"© 2026 Kolchi Dyalk. All rights reserved.",
-      "À propos":"About","Publier":"Publish","Contact":"Contact","Voir les problèmes":"See problems","Voir les idées":"See ideas","Voir tout":"See all","← Retour à Sawtna":"← Back to Sawtna",
+      "S'inscrire":"Sign up","À propos":"About","Publier":"Publish","Contact":"Contact","Voir les problèmes":"See problems","Voir les idées":"See ideas","Voir tout":"See all","← Retour à Sawtna":"← Back to Sawtna",
       "Problèmes du quartier":"Neighbourhood problems","Idées de développement":"Development ideas","Les priorités de la communauté":"Community priorities","Problèmes les plus signalés":"Most reported problems","Idées les plus soutenues":"Most supported ideas"
     },
     darija: {
       "Accueil":"L'accueil","Opportunités":"Opportunités","Se connecter":"Dkhol","Compte et réglages":"L'compte w réglages","Langue :":"Lougha :","Mon profil":"Profil dyali","Paramètres":"Réglages","Aide":"Mousaada","Confidentialité":"Confidentialité",
-      "Belfaa & région Souss-Massa":"Belfaa w jihat Souss-Massa","Votre portail":"L'portail","local":"dyalk",", tout en un !":", kolchi f blasa wa7da !",
+      "Belfaa & région Souss-Massa":"Belfaa w jihat Souss-Massa","Votre portail":"L'portail","local":"dyalk",", tout en un\u00a0!":", kolchi f blasa wa7da !",
       "Découvrez, accédez et participez à la vie locale : produits, services, opportunités, événements et bien plus encore.":"Ktachef, dkhol w charek f l7ayat lma7alliya : produits, services, opportunités, événements w bezzaf.",
       "Explorer la plateforme":"Chouf la plateforme","En savoir plus":"3ref kter","Une région, des talents, mille possibilités.":"Jiha wa7da, mawahib, alf imkaniya.","Proche de vous":"9rib lik","Fiers de notre région":"Fakhourin b jihtna",
       "01 · Le problème":"01 · L'mochkil","À Belfaa, l'information est":"F Belfaa, l'ma3louma","éparpillée":"mfar9a",
@@ -58,7 +58,7 @@
       "Adresse":"Adresse","Téléphone":"Téléphone","Voir Belfaa sur Google Maps ↗":"Chouf Belfaa f Google Maps ↗","Votre nom":"Smiytek","Votre email":"Email dyalk","Votre message":"Message dyalk","Envoyer":"Sifet",
       "Belfaa, notre fierté.":"Belfaa, fakhrna.","Notre avenir ensemble.":"Mosta9balna mjmo3in.","Liens utiles":"Liens mofida","Suivez-nous":"Tbe3na","Restez informé":"B9a 3la bal","Recevez les actualités de votre région.":"Twsel b akhbar jihtk.","Votre adresse e-mail":"Email dyalk",
       "Formulaire de démonstration — inscription non activée.":"Formulaire démo — inscription mazal ma khddama.","© 2026 Kolchi Dyalk. Tous droits réservés.":"© 2026 Kolchi Dyalk. Kolchi l7ou9ou9 ma7fouda.",
-      "À propos":"3la Kolchi Dyalk","Publier":"Ncher","Contact":"Contact","Voir les problèmes":"Chouf l'machakil","Voir les idées":"Chouf l'afkar","Voir tout":"Chouf kolchi","← Retour à Sawtna":"← Rje3 l Sawtna",
+      "S'inscrire":"Tsajjel","À propos":"3la Kolchi Dyalk","Publier":"Ncher","Contact":"Contact","Voir les problèmes":"Chouf l'machakil","Voir les idées":"Chouf l'afkar","Voir tout":"Chouf kolchi","← Retour à Sawtna":"← Rje3 l Sawtna",
       "Problèmes du quartier":"Machakil l7ay","Idées de développement":"Afkar développement","Les priorités de la communauté":"Priorités dyal nass","Problèmes les plus signalés":"L'machakil li tsignalaw bezzaf","Idées les plus soutenues":"L'afkar li tsoutaw bezzaf"
     }
   };

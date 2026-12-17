@@ -3029,3 +3029,17 @@ p {
   /* Cartes équipe : flottement réduit sur téléphone */
   .team-grid .team-card { animation: none; }
 }
+
+/* Présentation : problème → solution */
+.pres { padding: 64px 0; }
+.pres-kicker { font-family: monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 700; font-size: 13px; margin: 0 0 10px; }
+.pres-title { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; color: #382303; margin: 0 0 24px; max-width: 720px; }
+.pres-title span { color: var(--accent); }
+.pres-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.pres-card { background: #FFFDF8; border: 1px solid #e9dfd1; border-radius: 18px; padding: 20px; }
+.pres-card h3 { margin: 0 0 8px; font-size: 17px; color: #382303; }
+.pres-card p { margin: 0; color: #5A3E2B; line-height: 1.55; font-size: 15px; }
+.pres-solution { background: #E9EEDC; }
+.pres-lead { font-size: 18px; line-height: 1.6; color: #5A3E2B; max-width: 680px; margin: 0; }
+@media (max-width: 900px) { .pres-grid { grid-template-columns: 1fr 1fr; } .pres { padding: 44px 0; } }
+@media (max-width: 560px) { .pres-grid { grid-template-columns: 1fr; } }
